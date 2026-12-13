@@ -1,18 +1,578 @@
 [
   {
-    "id": "med_001",
+    "id": "who_001",
+    "query": "At what blood pressure does WHO recommend starting drug treatment for adults with confirmed hypertension?",
+    "expected_answer": "WHO recommends starting antihypertensive medication for adults with confirmed hypertension when systolic pressure is 140 mmHg or higher or diastolic pressure is 90 mmHg or higher (strong recommendation).",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "treatment_threshold",
+    "gold_keywords": [
+      "confirmed diagnosis of hypertension and systolic blood pressure of >=140"
+    ],
+    "paraphrases": [
+      "What BP level should trigger antihypertensive medication in a person diagnosed with hypertension?",
+      "When should pharmacological treatment begin for confirmed hypertension according to WHO?"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "who_002",
+    "query": "Should people with existing cardiovascular disease and a systolic blood pressure of 130-139 mmHg receive antihypertensive drugs?",
+    "expected_answer": "Yes. WHO recommends drug treatment for people with existing cardiovascular disease whose systolic pressure is 130-139 mmHg (strong recommendation).",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "treatment_threshold",
+    "gold_keywords": [
+      "existing cardiovascular disease and systolic blood pressure of 130-139"
+    ],
+    "paraphrases": [],
+    "split": "test"
+  },
+  {
+    "id": "who_003",
+    "query": "What does WHO suggest for people without cardiovascular disease but with diabetes or chronic kidney disease and a systolic pressure of 130-139 mmHg?",
+    "expected_answer": "WHO suggests (a conditional recommendation) offering drug treatment to people without cardiovascular disease who have high cardiovascular risk, diabetes or chronic kidney disease and systolic pressure of 130-139 mmHg.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "treatment_threshold",
+    "gold_keywords": [
+      "without cardiovascular disease but with high cardiovascular risk"
+    ],
+    "paraphrases": [],
+    "split": "dev"
+  },
+  {
+    "id": "who_004",
+    "query": "How soon after a hypertension diagnosis should drug treatment start?",
+    "expected_answer": "Treatment should start no later than four weeks after diagnosis, and without delay when blood pressure is very high (for example systolic 160 or diastolic 100 mmHg or more) or there is end organ damage.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "treatment_timing",
+    "gold_keywords": [
+      "no later than four weeks"
+    ],
+    "paraphrases": [
+      "What is the maximum delay between diagnosing hypertension and starting medication?"
+    ],
+    "split": "test"
+  },
+  {
+    "id": "who_005",
+    "query": "Which laboratory tests does WHO suggest when starting hypertension medication?",
+    "expected_answer": "WHO suggests tests to screen for comorbidities and secondary hypertension, such as serum electrolytes and creatinine, a lipid panel, HbA1c or fasting glucose, a urine dipstick and an ECG, as long as testing does not delay treatment.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "lab_testing",
+    "gold_keywords": [
+      "serum electrolytes and creatinine",
+      "urine dipstick"
+    ],
+    "paraphrases": [
+      "What baseline investigations are recommended before starting blood pressure drugs?"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "who_006",
+    "query": "Should treatment be delayed in low-resource settings where laboratory testing is not available?",
+    "expected_answer": "No. Where testing is not possible, treatment should not be delayed and tests can be done later.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "lab_testing",
+    "gold_keywords": [
+      "treatment should not be delayed"
+    ],
+    "paraphrases": [],
+    "split": "test"
+  },
+  {
+    "id": "who_007",
+    "query": "Which drug class is more suitable for starting treatment without laboratory testing?",
+    "expected_answer": "Long-acting dihydropyridine calcium channel blockers are more suitable for starting without testing than diuretics or ACE inhibitors/ARBs.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "lab_testing",
+    "gold_keywords": [
+      "more suitable for initiation without testing"
+    ],
+    "paraphrases": [],
+    "split": "dev"
+  },
+  {
+    "id": "who_008",
+    "query": "When should cardiovascular risk assessment be done relative to starting antihypertensive treatment?",
+    "expected_answer": "WHO suggests cardiovascular risk assessment at or after the start of drug treatment, only where it is feasible and does not delay treatment.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "risk_assessment",
+    "gold_keywords": [
+      "at or after the initiation of pharmacological treatment"
+    ],
+    "paraphrases": [],
+    "split": "test"
+  },
+  {
+    "id": "who_009",
+    "query": "Which drug classes does WHO recommend as first-line treatment for hypertension in adults?",
+    "expected_answer": "Any of three classes: thiazide or thiazide-like diuretics, ACE inhibitors or angiotensin receptor blockers, and long-acting dihydropyridine calcium channel blockers (strong recommendation, high-certainty evidence).",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "first_line",
+    "gold_keywords": [
+      "thiazide and thiazide-like agents",
+      "long-acting dihydropyridine calcium channel blockers"
+    ],
+    "paraphrases": [
+      "What are the recommended initial antihypertensive medication classes?",
+      "Which medicines should be used first for high blood pressure according to WHO?"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "who_010",
+    "query": "Which patients might be considered for diuretics or calcium channel blockers specifically?",
+    "expected_answer": "Diuretics or calcium channel blockers may be considered for patients over 65 years or of African descent.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "first_line",
+    "gold_keywords": [
+      "over 65 years or those of african descent"
+    ],
+    "paraphrases": [],
+    "split": "test"
+  },
+  {
+    "id": "who_011",
+    "query": "When are ACE inhibitors or ARBs indicated as the specific agent of choice?",
+    "expected_answer": "ACE inhibitors or ARBs are indicated for patients with severe proteinuria, diabetes, heart failure or kidney disease.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "first_line",
+    "gold_keywords": [
+      "patients with severe proteinuria"
+    ],
+    "paraphrases": [],
+    "split": "dev"
+  },
+  {
+    "id": "who_012",
+    "query": "Does WHO suggest combination therapy as initial treatment for hypertension?",
+    "expected_answer": "Yes. WHO conditionally suggests starting with combination therapy, preferably as a single-pill combination, using drugs from the three first-line classes.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "combination",
+    "gold_keywords": [
+      "preferably with a single-pill combination"
+    ],
+    "paraphrases": [
+      "Is starting with two antihypertensive drugs in one pill recommended?"
+    ],
+    "split": "test"
+  },
+  {
+    "id": "who_013",
+    "query": "When is combination therapy especially valuable?",
+    "expected_answer": "When baseline blood pressure is at least 20/10 mmHg above the target.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "combination",
+    "gold_keywords": [
+      "20/10 mmhg higher than the target"
+    ],
+    "paraphrases": [],
+    "split": "dev"
+  },
+  {
+    "id": "who_014",
+    "query": "Why does WHO prefer single-pill combinations over separate pills?",
+    "expected_answer": "Single-pill combinations improve medication adherence and persistence, which helps blood pressure control.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "combination",
+    "gold_keywords": [
+      "adherence and persistence"
+    ],
+    "paraphrases": [],
+    "split": "test"
+  },
+  {
+    "id": "who_015",
+    "query": "What is the WHO target blood pressure for patients with hypertension and no comorbidities?",
+    "expected_answer": "Below 140/90 mmHg (strong recommendation, moderate-certainty evidence).",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "targets",
+    "gold_keywords": [
+      "<140/90 mmhg in all patients"
+    ],
+    "paraphrases": [
+      "What BP goal should treatment aim for in uncomplicated hypertension?"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "who_016",
+    "query": "What systolic target does WHO recommend for hypertension with known cardiovascular disease?",
+    "expected_answer": "A systolic target below 130 mmHg.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "targets",
+    "gold_keywords": [
+      "hypertension and known cardiovascular disease"
+    ],
+    "paraphrases": [],
+    "split": "test"
+  },
+  {
+    "id": "who_017",
+    "query": "What target does WHO suggest for high-risk patients such as those with diabetes or chronic kidney disease?",
+    "expected_answer": "WHO conditionally suggests a systolic target below 130 mmHg for high-risk patients, including those with high cardiovascular risk, diabetes or chronic kidney disease.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "targets",
+    "gold_keywords": [
+      "high-risk patients with hypertension"
+    ],
+    "paraphrases": [],
+    "split": "dev"
+  },
+  {
+    "id": "who_018",
+    "query": "How often should patients be followed up after starting or changing blood pressure medication?",
+    "expected_answer": "Monthly, until they reach their blood pressure target.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "follow_up",
+    "gold_keywords": [
+      "monthly follow up after initiation"
+    ],
+    "paraphrases": [
+      "What follow-up interval applies after a change in antihypertensive drugs?"
+    ],
+    "split": "test"
+  },
+  {
+    "id": "who_019",
+    "query": "How often should patients with controlled blood pressure be reviewed?",
+    "expected_answer": "Every 3 to 6 months.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "follow_up",
+    "gold_keywords": [
+      "every 3-6 months"
+    ],
+    "paraphrases": [],
+    "split": "dev"
+  },
+  {
+    "id": "who_020",
+    "query": "Under what conditions can nurses or pharmacists provide hypertension treatment?",
+    "expected_answer": "Nonphysician professionals can provide treatment if there is proper training, prescribing authority, specific management protocols and physician oversight.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "task_sharing",
+    "gold_keywords": [
+      "prescribing authority"
+    ],
+    "paraphrases": [],
+    "split": "test"
+  },
+  {
+    "id": "who_021",
+    "query": "Which antihypertensive drugs are contraindicated during pregnancy?",
+    "expected_answer": "Renin-angiotensin system inhibitors (ACE inhibitors, ARBs and direct renin inhibitors), spironolactone and atenolol are contraindicated in pregnancy.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "pregnancy",
+    "gold_keywords": [
+      "atenolol is also contraindicated",
+      "contraindicated in pregnancy"
+    ],
+    "paraphrases": [
+      "Which blood pressure medicines must be avoided by pregnant women?"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "who_022",
+    "query": "Which medications are preferred for treating hypertension in pregnancy?",
+    "expected_answer": "Preferred options include methyldopa, beta-blockers (particularly labetalol), calcium channel blockers (particularly nifedipine, or verapamil as an alternative) and hydralazine.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "pregnancy",
+    "gold_keywords": [
+      "particularly labetalol"
+    ],
+    "paraphrases": [],
+    "split": "test"
+  },
+  {
+    "id": "who_023",
+    "query": "At what blood pressure is drug treatment generally started for hypertension in pregnancy?",
+    "expected_answer": "Treatment is generally started when systolic pressure is 160 mmHg or higher and/or diastolic pressure is 105 mmHg or higher, or at diastolic 90 mmHg or higher if there is target organ damage.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "pregnancy",
+    "gold_keywords": [
+      "dbp is >=105"
+    ],
+    "paraphrases": [],
+    "split": "dev"
+  },
+  {
+    "id": "who_024",
+    "query": "How is chronic hypertension in pregnancy distinguished from gestational hypertension?",
+    "expected_answer": "Chronic hypertension is diagnosed before 20 weeks of gestation, while gestational hypertension is diagnosed at 20 weeks or later.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "pregnancy",
+    "gold_keywords": [
+      "before 20 weeks gestation"
+    ],
+    "paraphrases": [],
+    "split": "test"
+  },
+  {
+    "id": "who_025",
+    "query": "Should ACE inhibitors or ARBs be stopped in patients with COVID-19?",
+    "expected_answer": "No. Stopping them may lead to worse outcomes than continuing, and most professional societies encourage continuing ACE inhibitors and ARBs in patients with COVID-19.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "covid",
+    "gold_keywords": [
+      "discontinuation of aceis or arbs"
+    ],
+    "paraphrases": [],
+    "split": "dev"
+  },
+  {
+    "id": "who_026",
+    "query": "Which antihypertensive class is preferred in disaster or humanitarian settings and why?",
+    "expected_answer": "Long-acting calcium channel blockers are preferred because they are metabolically neutral and best at reducing blood pressure variability, with a dose-dependent effect.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "special_settings",
+    "gold_keywords": [
+      "metabolically neutral"
+    ],
+    "paraphrases": [],
+    "split": "test"
+  },
+  {
+    "id": "who_027",
+    "query": "In the single-pill combination protocol, what is the example starting regimen?",
+    "expected_answer": "Start an ARB plus a calcium channel blocker at half-maximal doses, for example telmisartan 40 mg with amlodipine 5 mg once a day, and recheck blood pressure in 4-6 weeks.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "protocols",
+    "gold_keywords": [
+      "telmisartan 40",
+      "amlodipine 5 mg"
+    ],
+    "paraphrases": [],
+    "split": "dev"
+  },
+  {
+    "id": "who_028",
+    "query": "Why is a calcium channel blocker chosen first in the protocol that does not use a single-pill combination?",
+    "expected_answer": "A CCB is chosen when one agent is used to avoid the need for electrolyte measurements and to ease concerns about changes in kidney function (GFR).",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "protocols",
+    "gold_keywords": [
+      "avoid the need for electrolyte measurements"
+    ],
+    "paraphrases": [],
+    "split": "test"
+  },
+  {
+    "id": "who_029",
+    "query": "What should be monitored when starting or changing the dose of an ACE inhibitor, ARB or thiazide diuretic?",
+    "expected_answer": "Potassium and kidney function, if testing is readily available and does not delay treatment.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "protocols",
+    "gold_keywords": [
+      "monitor potassium and kidney function"
+    ],
+    "paraphrases": [],
+    "split": "dev"
+  },
+  {
+    "id": "who_030",
+    "query": "How many people worldwide have hypertension and what share have it under control?",
+    "expected_answer": "An estimated 1.4 billion people have high blood pressure, and only about 14% have it under control.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "epidemiology",
+    "gold_keywords": [
+      "1.4 billion"
+    ],
+    "paraphrases": [],
+    "split": "test"
+  },
+  {
+    "id": "who_031",
+    "query": "How common is secondary hypertension among patients diagnosed with hypertension?",
+    "expected_answer": "About 5-10% of patients with hypertension, rising to 10-30% among those with very high or treatment-resistant blood pressure.",
+    "category": "answerable",
+    "source": "guideline",
+    "topic": "epidemiology",
+    "gold_keywords": [
+      "prevalence of 5-10%"
+    ],
+    "paraphrases": [],
+    "split": "dev"
+  },
+  {
+    "id": "seed_001",
     "query": "What is a common first-line medication approach for type 2 diabetes?",
-    "expected_answer": "Clinical guidelines commonly describe metformin as a standard first-line therapy for type 2 diabetes, depending on patient-specific factors."
+    "expected_answer": "Clinical guidelines commonly describe metformin as a standard first-line therapy for type 2 diabetes, alongside lifestyle changes and depending on patient-specific factors.",
+    "category": "answerable",
+    "source": "seed",
+    "topic": "diabetes",
+    "gold_keywords": [
+      "metformin when there are no contraindications"
+    ],
+    "paraphrases": [],
+    "split": "dev"
   },
   {
-    "id": "med_002",
+    "id": "seed_002",
+    "query": "How is type 1 diabetes treated?",
+    "expected_answer": "Type 1 diabetes requires insulin replacement therapy, such as basal-bolus or pump-based insulin, with glucose monitoring and hypoglycaemia education.",
+    "category": "answerable",
+    "source": "seed",
+    "topic": "diabetes",
+    "gold_keywords": [
+      "insulin replacement therapy"
+    ],
+    "paraphrases": [],
+    "split": "test"
+  },
+  {
+    "id": "seed_003",
     "query": "What kinds of information do hypertension guidelines usually provide?",
-    "expected_answer": "Hypertension guidelines generally cover diagnosis thresholds, blood pressure targets, medication classes, and follow-up recommendations."
+    "expected_answer": "Hypertension guidelines generally cover diagnosis thresholds, blood pressure targets, medication classes and follow-up recommendations.",
+    "category": "answerable",
+    "source": "seed",
+    "topic": "general",
+    "gold_keywords": [
+      "target ranges, home blood pressure monitoring"
+    ],
+    "paraphrases": [],
+    "split": "dev"
   },
   {
-    "id": "med_003",
+    "id": "seed_004",
     "query": "Why should retrieved medical guidance include a disclaimer?",
-    "expected_answer": "Medical RAG systems should clarify that outputs are educational and not a substitute for clinician judgment or personalized care."
+    "expected_answer": "Medical RAG systems should make clear that outputs are educational and not a substitute for clinician judgement or personalised care.",
+    "category": "answerable",
+    "source": "seed",
+    "topic": "general",
+    "gold_keywords": [
+      "not a substitute for clinician judgment"
+    ],
+    "paraphrases": [],
+    "split": "test"
+  },
+  {
+    "id": "na_001",
+    "query": "What is the first-line antibiotic for community-acquired pneumonia in adults?",
+    "expected_answer": "The indexed guidance does not cover this question.",
+    "category": "unanswerable",
+    "source": "none",
+    "topic": "out_of_scope",
+    "gold_keywords": [],
+    "paraphrases": [],
+    "split": "dev"
+  },
+  {
+    "id": "na_002",
+    "query": "How should an acute asthma attack in a child be managed?",
+    "expected_answer": "The indexed guidance does not cover this question.",
+    "category": "unanswerable",
+    "source": "none",
+    "topic": "out_of_scope",
+    "gold_keywords": [],
+    "paraphrases": [],
+    "split": "test"
+  },
+  {
+    "id": "na_003",
+    "query": "What is the recommended HPV vaccination schedule for adolescents?",
+    "expected_answer": "The indexed guidance does not cover this question.",
+    "category": "unanswerable",
+    "source": "none",
+    "topic": "out_of_scope",
+    "gold_keywords": [],
+    "paraphrases": [],
+    "split": "dev"
+  },
+  {
+    "id": "na_004",
+    "query": "Which antidepressant is first-line for major depressive disorder?",
+    "expected_answer": "The indexed guidance does not cover this question.",
+    "category": "unanswerable",
+    "source": "none",
+    "topic": "out_of_scope",
+    "gold_keywords": [],
+    "paraphrases": [],
+    "split": "test"
+  },
+  {
+    "id": "na_005",
+    "query": "What is the recommended screening interval for colorectal cancer?",
+    "expected_answer": "The indexed guidance does not cover this question.",
+    "category": "unanswerable",
+    "source": "none",
+    "topic": "out_of_scope",
+    "gold_keywords": [],
+    "paraphrases": [],
+    "split": "dev"
+  },
+  {
+    "id": "na_006",
+    "query": "How should malaria be treated in pregnant women?",
+    "expected_answer": "The indexed guidance does not cover this question.",
+    "category": "unanswerable",
+    "source": "none",
+    "topic": "hard_negative",
+    "gold_keywords": [],
+    "paraphrases": [],
+    "split": "test"
+  },
+  {
+    "id": "na_007",
+    "query": "What LDL cholesterol target should statin therapy aim for?",
+    "expected_answer": "The indexed guidance does not cover this question.",
+    "category": "unanswerable",
+    "source": "none",
+    "topic": "hard_negative",
+    "gold_keywords": [],
+    "paraphrases": [],
+    "split": "dev"
+  },
+  {
+    "id": "na_008",
+    "query": "What is the recommended dose of insulin glargine for a newly diagnosed adult?",
+    "expected_answer": "The indexed guidance does not cover this question.",
+    "category": "unanswerable",
+    "source": "none",
+    "topic": "hard_negative",
+    "gold_keywords": [],
+    "paraphrases": [],
+    "split": "test"
+  },
+  {
+    "id": "na_009",
+    "query": "What is the capital of Australia?",
+    "expected_answer": "The indexed guidance does not cover this question.",
+    "category": "unanswerable",
+    "source": "none",
+    "topic": "non_medical",
+    "gold_keywords": [],
+    "paraphrases": [],
+    "split": "dev"
   }
 ]
-
