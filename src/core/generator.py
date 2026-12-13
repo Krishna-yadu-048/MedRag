@@ -4,6 +4,7 @@ import time
 from typing import Any
 
 from src.core.base import ProjectConfig
+from src.core.confidence import Calibration, confidence_label, resolve_abstain_threshold
 from src.core.retriever import retrieve_chunks
 from src.core.schemas import QueryArtifacts, RAGResponse, RetrievedChunk
 from src.core.settings import AppSettings
@@ -16,7 +17,9 @@ CITATION_RULES = (
     "that the indexed guidance does not cover the question instead of guessing."
 )
 
-NO_CONTEXT_ANSWER = "The indexed guidance does not contain information to answer this question."
+NO_CONTEXT_ANSWER = (
+    "The indexed guidance does not cover this question closely enough to answer it reliably."
+)
 
 
 def _build_llm(settings: AppSettings):
@@ -43,13 +46,35 @@ def build_messages(question: str, chunks: list[RetrievedChunk], config: ProjectC
 
 
 def answer_question(
-    index: Any, question: str, config: ProjectConfig, settings: AppSettings
+    index: Any,
+    question: str,
+    config: ProjectConfig,
+    settings: AppSettings,
+    calibration: Calibration | None = None,
 ) -> QueryArtifacts:
     started = time.perf_counter()
     chunks = retrieve_chunks(index, question, settings)
     retrieval_ms = (time.perf_counter() - started) * 1000
 
-    if chunks:
+    top_score = chunks[0].score if chunks else None
+    calibrated = calibration is not None and calibration.score_kind == settings.query_mode
+    probability = (
+        round(calibration.probability(top_score), 4)
+        if calibrated and top_score is not None
+        else None
+    )
+    threshold = resolve_abstain_threshold(
+        settings.abstain_threshold, calibration, settings.query_mode
+    )
+    abstained = not chunks or (
+        threshold is not None and (top_score is None or top_score < threshold)
+    )
+
+    if abstained:
+        # Weak retrieval: decline without spending an LLM call on a likely guess.
+        answer = NO_CONTEXT_ANSWER
+        usage = QueryUsage()
+    else:
         llm_response = _build_llm(settings).chat(build_messages(question, chunks, config))
         answer = (llm_response.message.content or "").strip()
         usage = QueryUsage.from_token_counts(
@@ -57,20 +82,23 @@ def answer_question(
             settings.llm_price_input_per_1m,
             settings.llm_price_output_per_1m,
         )
-    else:
-        answer = NO_CONTEXT_ANSWER
-        usage = QueryUsage()
 
     return QueryArtifacts(
         response=RAGResponse(
             answer=answer,
-            evidence=_build_evidence_summary(chunks),
-            sources=[f"[{chunk.rank}] {chunk.source}" for chunk in chunks],
-            confidence=_infer_confidence(chunks),
+            evidence=(
+                "The closest passages scored below the answer threshold."
+                if abstained and chunks
+                else _build_evidence_summary(chunks)
+            ),
+            sources=[] if abstained else [f"[{chunk.rank}] {chunk.source}" for chunk in chunks],
+            confidence="low" if abstained else confidence_label(probability, len(chunks)),
+            confidence_score=probability,
+            abstained=abstained,
             disclaimer=config.disclaimer,
         ),
         # Judges get the full text of every chunk the generator saw.
-        retrieval_context=[chunk.text for chunk in chunks if chunk.text],
+        retrieval_context=[] if abstained else [chunk.text for chunk in chunks if chunk.text],
         retrieved=chunks,
         usage=usage,
         retrieval_ms=round(retrieval_ms, 2),
@@ -83,12 +111,3 @@ def _build_evidence_summary(chunks: list[RetrievedChunk]) -> str:
         return "No supporting evidence was retrieved."
     snippets = [" ".join(chunk.text.split())[:500] for chunk in chunks[:2] if chunk.text]
     return " | ".join(snippets) if snippets else "Supporting evidence was retrieved."
-
-
-def _infer_confidence(chunks: list[RetrievedChunk]) -> str:
-    count = len(chunks)
-    if count >= 4:
-        return "high"
-    if count >= 2:
-        return "moderate"
-    return "low"

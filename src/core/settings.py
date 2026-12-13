@@ -11,6 +11,13 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
+def _env_optional_float(name: str) -> float | None:
+    value = (os.getenv(name) or "").strip().lower()
+    if value in {"", "auto"}:
+        return None
+    return float(value)
+
+
 def _env_bool(name: str, default: bool) -> bool:
     value = os.getenv(name)
     if value is None:
@@ -43,6 +50,8 @@ class AppSettings:
     llm_price_output_per_1m: float = 0.60
     hybrid_index: bool = False
     sparse_model: str = "Qdrant/bm25"
+    # None = use the calibrated threshold if one exists; 0 = never abstain.
+    abstain_threshold: float | None = None
 
     @classmethod
     def from_env(cls) -> "AppSettings":
@@ -80,6 +89,7 @@ class AppSettings:
             hybrid_index=_env_bool("HYBRID_INDEX", default=False)
             or os.getenv("VECTOR_STORE_QUERY_MODE", "default") == "hybrid",
             sparse_model=os.getenv("SPARSE_MODEL", "Qdrant/bm25"),
+            abstain_threshold=_env_optional_float("ABSTAIN_THRESHOLD"),
         )
 
 

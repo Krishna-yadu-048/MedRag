@@ -121,3 +121,70 @@ def test_source_label_handles_pubmed_and_seed_metadata():
 
 def test_query_usage_handles_missing_counts():
     assert QueryUsage.from_token_counts(None, 0.15, 0.6) == QueryUsage()
+
+
+def _calibration(threshold=0.7, kind="default"):
+    from src.core.confidence import Calibration
+
+    return Calibration(slope=10.0, intercept=-6.0, abstain_threshold=threshold,
+                       score_kind=kind, fitted_on="unit", n_examples=10)
+
+
+def test_low_retrieval_score_abstains_without_calling_llm(monkeypatch, tmp_path, make_settings):
+    def _fail(settings):
+        raise AssertionError("LLM must not be called when abstaining")
+
+    monkeypatch.setattr(generator, "_build_llm", _fail)
+    weak = [_node("n1", "Unrelated text", 0.42, source_org="WHO", source_file="WHO_BP.pdf")]
+
+    result = generator.answer_question(
+        _FakeIndex(weak), "Capital of Australia?", _config(tmp_path), make_settings(),
+        calibration=_calibration(threshold=0.7),
+    )
+
+    assert result.response.abstained is True
+    assert result.response.answer == generator.NO_CONTEXT_ANSWER
+    assert result.response.sources == [] and result.retrieval_context == []
+    assert result.response.confidence == "low"
+    assert result.retrieved[0].score == pytest.approx(0.42)  # still traced for evals
+
+
+def test_calibrated_confidence_on_answered_question(monkeypatch, tmp_path, nodes, make_settings):
+    monkeypatch.setattr(generator, "_build_llm", lambda settings: _FakeLLM("Answer [1]."))
+
+    result = generator.answer_question(
+        _FakeIndex(nodes), "First-line drugs?", _config(tmp_path), make_settings(),
+        calibration=_calibration(threshold=0.7),
+    )
+
+    # sigmoid(10 * 0.82 - 6) = 0.900
+    assert result.response.abstained is False
+    assert result.response.confidence_score == pytest.approx(0.9002, abs=1e-4)
+    assert result.response.confidence == "high"
+
+
+def test_zero_threshold_disables_gate(monkeypatch, tmp_path, make_settings):
+    monkeypatch.setattr(generator, "_build_llm", lambda settings: _FakeLLM("Answer."))
+    weak = [_node("n1", "text", 0.1, source_org="WHO")]
+
+    result = generator.answer_question(
+        _FakeIndex(weak), "q?", _config(tmp_path), make_settings(abstain_threshold=0.0),
+        calibration=_calibration(threshold=0.7),
+    )
+
+    assert result.response.abstained is False
+
+
+def test_calibration_from_another_retrieval_mode_is_ignored(
+    monkeypatch, tmp_path, make_settings
+):
+    monkeypatch.setattr(generator, "_build_llm", lambda settings: _FakeLLM("Answer."))
+    weak = [_node("n1", "text", 0.1, source_org="WHO")]
+
+    result = generator.answer_question(
+        _FakeIndex(weak), "q?", _config(tmp_path), make_settings(),
+        calibration=_calibration(threshold=0.7, kind="hybrid"),
+    )
+
+    assert result.response.abstained is False
+    assert result.response.confidence_score is None

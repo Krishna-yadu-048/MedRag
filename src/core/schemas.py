@@ -19,6 +19,12 @@ class RAGResponse(BaseModel):
     sources: list[str] = Field(description="Source documents cited")
     confidence: str = Field(description="high, moderate, or low")
     disclaimer: str = Field(description="Domain-specific disclaimer")
+    confidence_score: float | None = Field(
+        default=None, description="Calibrated probability the answer is correct, if calibrated"
+    )
+    abstained: bool = Field(
+        default=False, description="True when retrieval was too weak and no answer was generated"
+    )
 
 class HealthResponse(BaseModel):
     project: str
