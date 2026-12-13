@@ -31,6 +31,9 @@ class AppSettings:
     groq_safeguard_model: str
     guardrail_timeout_seconds: float
     prompt_guard_threshold: float
+    # Fields below have defaults so older call sites (and tests) keep working.
+    llm_price_input_per_1m: float = 0.15
+    llm_price_output_per_1m: float = 0.60
 
     @classmethod
     def from_env(cls) -> "AppSettings":
@@ -59,6 +62,10 @@ class AppSettings:
             ),
             guardrail_timeout_seconds=float(os.getenv("GUARDRAIL_TIMEOUT_SECONDS", "2.0")),
             prompt_guard_threshold=float(os.getenv("PROMPT_GUARD_THRESHOLD", "0.5")),
+            # USD per 1M tokens; defaults are gpt-4o-mini list prices. Update if you
+            # change OPENAI_MODEL or OpenAI changes its pricing.
+            llm_price_input_per_1m=float(os.getenv("LLM_PRICE_INPUT_PER_1M", "0.15")),
+            llm_price_output_per_1m=float(os.getenv("LLM_PRICE_OUTPUT_PER_1M", "0.60")),
         )
 
 
