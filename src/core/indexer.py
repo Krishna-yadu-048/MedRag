@@ -128,12 +128,9 @@ def build_qdrant_client(settings: AppSettings) -> QdrantClientCompat:
 
 
 def _build_embed_model(settings: AppSettings):
-    from llama_index.embeddings.fastembed import FastEmbedEmbedding
+    from src.core.embeddings import build_embed_model
 
-    return FastEmbedEmbedding(
-        model_name=settings.embedding_model,
-        embed_batch_size=settings.embedding_batch_size,
-    )
+    return build_embed_model(settings)
 
 
 def _warm_embed_model(embed_model: Any) -> None:
@@ -147,7 +144,13 @@ def _build_vector_store(config: ProjectConfig, settings: AppSettings):
     from llama_index.vector_stores.qdrant import QdrantVectorStore
 
     client = build_qdrant_client(settings)
+    hybrid_kwargs = {}
+    if settings.hybrid_index:
+        # Without enable_hybrid, VECTOR_STORE_QUERY_MODE=hybrid fails at query time
+        # because the collection has no sparse vectors.
+        hybrid_kwargs = {"enable_hybrid": True, "fastembed_sparse_model": settings.sparse_model}
     return QdrantVectorStore(
         client=client,
         collection_name=config.collection_name,
+        **hybrid_kwargs,
     )

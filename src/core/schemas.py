@@ -1,9 +1,13 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
+from typing import Any
 
 from pydantic import BaseModel, Field
+
+from src.core.usage import QueryUsage
+
 
 class QueryRequest(BaseModel):
     question: str = Field(min_length=5, description="User question for the active project")
@@ -15,6 +19,12 @@ class RAGResponse(BaseModel):
     sources: list[str] = Field(description="Source documents cited")
     confidence: str = Field(description="high, moderate, or low")
     disclaimer: str = Field(description="Domain-specific disclaimer")
+    confidence_score: float | None = Field(
+        default=None, description="Calibrated probability the answer is correct, if calibrated"
+    )
+    abstained: bool = Field(
+        default=False, description="True when retrieval was too weak and no answer was generated"
+    )
 
 class HealthResponse(BaseModel):
     project: str
@@ -90,6 +100,9 @@ class EvalSummaryResponse(BaseModel):
     failed_cases: int
     success_rate: float
     success: bool
+    metric_means: dict[str, float | None] = Field(default_factory=dict)
+    latency_p95_ms: float | None = None
+    cost_per_query_usd: float | None = None
 
 
 class EvalRunResponse(BaseModel):
@@ -120,7 +133,23 @@ class GuardrailTestResponse(BaseModel):
 
 
 @dataclass(frozen=True)
+class RetrievedChunk:
+    """One retrieved chunk, in rank order, as the generator saw it."""
+
+    rank: int
+    node_id: str
+    text: str
+    score: float | None
+    source: str
+    metadata: dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
 class QueryArtifacts:
     response: RAGResponse
     retrieval_context: list[str]
+    retrieved: list[RetrievedChunk] = field(default_factory=list)
+    usage: QueryUsage = field(default_factory=QueryUsage)
+    retrieval_ms: float = 0.0
+    latency_ms: float = 0.0
 

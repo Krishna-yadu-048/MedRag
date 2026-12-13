@@ -1,0 +1,6 @@
+# Training-only dependencies, installed in a separate venv (see finetune/README.md).
+# Install a CUDA build of torch first; the RTX 50-series needs torch 2.7+ built for CUDA 12.8.
+sentence-transformers>=3.3,<6
+datasets>=2.20,<5
+accelerate>=0.26
+onnx>=1.16,<2

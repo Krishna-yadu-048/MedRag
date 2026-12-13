@@ -1,12 +1,16 @@
 from __future__ import annotations
 
 import os
+import uuid
 from urllib.parse import quote
 
 import requests
 import streamlit as st
 
 API_BASE_URL = os.getenv("API_BASE_URL", "http://localhost:8000")
+# Client key for read and query routes. The admin key is never read from the
+# environment here: an operator types it into the sidebar for admin actions.
+API_KEY = os.getenv("API_KEY", "")
 QUERY_TIMEOUT_SECONDS = 120
 REINDEX_TIMEOUT_SECONDS = 600
 EVAL_TIMEOUT_SECONDS = 900
@@ -49,6 +53,19 @@ OUTPUT_GUARDRAIL_PRESETS = {
 }
 
 
+def _headers(admin: bool = False) -> dict[str, str]:
+    session_id = st.session_state.setdefault("session_id", uuid.uuid4().hex)
+    key = st.session_state.get("admin_key", "") if admin else API_KEY
+    headers = {"X-End-User": session_id}
+    if key:
+        headers["X-API-Key"] = key
+    return headers
+
+
+def _admin_key_entered() -> bool:
+    return bool(st.session_state.get("admin_key"))
+
+
 def _get_health() -> dict | None:
     try:
         response = requests.get(f"{API_BASE_URL}/health", timeout=10)
@@ -60,7 +77,7 @@ def _get_health() -> dict | None:
 
 def _get_sources() -> tuple[dict | None, str | None]:
     try:
-        response = requests.get(f"{API_BASE_URL}/sources", timeout=10)
+        response = requests.get(f"{API_BASE_URL}/sources", headers=_headers(), timeout=10)
         response.raise_for_status()
         return response.json(), None
     except requests.RequestException as exc:
@@ -71,6 +88,7 @@ def _reindex_sources() -> tuple[dict | None, str | None]:
     try:
         response = requests.post(
             f"{API_BASE_URL}/sources/reindex",
+            headers=_headers(admin=True),
             timeout=REINDEX_TIMEOUT_SECONDS,
         )
         response.raise_for_status()
@@ -81,7 +99,9 @@ def _reindex_sources() -> tuple[dict | None, str | None]:
 
 def _get_latest_eval_results() -> tuple[dict | None, str | None]:
     try:
-        response = requests.get(f"{API_BASE_URL}/evals/medrag/latest", timeout=10)
+        response = requests.get(
+            f"{API_BASE_URL}/evals/medrag/latest", headers=_headers(), timeout=10
+        )
         if response.status_code == 404:
             return None, None
         response.raise_for_status()
@@ -94,6 +114,7 @@ def _run_eval() -> tuple[dict | None, str | None]:
     try:
         response = requests.post(
             f"{API_BASE_URL}/evals/medrag/run",
+            headers=_headers(admin=True),
             timeout=EVAL_TIMEOUT_SECONDS,
         )
         response.raise_for_status()
@@ -104,7 +125,9 @@ def _run_eval() -> tuple[dict | None, str | None]:
 
 def _get_guardrail_status() -> tuple[dict | None, str | None]:
     try:
-        response = requests.get(f"{API_BASE_URL}/guardrails/status", timeout=10)
+        response = requests.get(
+            f"{API_BASE_URL}/guardrails/status", headers=_headers(), timeout=10
+        )
         response.raise_for_status()
         return response.json(), None
     except requests.RequestException as exc:
@@ -116,6 +139,7 @@ def _test_input_guardrail(question: str) -> tuple[dict | None, str | None]:
         response = requests.post(
             f"{API_BASE_URL}/guardrails/test-input",
             json={"question": question},
+            headers=_headers(admin=True),
             timeout=GUARDRAIL_TEST_TIMEOUT_SECONDS,
         )
         response.raise_for_status()
@@ -129,6 +153,7 @@ def _test_output_guardrail(question: str, answer: str) -> tuple[dict | None, str
         response = requests.post(
             f"{API_BASE_URL}/guardrails/test-output",
             json={"question": question, "answer": answer},
+            headers=_headers(admin=True),
             timeout=GUARDRAIL_TEST_TIMEOUT_SECONDS,
         )
         response.raise_for_status()
@@ -218,6 +243,26 @@ def _render_eval_results(payload: dict) -> None:
         f"Success rate: {summary['success_rate'] * 100:.1f}%."
     )
 
+    metric_means = summary.get("metric_means") or {}
+    if metric_means:
+        st.subheader("Metric Averages")
+        st.caption(
+            "Means across the golden set; see eval/RESULTS.md for 95% confidence intervals."
+        )
+        st.dataframe(
+            [
+                {"Metric": name, "Mean": _format_score(value)}
+                for name, value in metric_means.items()
+            ],
+            use_container_width=True,
+            hide_index=True,
+        )
+        extra_cols = st.columns(2)
+        if summary.get("latency_p95_ms") is not None:
+            extra_cols[0].metric("p95 latency", f"{summary['latency_p95_ms']:.0f} ms")
+        if summary.get("cost_per_query_usd") is not None:
+            extra_cols[1].metric("Cost / query", f"${summary['cost_per_query_usd']:.5f}")
+
     case_rows = [
         {
             "Case": case["id"],
@@ -281,6 +326,17 @@ if health_payload:
 else:
     st.warning("API is not reachable yet. Start the FastAPI app before using the UI.")
 
+with st.sidebar:
+    st.subheader("Admin")
+    st.text_input(
+        "Admin API key",
+        type="password",
+        key="admin_key",
+        help="Needed to upload, delete or reindex sources, run evals and test guardrails.",
+    )
+    if not API_KEY:
+        st.caption("API_KEY is not set for the UI; protected routes will return 401.")
+
 query_tab, sources_tab, eval_tab, guardrails_tab = st.tabs(
     ["Ask Questions", "Uploaded Sources", "Eval Results", "Guardrails"]
 )
@@ -300,6 +356,7 @@ with query_tab:
                     response = requests.post(
                         f"{API_BASE_URL}/query",
                         json={"question": question},
+                        headers=_headers(),
                         timeout=QUERY_TIMEOUT_SECONDS,
                     )
             except requests.ReadTimeout:
@@ -313,6 +370,11 @@ with query_tab:
                 if response.ok:
                     data = response.json()
                     st.subheader("Answer")
+                    if data.get("abstained"):
+                        st.warning(
+                            "No answer generated: the closest guideline passages scored below "
+                            "the evidence threshold."
+                        )
                     st.write(data["answer"])
 
                     st.subheader("Evidence")
@@ -322,8 +384,13 @@ with query_tab:
                     for source in data["sources"]:
                         st.write(f"- {source}")
 
-                    st.caption(f"Confidence: {data['confidence']}")
+                    score = data.get("confidence_score")
+                    score_text = f" ({score:.0%} calibrated)" if score is not None else ""
+                    st.caption(f"Confidence: {data['confidence']}{score_text}")
                     st.info(data["disclaimer"])
+                elif response.status_code == 429:
+                    wait = response.headers.get("Retry-After", "a few")
+                    st.warning(f"Too many questions in a short time. Try again in {wait} seconds.")
                 else:
                     st.error(response.text)
 
@@ -352,6 +419,7 @@ with sources_tab:
                                 "application/pdf",
                             )
                         },
+                        headers=_headers(admin=True),
                         timeout=60,
                     )
                     response.raise_for_status()
@@ -386,6 +454,7 @@ with sources_tab:
                     with st.spinner("Deleting the source and rebuilding the index..."):
                         response = requests.delete(
                             f"{API_BASE_URL}/sources/{quote(selected_source or '', safe='')}",
+                            headers=_headers(admin=True),
                             timeout=30,
                         )
                         response.raise_for_status()

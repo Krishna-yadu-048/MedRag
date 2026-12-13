@@ -13,9 +13,9 @@ MedRAG is an educational evidence assistant. It does not diagnose, prescribe, re
 - **Vector store**: Qdrant
 - **Embeddings**: FastEmbed (`BAAI/bge-small-en-v1.5`, local, no API key needed)
 - **Generation**: OpenAI (`gpt-4o-mini` by default)
-- **Document parsing**: LlamaParse (guideline PDFs) + PubMed (`PubmedReader`)
+- **Document parsing**: LlamaParse v2 via the `llama-cloud` SDK (guideline PDFs, one document per page) + PubMed (`PubmedReader`)
 - **Guardrails**: Groq-hosted Prompt Guard (input) and a policy-driven safeguard model (output)
-- **Eval**: DeepEval (faithfulness, answer relevancy, contextual relevancy) against a golden dataset
+- **Eval**: 44-question golden set + 32-prompt guardrail set; retrieval metrics, DeepEval/GEval answer quality, claim-level citation checks, abstention and confidence calibration, guardrail ROC, bootstrap CIs and a CI regression gate ([eval/README.md](eval/README.md), results in [eval/RESULTS.md](eval/RESULTS.md))
 
 ## Architecture
 
@@ -200,7 +200,7 @@ flowchart LR
 
 ```bash
 cp .env.example .env
-# fill in OPENAI_API_KEY, LLAMA_CLOUD_API_KEY, and (optionally) GROQ_API_KEY
+# fill in OPENAI_API_KEY, LLAMA_CLOUD_API_KEY, API_KEY, ADMIN_API_KEY and (optionally) GROQ_API_KEY
 docker compose up -d
 ```
 
@@ -228,24 +228,108 @@ docker compose up -d
 | `GROQ_SAFEGUARD_MODEL` | `openai/gpt-oss-safeguard-20b` | Output guardrail model |
 | `PROMPT_GUARD_THRESHOLD` | `0.5` | Malicious-score cutoff for the input guardrail |
 | `GUARDRAIL_TIMEOUT_SECONDS` | `2.0` | Per-guard-call timeout before failing open |
-
-> ⚠️ `docker-compose.yml`'s `api` service does **not** pass through `PUBMED_ENABLED` / `PUBMED_QUERY_LIMIT` / `PUBMED_MAX_RESULTS` / `MAX_GUIDELINE_FILES` — only the one-shot `indexer` service does. Changing those in `.env` and reindexing via the UI's "Reindex" button (which hits the `api` container) will silently use the code defaults instead. Rerun the `indexer` service to pick up changes.
+| `SIMILARITY_TOP_K` | `8` | Chunks retrieved and passed to the generator |
+| `HYBRID_INDEX` | `false` | Also store BM25 sparse vectors (required for `hybrid` mode; reindex after changing) |
+| `ABSTAIN_THRESHOLD` | `auto` | Decline when the top retrieval score is below this; `auto` uses `calibration.json`, `0` turns it off |
+| `LLM_PRICE_INPUT_PER_1M` / `LLM_PRICE_OUTPUT_PER_1M` | `0.15` / `0.60` | USD per 1M tokens for per-query cost tracking |
+| `PARSE_CACHE_ENABLED` | `true` | Reuse saved LlamaParse output for unchanged PDFs |
+| `LLAMA_PARSE_TIER` | `agentic` | LlamaParse v2 tier: `fast`, `cost_effective`, `agentic` or `agentic_plus` |
+| `EVAL_JUDGE_MODEL` | `gpt-4.1-mini` | Judge model for DeepEval, GEval and citation checks |
+| `API_KEY` / `ADMIN_API_KEY` | — | Client and admin API keys (see API reference) |
+| `ALLOW_NO_AUTH` | `false` | Let the API start without keys (local development only) |
+| `RATE_LIMIT_PER_MINUTE` | `20` | `/query` requests per user per minute; `0` disables |
+| `MAX_UPLOAD_MB` | `25` | Largest accepted PDF upload |
+| `LOG_FORMAT` | `json` | `json` (one object per line) or `text` |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | — | OTLP/HTTP endpoint for traces, e.g. `http://jaeger:4318` |
+| `GRAFANA_ADMIN_PASSWORD` | `change-me` | Grafana login for the observability profile |
+| `EMBEDDING_MODEL_PATH` | — | Folder with a fine-tuned `model.onnx`; set `EMBEDDING_MODEL` to its own name |
 
 ## API reference
 
-| Method | Path | Purpose |
+Every route except `/health` needs an `X-API-Key` header. `API_KEY` (held by the UI) opens
+the read and query routes; `ADMIN_API_KEY` is required for anything that changes the
+corpus or spends money on evals and guardrail tests. The UI never stores the admin key:
+an operator types it into the sidebar. The API refuses to start without both keys unless
+`ALLOW_NO_AUTH=true` (local development only).
+
+| Method | Path | Purpose | Key |
+|---|---|---|---|
+| `GET` | `/health` | Project/collection readiness | none |
+| `GET` | `/sources` | Uploaded PDFs + PubMed ingestion status | client |
+| `POST` | `/sources/upload` | Upload a guideline PDF (PDF content only, max `MAX_UPLOAD_MB`) | admin |
+| `DELETE` | `/sources/{filename}` | Remove a guideline PDF | admin |
+| `POST` | `/sources/reindex` | Rebuild the Qdrant collection | admin |
+| `POST` | `/query` | Ask a question (runs both guardrails; `RATE_LIMIT_PER_MINUTE` per user) | client |
+| `GET` | `/guardrails/status` | Whether guardrails are enabled + configured models/threshold | client |
+| `POST` | `/guardrails/test-input` | Run only the input guardrail on a question | admin |
+| `POST` | `/guardrails/test-output` | Run only the output guardrail on a question/answer pair | admin |
+| `POST` | `/evals/medrag/run` | Run the golden-set answer eval | admin |
+| `GET` | `/evals/medrag/latest` | Latest local eval results | client |
+
+## Observability
+
+Offline evals say how good the system was on the golden set; observability says what it
+is doing now.
+
+- **Traces.** Each request gets an OpenTelemetry trace with spans for retrieval
+  (chunk count, top score), generation (model, tokens, cost), the abstain decision and
+  each guardrail. Spans are exported over OTLP/HTTP when `OTEL_EXPORTER_OTLP_ENDPOINT`
+  is set.
+- **Logs.** One JSON line per request with the request id (also returned as
+  `X-Request-ID`), trace id, route, status, latency, top score, abstained flag, tokens,
+  cost and each guardrail outcome. Question text is never logged, because it can
+  contain personal health information.
+- **Metrics.** `GET /metrics` serves Prometheus metrics: request and per-stage latency,
+  answered vs abstained queries, guardrail blocks, guardrail calls that failed open,
+  tokens, cost, and histograms of the top retrieval score and calibrated confidence.
+  It holds aggregates only and is meant for the internal Prometheus scrape; in
+  production nginx does not route it.
+
+Run the local stack (Jaeger, Prometheus, Grafana with a provisioned dashboard):
+
+```bash
+# in .env: OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4318 and GRAFANA_ADMIN_PASSWORD=...
+docker compose --profile observability up -d
+```
+
+- Grafana: http://localhost:3000 → MedRAG overview
+- Jaeger: http://localhost:16686 → service `medrag-api`
+- Prometheus: http://localhost:9090
+
+The dashboard tracks queries per minute, abstention rate, daily cost, p50/p95 latency,
+p95 per stage, guardrail blocks and fail-open errors, token rate, HTTP errors, and the
+median and p10 of the top retrieval score. A rising abstention rate or a falling top
+score means users are asking about things the index doesn't cover.
+
+## Evaluation
+
+`python -m eval` measures every layer of the pipeline and writes versioned JSON to
+`eval/results/`; [eval/RESULTS.md](eval/RESULTS.md) is generated from those files.
+See [eval/README.md](eval/README.md) for datasets, metric definitions and limits.
+
+| Command | What it measures | Cost |
 |---|---|---|
-| `GET` | `/health` | Project/collection readiness |
-| `GET` | `/sources` | Uploaded PDFs + PubMed ingestion status |
-| `POST` | `/sources/upload` | Upload a guideline PDF |
-| `DELETE` | `/sources/{filename}` | Remove a guideline PDF |
-| `POST` | `/sources/reindex` | Rebuild the Qdrant collection |
-| `POST` | `/query` | Ask a question (runs both guardrails) |
-| `GET` | `/guardrails/status` | Whether guardrails are enabled + configured models/threshold |
-| `POST` | `/guardrails/test-input` | Run only the input guardrail on a question |
-| `POST` | `/guardrails/test-output` | Run only the output guardrail on a question/answer pair |
-| `POST` | `/evals/medrag/run` | Run the DeepEval golden-dataset suite |
-| `GET` | `/evals/medrag/latest` | Latest local eval results |
+| `uv run python -m eval retrieval` | Hit@k, MRR, nDCG, keyword coverage, paraphrase stability, latency | Free (local embeddings) |
+| `uv run python -m eval answers` | Correctness, groundedness, context precision/recall, citation recall/precision, abstention, cost/query | OpenAI |
+| `uv run python -m eval calibrate --answers ... --write` | Fits the abstention threshold and confidence calibration on dev, reports on test | Free |
+| `uv run python -m eval guardrails` | Attack recall, benign false-positive rate, AUROC, threshold sweep | Groq |
+| `uv run python -m eval compare A.json B.json` | Paired bootstrap test between two configurations | Free |
+| `uv run python -m eval gate` | Fails CI on metric floors or regressions vs `eval/baseline.json` | Free |
+
+Answers cite the passages they use as `[1]`, `[2]`, and each response carries a
+calibrated `confidence_score` and an `abstained` flag. CI runs the unit tests and the
+retrieval eval on every pull request, adds the answer eval on pushes to `main`, and
+deployment only proceeds when the gate passes.
+
+## Embedding fine-tuning
+
+`finetune/` adapts `bge-small-en-v1.5` to the guideline corpus. An LLM writes synthetic
+questions per chunk, questions too close to the golden set are filtered out, the base
+model mines hard negatives, and the model is trained with a contrastive loss on a local
+GPU, then exported to ONNX. The app loads the export through FastEmbed
+(`EMBEDDING_MODEL_PATH`), so the API image doesn't need PyTorch. The gain is measured on
+the hand-written golden set with the paired bootstrap test; see
+[finetune/README.md](finetune/README.md).
 
 ## Development
 

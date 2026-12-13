@@ -130,3 +130,36 @@ def test_check_safeguard_policy_noop_without_key():
     result = check_safeguard_policy("question", "answer", POLICY, _settings(groq_api_key=None))
 
     assert result.allowed is True
+
+
+def test_score_prompt_injection_returns_raw_value_and_latency(monkeypatch):
+    from src.core.guardrails import score_prompt_injection
+
+    monkeypatch.setattr("src.core.guardrails._groq_client", lambda settings: _mock_client("0.25"))
+
+    score = score_prompt_injection("question", _settings())
+
+    assert score.value == 0.25 and score.error is None and score.latency_ms >= 0
+
+
+def test_score_prompt_injection_records_errors(monkeypatch):
+    from src.core.guardrails import score_prompt_injection
+
+    monkeypatch.setattr("src.core.guardrails._groq_client", lambda settings: _erroring_client())
+
+    score = score_prompt_injection("question", _settings())
+
+    assert score.value is None and "ConnectTimeout" in score.error
+
+
+def test_score_safeguard_policy_keeps_rationale(monkeypatch):
+    from src.core.guardrails import score_safeguard_policy
+
+    monkeypatch.setattr(
+        "src.core.guardrails._groq_client",
+        lambda settings: _mock_client('{"violation": 1, "rationale": "personal dose"}'),
+    )
+
+    score = score_safeguard_policy("q", "a", POLICY, _settings())
+
+    assert score.value == 1.0 and score.detail == "personal dose"

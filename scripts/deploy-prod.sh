@@ -68,11 +68,20 @@ render_runtime_env() {
   local template_file="$1"
   local secret_file="$2"
 
+  if ! jq -e '(.API_KEY // "") != "" and (.ADMIN_API_KEY // "") != ""' "${secret_file}" >/dev/null; then
+    log "Secret is missing API_KEY or ADMIN_API_KEY; add both before deploying"
+    exit 1
+  fi
   cp "${template_file}" "${RUNTIME_ENV_FILE}"
   {
     printf 'APP_IMAGE=%s\n' "${APP_IMAGE}"
     printf 'OPENAI_API_KEY=%s\n' "$(jq -er '.OPENAI_API_KEY' "${secret_file}")"
     printf 'LLAMA_CLOUD_API_KEY=%s\n' "$(jq -er '.LLAMA_CLOUD_API_KEY' "${secret_file}")"
+    # Required: the API refuses to start without both keys.
+    printf 'API_KEY=%s\n' "$(jq -er '.API_KEY' "${secret_file}")"
+    printf 'ADMIN_API_KEY=%s\n' "$(jq -er '.ADMIN_API_KEY' "${secret_file}")"
+    # Optional: without it the guardrails are off.
+    printf 'GROQ_API_KEY=%s\n' "$(jq -r '.GROQ_API_KEY // empty' "${secret_file}")"
   } >> "${RUNTIME_ENV_FILE}"
   chmod 600 "${RUNTIME_ENV_FILE}"
 }

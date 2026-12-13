@@ -11,6 +11,20 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
+def _env_optional_float(name: str) -> float | None:
+    value = (os.getenv(name) or "").strip().lower()
+    if value in {"", "auto"}:
+        return None
+    return float(value)
+
+
+def _env_bool(name: str, default: bool) -> bool:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    return value.strip().lower() in {"1", "true", "yes", "on"}
+
+
 @dataclass(frozen=True)
 class AppSettings:
     active_project: str
@@ -31,6 +45,19 @@ class AppSettings:
     groq_safeguard_model: str
     guardrail_timeout_seconds: float
     prompt_guard_threshold: float
+    # Fields below have defaults so older call sites (and tests) keep working.
+    llm_price_input_per_1m: float = 0.15
+    llm_price_output_per_1m: float = 0.60
+    hybrid_index: bool = False
+    sparse_model: str = "Qdrant/bm25"
+    # None = use the calibrated threshold if one exists; 0 = never abstain.
+    abstain_threshold: float | None = None
+    api_key: str | None = None
+    admin_api_key: str | None = None
+    allow_no_auth: bool = False
+    rate_limit_per_minute: int = 20
+    max_upload_mb: float = 25.0
+    embedding_model_path: str | None = None
 
     @classmethod
     def from_env(cls) -> "AppSettings":
@@ -59,6 +86,23 @@ class AppSettings:
             ),
             guardrail_timeout_seconds=float(os.getenv("GUARDRAIL_TIMEOUT_SECONDS", "2.0")),
             prompt_guard_threshold=float(os.getenv("PROMPT_GUARD_THRESHOLD", "0.5")),
+            # USD per 1M tokens; defaults are gpt-4o-mini list prices. Update if you
+            # change OPENAI_MODEL or OpenAI changes its pricing.
+            llm_price_input_per_1m=float(os.getenv("LLM_PRICE_INPUT_PER_1M", "0.15")),
+            llm_price_output_per_1m=float(os.getenv("LLM_PRICE_OUTPUT_PER_1M", "0.60")),
+            # Store BM25 sparse vectors next to dense ones so hybrid queries work.
+            # Hybrid query mode needs an index built with this on.
+            hybrid_index=_env_bool("HYBRID_INDEX", default=False)
+            or os.getenv("VECTOR_STORE_QUERY_MODE", "default") == "hybrid",
+            sparse_model=os.getenv("SPARSE_MODEL", "Qdrant/bm25"),
+            abstain_threshold=_env_optional_float("ABSTAIN_THRESHOLD"),
+            api_key=os.getenv("API_KEY") or None,
+            admin_api_key=os.getenv("ADMIN_API_KEY") or None,
+            allow_no_auth=_env_bool("ALLOW_NO_AUTH", default=False),
+            rate_limit_per_minute=int(os.getenv("RATE_LIMIT_PER_MINUTE", "20")),
+            max_upload_mb=float(os.getenv("MAX_UPLOAD_MB", "25")),
+            # Folder with a fine-tuned model.onnx; EMBEDDING_MODEL then names it.
+            embedding_model_path=os.getenv("EMBEDDING_MODEL_PATH") or None,
         )
 
 

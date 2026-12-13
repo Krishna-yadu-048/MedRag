@@ -25,8 +25,12 @@ services:
       PUBMED_ENABLED: ${PUBMED_ENABLED:-true}
       PUBMED_QUERY_LIMIT: ${PUBMED_QUERY_LIMIT:-1}
       PUBMED_MAX_RESULTS: ${PUBMED_MAX_RESULTS:-5}
+      VECTOR_STORE_QUERY_MODE: ${VECTOR_STORE_QUERY_MODE:-default}
+      HYBRID_INDEX: ${HYBRID_INDEX:-false}
+      EMBEDDING_MODEL_PATH: ${EMBEDDING_MODEL_PATH:-}
     volumes:
       - ./src/projects/medrag/data:/app/src/projects/medrag/data
+      - ./models:/app/models:ro
     depends_on:
       - qdrant
     command:
@@ -54,8 +58,27 @@ services:
       EMBEDDING_BATCH_SIZE: ${EMBEDDING_BATCH_SIZE:-16}
       CHUNK_SIZE: ${CHUNK_SIZE:-1024}
       CHUNK_OVERLAP: ${CHUNK_OVERLAP:-100}
+      SIMILARITY_TOP_K: ${SIMILARITY_TOP_K:-8}
+      VECTOR_STORE_QUERY_MODE: ${VECTOR_STORE_QUERY_MODE:-default}
+      HYBRID_INDEX: ${HYBRID_INDEX:-false}
+      ABSTAIN_THRESHOLD: ${ABSTAIN_THRESHOLD:-auto}
+      API_KEY: ${API_KEY:-}
+      ADMIN_API_KEY: ${ADMIN_API_KEY:-}
+      ALLOW_NO_AUTH: ${ALLOW_NO_AUTH:-false}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-20}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-25}
+      LOG_FORMAT: ${LOG_FORMAT:-json}
+      # Set to http://jaeger:4318 when running with --profile observability
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_SERVICE_NAME: medrag-api
+      MAX_GUIDELINE_FILES: ${MAX_GUIDELINE_FILES:-3}
+      PUBMED_ENABLED: ${PUBMED_ENABLED:-true}
+      PUBMED_QUERY_LIMIT: ${PUBMED_QUERY_LIMIT:-1}
+      PUBMED_MAX_RESULTS: ${PUBMED_MAX_RESULTS:-5}
+      EMBEDDING_MODEL_PATH: ${EMBEDDING_MODEL_PATH:-}
     volumes:
       - ./src/projects/medrag/data:/app/src/projects/medrag/data
+      - ./models:/app/models:ro
     depends_on:
       - qdrant
       - indexer
@@ -76,6 +99,7 @@ services:
       dockerfile: Dockerfile
     environment:
       API_BASE_URL: http://api:8000
+      API_KEY: ${API_KEY:-}
     depends_on:
       - api
     command:
@@ -88,6 +112,45 @@ services:
       - "8501:8501"
     restart: unless-stopped
 
+  # Observability stack: docker compose --profile observability up -d
+  jaeger:
+    image: jaegertracing/all-in-one:1.76.0
+    profiles: ["observability"]
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "127.0.0.1:16686:16686"
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    profiles: ["observability"]
+    volumes:
+      - ./deploy/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "127.0.0.1:9090:9090"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    profiles: ["observability"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-change-me}
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+    volumes:
+      - ./deploy/observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - prometheus
+      - jaeger
+    restart: unless-stopped
+
 volumes:
   qdrant_data:
+  grafana_data:
 

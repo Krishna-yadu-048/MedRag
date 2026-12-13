@@ -1,0 +1,9 @@
+{
+  "slope": 5.250926,
+  "intercept": -2.232852,
+  "abstain_threshold": 0.720971,
+  "score_kind": "default",
+  "fitted_on": "dev split, dataset 22a9577801f5",
+  "n_examples": 18,
+  "embedding_model": "BAAI/bge-small-en-v1.5"
+}

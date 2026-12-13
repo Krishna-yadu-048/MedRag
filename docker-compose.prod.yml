@@ -44,6 +44,7 @@ services:
     image: ${APP_IMAGE}
     environment:
       API_BASE_URL: http://api:8000
+      API_KEY: ${API_KEY}
     depends_on:
       - api
     command:

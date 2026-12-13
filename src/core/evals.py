@@ -1,13 +1,10 @@
+"""Run the golden-set answer eval for the API / UI and keep the latest result."""
+
 from __future__ import annotations
 
-import json
-import re
-from datetime import UTC, datetime
+import os
 from pathlib import Path
 
-from deepeval.test_case import LLMTestCase
-
-from eval.shared.metrics import build_rag_metrics
 from src.core.schemas import (
     EvalCaseResultResponse,
     EvalMetricResultResponse,
@@ -16,19 +13,14 @@ from src.core.schemas import (
 )
 from src.core.service import RAGService
 
-def _display_metric_name(metric: object) -> str:
-    raw_name = getattr(metric, "name", None) or type(metric).__name__.removesuffix("Metric")
-    spaced = re.sub(r"(?<!^)(?=[A-Z])", " ", str(raw_name)).strip()
-    return " ".join(spaced.split())
 
 def _results_dir(service: RAGService) -> Path:
     return service.config.data_dir / "evals"
 
+
 def _latest_results_path(service: RAGService) -> Path:
     return _results_dir(service) / f"{service.config.name}_latest.json"
 
-def load_eval_dataset(service: RAGService) -> list[dict]:
-    return json.loads(service.config.golden_dataset_path.read_text())
 
 def load_latest_eval_result(service: RAGService) -> EvalRunResponse | None:
     path = _latest_results_path(service)
@@ -36,102 +28,94 @@ def load_latest_eval_result(service: RAGService) -> EvalRunResponse | None:
         return None
     return EvalRunResponse.model_validate_json(path.read_text())
 
+
 def save_latest_eval_result(service: RAGService, result: EvalRunResponse) -> Path:
     path = _latest_results_path(service)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(result.model_dump_json(indent=2))
     return path
 
+
+def _case_success(case: dict) -> bool:
+    if case["category"] == "unanswerable":
+        return bool(case["abstained"])
+    if case["abstained"]:
+        return False
+    return all(detail["success"] for detail in case["metric_details"])
+
+
+def record_to_response(record: dict, project: str, collection_name: str) -> EvalRunResponse:
+    """Convert an eval run record (eval/records.py) into the API response model."""
+    cases = []
+    for case in record["cases"]:
+        metric_rows = [EvalMetricResultResponse(**detail) for detail in case["metric_details"]]
+        if not metric_rows:
+            for name, value in case["metrics"].items():
+                metric_rows.append(
+                    EvalMetricResultResponse(
+                        name=name, score=value, threshold=None, success=value == 1.0
+                    )
+                )
+        cases.append(
+            EvalCaseResultResponse(
+                id=case["id"],
+                query=case["query"],
+                expected_answer=case["expected_answer"],
+                actual_answer=case["answer"],
+                sources=case["sources"],
+                retrieval_context=case.get("context_preview", []),
+                metrics=metric_rows,
+                success=_case_success(case),
+            )
+        )
+    passed = sum(1 for case in cases if case.success)
+    started = record["created_at"]
+    summary = EvalSummaryResponse(
+        project=project,
+        collection_name=collection_name,
+        started_at=started,
+        completed_at=record.get("completed_at", started),
+        duration_seconds=record.get("duration_seconds", 0.0),
+        dataset_size=len(cases),
+        passed_cases=passed,
+        failed_cases=len(cases) - passed,
+        success_rate=round(passed / len(cases), 4) if cases else 0.0,
+        success=passed == len(cases),
+        metric_means={name: value["mean"] for name, value in record["metrics"].items()},
+        latency_p95_ms=record.get("latency", {}).get("p95_ms"),
+        cost_per_query_usd=record.get("cost", {}).get("generation_per_query_usd"),
+    )
+    return EvalRunResponse(summary=summary, cases=cases)
+
+
 def run_medrag_eval(service: RAGService) -> EvalRunResponse:
+    from datetime import UTC, datetime
+
+    from eval.dataset import load_golden, select
+    from eval.judge import openai_judge
+    from eval.runners.answers import run_answer_eval
+    from eval.shared.metrics import build_rag_metrics
+
     if not service.collection_ready():
         raise FileNotFoundError(
             f"Qdrant collection '{service.config.collection_name}' is missing. "
             "Run the indexing command first."
         )
-
-    dataset = load_eval_dataset(service)
-    started_at = datetime.now(UTC)
-    case_results: list[EvalCaseResultResponse] = []
-
-    for item in dataset:
-        query_result = service.query(item["query"])
-        test_case = LLMTestCase(
-            input=item["query"],
-            actual_output=query_result.response.answer,
-            expected_output=item["expected_answer"],
-            retrieval_context=query_result.retrieval_context,
-        )
-
-        metric_results: list[EvalMetricResultResponse] = []
-        case_success = True
-        for metric in build_rag_metrics():
-            try:
-                metric.measure(test_case, _show_indicator=False)
-                metric_success = bool(getattr(metric, "success", False))
-                metric_results.append(
-                    EvalMetricResultResponse(
-                        name=_display_metric_name(metric),
-                        score=(
-                            float(metric.score) if getattr(metric, "score", None) is not None else None
-                        ),
-                        threshold=(
-                            float(metric.threshold)
-                            if getattr(metric, "threshold", None) is not None
-                            else None
-                        ),
-                        success=metric_success,
-                        reason=getattr(metric, "reason", None),
-                        error=getattr(metric, "error", None),
-                    )
-                )
-                case_success = case_success and metric_success
-            except Exception as exc:
-                metric_results.append(
-                    EvalMetricResultResponse(
-                        name=_display_metric_name(metric),
-                        score=None,
-                        threshold=(
-                            float(metric.threshold)
-                            if getattr(metric, "threshold", None) is not None
-                            else None
-                        ),
-                        success=False,
-                        reason=None,
-                        error=str(exc),
-                    )
-                )
-                case_success = False
-
-        case_results.append(
-            EvalCaseResultResponse(
-                id=item["id"],
-                query=item["query"],
-                expected_answer=item["expected_answer"],
-                actual_answer=query_result.response.answer,
-                sources=query_result.response.sources,
-                retrieval_context=query_result.retrieval_context,
-                metrics=metric_results,
-                success=case_success,
-            )
-        )
-    completed_at = datetime.now(UTC)
-    passed_cases = sum(1 for case in case_results if case.success)
-    failed_cases = len(case_results) - passed_cases
-
-    summary = EvalSummaryResponse(
-        project=service.config.name,
-        collection_name=service.config.collection_name,
-        started_at=started_at,
-        completed_at=completed_at,
-        duration_seconds=round((completed_at - started_at).total_seconds(), 2),
-        dataset_size=len(case_results),
-        passed_cases=passed_cases,
-        failed_cases=failed_cases,
-        success_rate=round(passed_cases / len(case_results), 4) if case_results else 0.0,
-        success=failed_cases == 0,
+    split = os.getenv("EVAL_SPLIT", "all")
+    items = select(load_golden(service.config.golden_dataset_path), split=split)
+    started = datetime.now(UTC)
+    record = run_answer_eval(
+        service,
+        items,
+        label="api",
+        split=split,
+        dataset_path=service.config.golden_dataset_path,
+        metrics_factory=build_rag_metrics,
+        judge=openai_judge(),
     )
-    result = EvalRunResponse(summary=summary, cases=case_results)
+    completed = datetime.now(UTC)
+    record["completed_at"] = completed.isoformat(timespec="seconds")
+    record["duration_seconds"] = round((completed - started).total_seconds(), 2)
+    result = record_to_response(record, service.config.name, service.config.collection_name)
     save_latest_eval_result(service, result)
     return result
-
-    

@@ -3,10 +3,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
+from src.core.confidence import Calibration, load_calibration
 from src.core.generator import answer_question
 from src.core.indexer import build_index, collection_exists, load_index
 from src.core.projects import ProjectDefinition, get_project_definition
-from src.core.schemas import QueryArtifacts
+from src.core.retriever import retrieve_chunks
+from src.core.schemas import QueryArtifacts, RetrievedChunk
 from src.core.settings import AppSettings, get_settings
 
 @dataclass
@@ -14,6 +16,8 @@ class RAGService:
     definition: ProjectDefinition
     settings: AppSettings
     index: Any | None = None
+    _calibration: Calibration | None = None
+    _calibration_loaded: bool = False
 
     @classmethod
     def from_project_name(
@@ -59,4 +63,18 @@ class RAGService:
             question=question,
             config=self.config,
             settings=self.settings,
+            calibration=self.calibration,
         )
+
+    @property
+    def calibration(self) -> Calibration | None:
+        """Calibration fitted by `python -m eval calibrate`, loaded once per process."""
+        if not self._calibration_loaded:
+            self._calibration = load_calibration(self.config.data_dir)
+            self._calibration_loaded = True
+        return self._calibration
+
+    def retrieve(self, question: str) -> list[RetrievedChunk]:
+        """Retrieval only (no LLM call). Used by the retrieval eval."""
+        index = self.ensure_index_loaded()
+        return retrieve_chunks(index=index, question=question, settings=self.settings)
