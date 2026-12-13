@@ -241,6 +241,7 @@ docker compose up -d
 | `LOG_FORMAT` | `json` | `json` (one object per line) or `text` |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | — | OTLP/HTTP endpoint for traces, e.g. `http://jaeger:4318` |
 | `GRAFANA_ADMIN_PASSWORD` | `change-me` | Grafana login for the observability profile |
+| `EMBEDDING_MODEL_PATH` | — | Folder with a fine-tuned `model.onnx`; set `EMBEDDING_MODEL` to its own name |
 
 ## API reference
 
@@ -318,6 +319,16 @@ Answers cite the passages they use as `[1]`, `[2]`, and each response carries a
 calibrated `confidence_score` and an `abstained` flag. CI runs the unit tests and the
 retrieval eval on every pull request, adds the answer eval on pushes to `main`, and
 deployment only proceeds when the gate passes.
+
+## Embedding fine-tuning
+
+`finetune/` adapts `bge-small-en-v1.5` to the guideline corpus. An LLM writes synthetic
+questions per chunk, questions too close to the golden set are filtered out, the base
+model mines hard negatives, and the model is trained with a contrastive loss on a local
+GPU, then exported to ONNX. The app loads the export through FastEmbed
+(`EMBEDDING_MODEL_PATH`), so the API image doesn't need PyTorch. The gain is measured on
+the hand-written golden set with the paired bootstrap test; see
+[finetune/README.md](finetune/README.md).
 
 ## Development
 
