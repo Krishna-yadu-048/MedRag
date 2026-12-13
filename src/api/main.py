@@ -2,9 +2,12 @@ from __future__ import annotations
 
 import logging
 import os
+import re
+import time
+import uuid
 from threading import RLock
 
-from fastapi import Depends, FastAPI, File, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, HTTPException, Request, Response, UploadFile
 
 from src.core.schemas import (
     EvalRunResponse,
@@ -30,13 +33,18 @@ from src.api.security import (
     validate_pdf_upload,
 )
 from src.core.evals import load_latest_eval_result, run_medrag_eval
+from src.core import metrics
 from src.core.guardrails import check_prompt_injection, check_safeguard_policy
 from src.core.service import RAGService
 from src.core.settings import get_settings
 from src.core.source_manager import SourceManager
+from src.core.telemetry import current_trace_id, setup_logging, setup_tracing, tracer
 
 
+setup_logging()
+setup_tracing()
 logger = logging.getLogger(__name__)
+request_logger = logging.getLogger("medrag.requests")
 settings = get_settings()
 service = RAGService.from_project_name(settings.active_project, settings=settings)
 source_manager = SourceManager(service.config)
@@ -50,6 +58,57 @@ ADMIN = [Depends(require_admin_key)]
 @app.on_event("startup")
 def check_auth() -> None:
     check_auth_configured(get_settings())
+
+
+_REQUEST_ID = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
+_QUIET_ROUTES = {"/metrics", "/health"}
+
+
+@app.middleware("http")
+async def observe_requests(request: Request, call_next):
+    """Request id, a server span, Prometheus metrics and one JSON log line per request."""
+    incoming = request.headers.get("X-Request-ID", "")
+    request_id = incoming if _REQUEST_ID.match(incoming) else uuid.uuid4().hex
+    request.state.log_fields = {}
+    started = time.perf_counter()
+    status = 500
+    with tracer.start_as_current_span(f"{request.method} {request.url.path}") as span:
+        try:
+            response = await call_next(request)
+            status = response.status_code
+        finally:
+            route = getattr(request.scope.get("route"), "path", "unmatched")
+            elapsed = time.perf_counter() - started
+            span.update_name(f"{request.method} {route}")
+            span.set_attribute("http.route", route)
+            span.set_attribute("http.status_code", status)
+            span.set_attribute("medrag.request_id", request_id)
+            metrics.REQUESTS.labels(route=route, status=str(status)).inc()
+            metrics.REQUEST_LATENCY.labels(route=route).observe(elapsed)
+            if route not in _QUIET_ROUTES:
+                request_logger.info(
+                    "request",
+                    extra={
+                        "fields": {
+                            "request_id": request_id,
+                            "trace_id": current_trace_id(),
+                            "method": request.method,
+                            "route": route,
+                            "status": status,
+                            "latency_ms": round(elapsed * 1000, 1),
+                            **request.state.log_fields,
+                        }
+                    },
+                )
+    response.headers["X-Request-ID"] = request_id
+    return response
+
+
+@app.get("/metrics", include_in_schema=False)
+def prometheus_metrics() -> Response:
+    # Aggregates only (no questions, answers or keys), for the internal Prometheus scrape.
+    content, media_type = metrics.render_metrics()
+    return Response(content=content, media_type=media_type)
 
 
 @app.on_event("startup")
@@ -156,8 +215,14 @@ def reindex_sources() -> ReindexResponse:
 
 
 @app.post("/query", response_model=RAGResponse, dependencies=[Depends(rate_limit_query)])
-def query(payload: QueryRequest) -> RAGResponse:
+def query(payload: QueryRequest, request: Request) -> RAGResponse:
+    # Question text is never logged: it can contain personal health information.
+    fields = request.state.log_fields
+
+    started = time.perf_counter()
     input_check = check_prompt_injection(payload.question, service.settings)
+    metrics.STAGE_LATENCY.labels(stage="guard_input").observe(time.perf_counter() - started)
+    _record_guard("input", input_check, fields)
     if not input_check.allowed:
         raise HTTPException(
             status_code=422, detail=f"Blocked by guardrail (input): {input_check.reason}"
@@ -171,15 +236,42 @@ def query(payload: QueryRequest) -> RAGResponse:
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 
+    metrics.record_query(result)
+    fields.update(
+        {
+            "top_score": result.retrieved[0].score if result.retrieved else None,
+            "abstained": result.response.abstained,
+            "confidence": result.response.confidence_score,
+            "retrieval_ms": result.retrieval_ms,
+            "prompt_tokens": result.usage.prompt_tokens,
+            "completion_tokens": result.usage.completion_tokens,
+            "cost_usd": result.usage.cost_usd,
+        }
+    )
+
+    started = time.perf_counter()
     output_check = check_safeguard_policy(
         payload.question, result.response.answer, service.config.safeguard_policy, service.settings
     )
+    metrics.STAGE_LATENCY.labels(stage="guard_output").observe(time.perf_counter() - started)
+    _record_guard("output", output_check, fields)
     if not output_check.allowed:
         raise HTTPException(
             status_code=422, detail=f"Blocked by guardrail (output): {output_check.reason}"
         )
 
     return result.response
+
+
+def _record_guard(stage: str, check, fields: dict) -> None:
+    if check.error:
+        metrics.GUARDRAIL_ERRORS.labels(stage=stage).inc()
+        fields[f"guard_{stage}"] = "error"
+    elif not check.allowed:
+        metrics.GUARDRAIL_BLOCKS.labels(stage=stage).inc()
+        fields[f"guard_{stage}"] = "blocked"
+    else:
+        fields[f"guard_{stage}"] = "allowed"
 
 
 @app.get("/guardrails/status", response_model=GuardrailStatusResponse, dependencies=CLIENT)
