@@ -1,10 +1,14 @@
 from __future__ import annotations
 
 import dataclasses
+import os
 
 import pytest
 
 from src.core.settings import AppSettings
+
+# Keep unit tests offline: no DeepEval usage pings.
+os.environ.setdefault("DEEPEVAL_TELEMETRY_OPT_OUT", "YES")
 
 _BASE_SETTINGS = dict(
     active_project="medrag",

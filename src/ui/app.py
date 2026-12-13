@@ -218,6 +218,26 @@ def _render_eval_results(payload: dict) -> None:
         f"Success rate: {summary['success_rate'] * 100:.1f}%."
     )
 
+    metric_means = summary.get("metric_means") or {}
+    if metric_means:
+        st.subheader("Metric Averages")
+        st.caption(
+            "Means across the golden set; see eval/RESULTS.md for 95% confidence intervals."
+        )
+        st.dataframe(
+            [
+                {"Metric": name, "Mean": _format_score(value)}
+                for name, value in metric_means.items()
+            ],
+            use_container_width=True,
+            hide_index=True,
+        )
+        extra_cols = st.columns(2)
+        if summary.get("latency_p95_ms") is not None:
+            extra_cols[0].metric("p95 latency", f"{summary['latency_p95_ms']:.0f} ms")
+        if summary.get("cost_per_query_usd") is not None:
+            extra_cols[1].metric("Cost / query", f"${summary['cost_per_query_usd']:.5f}")
+
     case_rows = [
         {
             "Case": case["id"],

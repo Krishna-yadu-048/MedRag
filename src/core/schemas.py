@@ -94,6 +94,9 @@ class EvalSummaryResponse(BaseModel):
     failed_cases: int
     success_rate: float
     success: bool
+    metric_means: dict[str, float | None] = Field(default_factory=dict)
+    latency_p95_ms: float | None = None
+    cost_per_query_usd: float | None = None
 
 
 class EvalRunResponse(BaseModel):
