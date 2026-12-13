@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 from pathlib import Path
 
@@ -103,26 +105,17 @@ class MedRAGIngestor(DocumentIngestor):
         if not pdf_paths:
             return []
 
-        api_key = os.getenv("LLAMA_CLOUD_API_KEY")
-        if not api_key:
-            raise RuntimeError(
-                "LLAMA_CLOUD_API_KEY is required to parse guideline PDFs with LlamaParse."
-            )
-
-        from llama_parse import LlamaParse
-
-        parser = LlamaParse(
-            api_key=api_key,
-            result_type="markdown",
-            parsing_instruction=(
-                "Clinical guideline or label with evidence tables, dose recommendations, "
-                "warnings, and section hierarchy. Preserve tables and headings."
-            ),
-        )
-
+        cache_enabled = os.getenv("PARSE_CACHE_ENABLED", "true").lower() in {"1", "true", "yes"}
+        cache_dir = Path(self.config.data_dir) / "parsed_cache"
+        parser = None
         documents = []
         for pdf_path in pdf_paths:
-            parsed_docs = parser.load_data(str(pdf_path))
+            parsed_docs = _read_parse_cache(pdf_path, cache_dir) if cache_enabled else None
+            if parsed_docs is None:
+                parser = parser or self._build_parser()
+                parsed_docs = parser.load_data(str(pdf_path))
+                if cache_enabled:
+                    _write_parse_cache(pdf_path, cache_dir, parsed_docs)
             for doc in parsed_docs:
                 metadata = dict(getattr(doc, "metadata", {}) or {})
                 metadata.update(
@@ -136,6 +129,25 @@ class MedRAGIngestor(DocumentIngestor):
                 documents.append(doc)
         return documents
 
+    @staticmethod
+    def _build_parser():
+        api_key = os.getenv("LLAMA_CLOUD_API_KEY")
+        if not api_key:
+            raise RuntimeError(
+                "LLAMA_CLOUD_API_KEY is required to parse guideline PDFs with LlamaParse "
+                "(no parse cache was found for at least one PDF)."
+            )
+
+        from llama_parse import LlamaParse
+
+        return LlamaParse(
+            api_key=api_key,
+            result_type="markdown",
+            parsing_instruction=(
+                "Clinical guideline or label with evidence tables, dose recommendations, "
+                "warnings, and section hierarchy. Preserve tables and headings."
+            ),
+        )
 
     def _load_pubmed_abstracts(self):
         if os.getenv("PUBMED_ENABLED", "true").lower() not in {"1", "true", "yes"}:
@@ -198,3 +210,33 @@ class MedRAGIngestor(DocumentIngestor):
             if keyword in text_hint:
                 return specialty
         return "general_medicine"
+
+
+def _cache_path(pdf_path: Path, cache_dir: Path) -> Path:
+    digest = hashlib.sha256(pdf_path.read_bytes()).hexdigest()[:12]
+    return cache_dir / f"{pdf_path.stem}-{digest}.json"
+
+
+def _read_parse_cache(pdf_path: Path, cache_dir: Path) -> list[Document] | None:
+    """Reuse an earlier LlamaParse result for this exact PDF (keyed by file hash).
+
+    Keeps re-indexing deterministic and lets CI build the index without a
+    LlamaParse key once the cache file is committed.
+    """
+    path = _cache_path(pdf_path, cache_dir)
+    if not path.exists():
+        return None
+    entries = json.loads(path.read_text(encoding="utf-8"))
+    return [Document(text=entry["text"], metadata=entry.get("metadata", {})) for entry in entries]
+
+
+def _write_parse_cache(pdf_path: Path, cache_dir: Path, documents) -> Path:
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    path = _cache_path(pdf_path, cache_dir)
+    entries = []
+    for doc in documents:
+        metadata = dict(getattr(doc, "metadata", {}) or {})
+        metadata.pop("file_path", None)  # local absolute paths do not belong in git
+        entries.append({"text": doc.text, "metadata": metadata})
+    path.write_text(json.dumps(entries, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return path
