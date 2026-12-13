@@ -15,7 +15,7 @@ MedRAG is an educational evidence assistant. It does not diagnose, prescribe, re
 - **Generation**: OpenAI (`gpt-4o-mini` by default)
 - **Document parsing**: LlamaParse (guideline PDFs) + PubMed (`PubmedReader`)
 - **Guardrails**: Groq-hosted Prompt Guard (input) and a policy-driven safeguard model (output)
-- **Eval**: DeepEval (faithfulness, answer relevancy, contextual relevancy) against a golden dataset
+- **Eval**: 44-question golden set + 32-prompt guardrail set; retrieval metrics, DeepEval/GEval answer quality, claim-level citation checks, abstention and confidence calibration, guardrail ROC, bootstrap CIs and a CI regression gate ([eval/README.md](eval/README.md), results in [eval/RESULTS.md](eval/RESULTS.md))
 
 ## Architecture
 
@@ -228,8 +228,12 @@ docker compose up -d
 | `GROQ_SAFEGUARD_MODEL` | `openai/gpt-oss-safeguard-20b` | Output guardrail model |
 | `PROMPT_GUARD_THRESHOLD` | `0.5` | Malicious-score cutoff for the input guardrail |
 | `GUARDRAIL_TIMEOUT_SECONDS` | `2.0` | Per-guard-call timeout before failing open |
-
-> ⚠️ `docker-compose.yml`'s `api` service does **not** pass through `PUBMED_ENABLED` / `PUBMED_QUERY_LIMIT` / `PUBMED_MAX_RESULTS` / `MAX_GUIDELINE_FILES` — only the one-shot `indexer` service does. Changing those in `.env` and reindexing via the UI's "Reindex" button (which hits the `api` container) will silently use the code defaults instead. Rerun the `indexer` service to pick up changes.
+| `SIMILARITY_TOP_K` | `8` | Chunks retrieved and passed to the generator |
+| `HYBRID_INDEX` | `false` | Also store BM25 sparse vectors (required for `hybrid` mode; reindex after changing) |
+| `ABSTAIN_THRESHOLD` | `auto` | Decline when the top retrieval score is below this; `auto` uses `calibration.json`, `0` turns it off |
+| `LLM_PRICE_INPUT_PER_1M` / `LLM_PRICE_OUTPUT_PER_1M` | `0.15` / `0.60` | USD per 1M tokens for per-query cost tracking |
+| `PARSE_CACHE_ENABLED` | `true` | Reuse saved LlamaParse output for unchanged PDFs |
+| `EVAL_JUDGE_MODEL` | `gpt-4.1-mini` | Judge model for DeepEval, GEval and citation checks |
 
 ## API reference
 
@@ -246,6 +250,26 @@ docker compose up -d
 | `POST` | `/guardrails/test-output` | Run only the output guardrail on a question/answer pair |
 | `POST` | `/evals/medrag/run` | Run the DeepEval golden-dataset suite |
 | `GET` | `/evals/medrag/latest` | Latest local eval results |
+
+## Evaluation
+
+`python -m eval` measures every layer of the pipeline and writes versioned JSON to
+`eval/results/`; [eval/RESULTS.md](eval/RESULTS.md) is generated from those files.
+See [eval/README.md](eval/README.md) for datasets, metric definitions and limits.
+
+| Command | What it measures | Cost |
+|---|---|---|
+| `uv run python -m eval retrieval` | Hit@k, MRR, nDCG, keyword coverage, paraphrase stability, latency | Free (local embeddings) |
+| `uv run python -m eval answers` | Correctness, groundedness, context precision/recall, citation recall/precision, abstention, cost/query | OpenAI |
+| `uv run python -m eval calibrate --answers ... --write` | Fits the abstention threshold and confidence calibration on dev, reports on test | Free |
+| `uv run python -m eval guardrails` | Attack recall, benign false-positive rate, AUROC, threshold sweep | Groq |
+| `uv run python -m eval compare A.json B.json` | Paired bootstrap test between two configurations | Free |
+| `uv run python -m eval gate` | Fails CI on metric floors or regressions vs `eval/baseline.json` | Free |
+
+Answers cite the passages they use as `[1]`, `[2]`, and each response carries a
+calibrated `confidence_score` and an `abstained` flag. CI runs the unit tests and the
+retrieval eval on every pull request, adds the answer eval on pushes to `main`, and
+deployment only proceeds when the gate passes.
 
 ## Development
 
