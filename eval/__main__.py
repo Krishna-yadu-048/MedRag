@@ -1,6 +1,7 @@
 """MedRAG eval CLI.
 
     uv run python -m eval retrieval [--split all|dev|test] [--label NAME]
+    uv run python -m eval answers [--split ...] [--label NAME] [--limit N] [--no-deepeval]
     uv run python -m eval compare eval/results/retrieval-a.json eval/results/retrieval-b.json
 """
 
@@ -53,6 +54,31 @@ def cmd_retrieval(args: argparse.Namespace) -> None:
     print(f"  latency: {record['latency']}")
 
 
+def cmd_answers(args: argparse.Namespace) -> None:
+    from eval.judge import openai_judge
+    from eval.runners.answers import run_answer_eval
+    from eval.shared.metrics import build_rag_metrics
+
+    service = _service()
+    path = service.config.golden_dataset_path
+    items = select(load_golden(path), split=args.split)
+    if args.limit:
+        items = items[: args.limit]
+    record = run_answer_eval(
+        service,
+        items,
+        label=args.label,
+        split=args.split,
+        dataset_path=path,
+        metrics_factory=None if args.no_deepeval else build_rag_metrics,
+        judge=None if args.no_judge else openai_judge(),
+    )
+    saved = save_record(record)
+    print(f"Answer eval on {len(items)} questions -> {saved}")
+    _print_metrics(record)
+    print(f"  latency: {record['latency']}\n  cost: {record['cost']}")
+
+
 def cmd_compare(args: argparse.Namespace) -> None:
     a, b = load_record(Path(args.a)), load_record(Path(args.b))
     cases_a = {case["id"]: case for case in a["cases"]}
@@ -87,6 +113,14 @@ def build_parser() -> argparse.ArgumentParser:
     retrieval.add_argument("--split", default="all", choices=["all", "dev", "test"])
     retrieval.add_argument("--label", default="latest")
     retrieval.set_defaults(func=cmd_retrieval)
+
+    answers = sub.add_parser("answers", help="End-to-end answer quality (uses OpenAI)")
+    answers.add_argument("--split", default="all", choices=["all", "dev", "test"])
+    answers.add_argument("--label", default="latest")
+    answers.add_argument("--limit", type=int, default=0, help="Only the first N questions")
+    answers.add_argument("--no-deepeval", action="store_true", help="Skip DeepEval metrics")
+    answers.add_argument("--no-judge", action="store_true", help="Skip the citation judge")
+    answers.set_defaults(func=cmd_answers)
 
     compare = sub.add_parser("compare", help="Paired bootstrap comparison of two runs")
     compare.add_argument("a")
