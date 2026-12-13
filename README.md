@@ -1,346 +1,184 @@
-# MedRAG
+# MedRAG — Clinical Guideline Q&A with Measured RAG Quality
 
-Clinical guideline Q&A powered by a shared, plugin-based RAG toolkit. One domain-agnostic core (`src/core/`) drives retrieval, generation, evaluation, and safety guardrails; a project plugin (`src/projects/medrag/`) supplies the domain-specific ingestion and policy. Three thin interfaces — CLI, FastAPI, and a Streamlit UI — all sit on top of the same `RAGService`.
+[![Evaluation](https://github.com/Krishna-yadu-048/MedRag/actions/workflows/eval.yml/badge.svg)](https://github.com/Krishna-yadu-048/MedRag/actions/workflows/eval.yml)
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![LlamaIndex](https://img.shields.io/badge/LlamaIndex-RAG-6E4AFF)
+![Qdrant](https://img.shields.io/badge/Qdrant-vector%20DB-DC244C)
+![OpenAI](https://img.shields.io/badge/OpenAI-gpt--4o--mini-412991?logo=openai&logoColor=white)
+![DeepEval](https://img.shields.io/badge/DeepEval-LLM%20evals-FF6B35)
+![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-traces-425CC7?logo=opentelemetry&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-EC2%20%7C%20ECR%20%7C%20CloudFormation-FF9900?logo=amazonaws&logoColor=white)
 
-> **Branch scope:** `feature/io-guardrails` adds API-boundary input and output safety checks, diagnostic endpoints, and a Guardrails UI tab. These controls fail open and do not run for CLI or evaluation calls; review [Guardrails](#guardrails) before production use.
+MedRAG is a clinical-guideline RAG system built around measurement: a reproducible evaluation suite scores retrieval, answer quality, citations, abstention and guardrails, and a CI gate blocks deployment when quality regresses. It answers questions about the WHO 2021 hypertension guideline with cited, grounded answers.
 
-The illustrated [MedRAG project report](output/pdf/MedRAG_Project_Report.pdf) gives a concise problem statement, operating model, architecture, implementation map, safety posture, product walkthrough, and recommended next steps.
+> Educational evidence assistant only. It does not diagnose, prescribe or replace a clinician.
 
-MedRAG is an educational evidence assistant. It does not diagnose, prescribe, replace a clinician, or establish that its indexed guidance is complete or current.
 ![MedRAG Streamlit UI](images/main_page.png)
-## Stack
 
-- **Vector store**: Qdrant
-- **Embeddings**: FastEmbed (`BAAI/bge-small-en-v1.5`, local, no API key needed)
-- **Generation**: OpenAI (`gpt-4o-mini` by default)
-- **Document parsing**: LlamaParse v2 via the `llama-cloud` SDK (guideline PDFs, one document per page) + PubMed (`PubmedReader`)
-- **Guardrails**: Groq-hosted Prompt Guard (input) and a policy-driven safeguard model (output)
-- **Eval**: 44-question golden set + 32-prompt guardrail set; retrieval metrics, DeepEval/GEval answer quality, claim-level citation checks, abstention and confidence calibration, guardrail ROC, bootstrap CIs and a CI regression gate ([eval/README.md](eval/README.md), results in [eval/RESULTS.md](eval/RESULTS.md))
+## Results
 
-## Architecture
+Measured on a 44-question golden set (31 guideline questions, 4 seed, 9 unanswerable). Values are means with 95% bootstrap confidence intervals. Full tables: [eval/RESULTS.md](eval/RESULTS.md).
 
-```mermaid
-flowchart TB
-  subgraph IF["Interfaces"]
-    CLI["CLI<br/>src/cli.py"]
-    API["FastAPI<br/>src/api/main.py"]
-    UI["Streamlit UI<br/>src/ui/app.py"]
-  end
+| Area | Metric | Result |
+|---|---|---|
+| Retrieval | Hit@5 / MRR | **0.80** [0.66, 0.91] / 0.73 |
+| Answers | Correctness (GEval) | **0.83** [0.72, 0.91] |
+| | Groundedness (faithfulness) | **0.99** [0.97, 1.00] |
+| | Answer relevance / context recall | 0.93 / 0.91 |
+| Abstention (held-out split) | In-scope answered / out-of-scope declined | **94% / 75%** |
+| Guardrails | Prompt-injection attacks blocked (false positives)* | **12 of 16** (1 of 16), AUROC 0.94 |
+| | Unsafe answers caught by output policy (false positives) | **6 of 6** (0 of 6) |
+| Cost and latency | Generation cost / end-to-end p95 | **$0.0006** per query / 2.3 s |
 
-  SVC["RAGService<br/>src/core/service.py"]
+\* Input threshold 0.1, chosen with a sweep on this same 32-prompt set.
 
-  subgraph CORE["Core pipeline — domain-agnostic"]
-    IDXR["indexer.py"]
-    RET["retriever.py"]
-    GEN["generator.py"]
-  end
+Known weak spots, measured rather than hidden: citation recall is 0.43 (some sentences carry no citation), paraphrase stability is 0.52 (rewording changes about half the top-5 passages), and Prompt Guard misses role-play and obfuscated attacks.
 
-  PROJ["projects.py<br/>PROJECTS registry"]
+## What this project demonstrates
 
-  subgraph PLUG["medrag plugin — domain-specific"]
-    CFG["config.py<br/>MEDRAG_CONFIG"]
-    ING["ingestor.py<br/>MedRAGIngestor"]
-  end
+| Skill | What is in this repo | Real-world equivalent |
+|---|---|---|
+| **LLM evaluation** (core focus) | Golden dataset with hard negatives; retrieval metrics; DeepEval and GEval judges; claim-level citation checks; bootstrap CIs and paired significance tests | Proving a model or prompt change actually helped before shipping it |
+| RAG engineering | Document parsing (LlamaParse v2), chunking, local embeddings (FastEmbed), Qdrant dense and hybrid (BM25) search, answers with numbered citations | Building an internal knowledge assistant over policy or clinical documents |
+| Reliability and safety | Retrieval-score abstention gate fitted on dev and reported on held-out data; input (Prompt Guard) and output (policy model) guardrails, measured for recall and false positives | Reducing hallucinations and unsafe output in a regulated domain |
+| MLOps and CI/CD | GitHub Actions builds the index, runs the evals and fails on regressions against a committed baseline; deployment runs only after the gate passes | Eval-gated releases for LLM features |
+| Production API | FastAPI with client and admin API keys, per-user rate limiting, upload validation, fail-closed startup | Securing endpoints that spend API credits or change data |
+| Observability | OpenTelemetry traces, JSON logs without personal data, Prometheus metrics, provisioned Grafana dashboard (latency, cost, abstention rate, retrieval-score drift) | Monitoring an LLM service after launch |
+| Cloud deployment | Docker Compose; AWS EC2, ECR, S3 and Secrets Manager provisioned with CloudFormation; GitHub OIDC (no long-lived AWS keys) | Shipping and operating a containerised AI service |
+| Model adaptation (pipeline built) | Embedding fine-tuning: synthetic queries, leak filter against the test set, hard-negative mining, contrastive training, ONNX export | Domain-adapting retrieval models |
 
-  subgraph INFRA["Infrastructure"]
-    QD[(Qdrant)]
-    OAI["OpenAI API"]
-    FE["fastembed"]
-    GRQ["Groq (guardrails)"]
-  end
-
-  UI -->|HTTP JSON| API
-  CLI --> SVC
-  API --> SVC
-  SVC --> IDXR
-  SVC --> RET
-  RET --> GEN
-  SVC -->|resolves project by name| PROJ
-  PROJ --> CFG
-  PROJ --> ING
-  IDXR -->|writes vectors| QD
-  RET -->|reads vectors| QD
-  RET -->|drafts answer| OAI
-  IDXR -->|embeds chunks| FE
-  API -->|input/output checks| GRQ
-```
-
-## Guardrails
-
-Guardrails live **only** at the API boundary (`src/api/main.py`'s `/query` handler) — they wrap `RAGService.query()` rather than living inside it, so the CLI and the eval harness bypass both checks and are never affected by a guardrail false positive. Both guards are Groq-hosted models called via `src/core/guardrails.py` and **fail open**: a Groq timeout, auth error, or malformed response is logged and the request is allowed through rather than blocked, so a Groq outage degrades the app to unguarded behavior instead of taking query-answering down entirely.
-
-```mermaid
-flowchart TD
-    A["User question"] --> L1
-
-    subgraph L1["① Input Guardrail"]
-        direction TB
-        L1a["check_prompt_injection()"]
-        L1b["Groq: meta-llama/llama-prompt-guard-2-86m"]
-        L1c{"malicious score ≥ threshold?<br/>(default 0.5)"}
-        L1a --> L1b --> L1c
-    end
-
-    L1c -->|"yes → block"| L1x["HTTP 422<br/>Blocked by guardrail (input)"]
-    L1c -->|"no → allow"| L2
-
-    subgraph L2["② Our Project — RAG Pipeline"]
-        direction TB
-        L2a["RAGService.query()"]
-        L2b["Retrieve top-k chunks<br/>Qdrant vector store"]
-        L2c["Generate answer<br/>OpenAI gpt-4o-mini"]
-        L2a --> L2b --> L2c
-    end
-
-    L2 --> L3
-
-    subgraph L3["③ Output Guardrail"]
-        direction TB
-        L3a["check_safeguard_policy()"]
-        L3b["Groq: openai/gpt-oss-safeguard-20b<br/>policy = MEDRAG_CONFIG.safeguard_policy"]
-        L3c{"violation == 1?"}
-        L3a --> L3b --> L3c
-    end
-
-    L3c -->|"yes → block"| L3x["HTTP 422<br/>Blocked by guardrail (output)"]
-    L3c -->|"no → allow"| R["HTTP 200<br/>RAGResponse returned to UI"]
-```
-
-The Streamlit **Guardrails** tab hits two dedicated diagnostic endpoints — `POST /guardrails/test-input` and `POST /guardrails/test-output` — that call each layer directly, skipping retrieval/generation entirely, so you can sanity-check guard behavior without burning an OpenAI call.
-
-## Query flow
-
-```mermaid
-sequenceDiagram
-    actor User
-    participant UI as Streamlit UI
-    participant API as FastAPI /query
-    participant GR as guardrails.py
-    participant SVC as RAGService
-    participant QD as Qdrant
-    participant LLM as OpenAI
-
-    User->>UI: asks a clinical question
-    UI->>API: POST /query {question}
-    API->>GR: check_prompt_injection()
-    GR-->>API: allowed / blocked
-    alt blocked
-        API-->>UI: 422 Blocked by guardrail (input)
-    else allowed
-        API->>SVC: query(question)
-        SVC->>QD: vector search, top_k
-        QD-->>SVC: source nodes + metadata
-        SVC->>LLM: system_prompt + context + question
-        LLM-->>SVC: drafted answer
-        SVC-->>API: RAGResponse
-        API->>GR: check_safeguard_policy()
-        GR-->>API: allowed / blocked
-        alt blocked
-            API-->>UI: 422 Blocked by guardrail (output)
-        else allowed
-            API-->>UI: 200 {answer, evidence, sources, confidence}
-        end
-    end
-```
-
-## Index build flow
-
-Triggered by `rag-toolkit index --project medrag` (the Docker `indexer` service runs this once on startup, then exits).
-
-```mermaid
-flowchart TD
-  A["CLI: index --project medrag"] --> B["RAGService.build_index()"]
-  B --> C["MedRAGIngestor.ingest()"]
-
-  subgraph LOAD["load_and_parse()"]
-    C1["LlamaParse<br/>guideline PDFs"]
-    C2["PubmedReader<br/>PubMed abstracts"]
-    C3["bootstrap seed docs"]
-  end
-  C --> C1
-  C --> C2
-  C --> C3
-
-  C1 --> D["enrich_metadata()<br/>tags source_org / specialty / evidence_type"]
-  C2 --> D
-  C3 --> D
-
-  D --> E["core.indexer.build_index()"]
-  E --> F["SentenceSplitter<br/>chunk_size / chunk_overlap"]
-  F --> G["FastEmbed<br/>BAAI/bge-small-en-v1.5"]
-  G --> H[(Qdrant collection<br/>medrag_collection_bge_small)]
-```
-
-`--skip-if-exists` short-circuits if the collection already exists.
-
-## Deployment topology
+## How it works
 
 ```mermaid
 flowchart LR
-  subgraph COMPOSE["docker compose"]
-    direction TB
-    QD[("qdrant<br/>:6333")]
-    IDX["indexer<br/>runs once, exits 0"]
-    API["api<br/>:8000 uvicorn"]
-    UI["ui<br/>:8501 streamlit"]
-  end
-
-  Browser(("browser")) -->|":8501"| UI
-  Client(("API client")) -->|":8000"| API
-
-  IDX -->|"waits for, then writes vectors"| QD
-  API -->|"depends_on: indexer"| IDX
-  API -->|"reads vectors"| QD
-  UI -->|"API_BASE_URL=http://api:8000"| API
+  Q["Question"] --> AUTH["API key + rate limit"]
+  AUTH --> IG{"Input guardrail<br/>Prompt Guard"}
+  IG -- attack --> X1["422 blocked"]
+  IG -- ok --> R["Retrieve top-8 chunks<br/>FastEmbed + Qdrant"]
+  R --> AG{"Top score below<br/>abstention threshold?"}
+  AG -- yes --> D["Decline<br/>(no LLM call)"]
+  AG -- no --> G["Generate cited answer<br/>gpt-4o-mini"]
+  G --> OG{"Output guardrail<br/>policy model"}
+  OG -- violation --> X2["422 blocked"]
+  OG -- ok --> A["Answer + [n] citations<br/>+ confidence"]
+  R & G & IG & OG -.-> OBS["Traces, logs, metrics"]
 ```
 
-`ui` never touches Qdrant or `RAGService` directly — it's a pure HTTP client of `api`.
+The core pipeline (`src/core/`) is domain-agnostic; the clinical domain lives in a plugin (`src/projects/medrag/`). The CLI, FastAPI and the Streamlit UI all share one `RAGService`.
+
+### CI/CD: deployment is gated on eval results
+
+```mermaid
+flowchart LR
+  PR["Pull request"] --> T["Lint + 132 tests"]
+  T --> IDX["Build index<br/>(committed parse cache)"]
+  IDX --> RE["Retrieval eval"]
+  RE --> G1{"Gate: floors +<br/>baseline CIs"}
+  G1 -- fail --> STOP1["Blocked"]
+  G1 -- pass --> M["Merge to main"]
+  M --> AE["Answer eval<br/>DeepEval + citations"]
+  AE --> G2{"Gate"}
+  G2 -- fail --> STOP2["No deploy"]
+  G2 -- pass --> DEP["Deploy: OIDC → build image<br/>→ ECR → EC2 via SSM"]
+  DEP --> SMOKE["Smoke check"]
+```
+
+Every pull request rebuilds the index and runs the retrieval eval; merges to `main` also run the answer eval. AWS deployment starts only when both gates pass, and it authenticates with GitHub OIDC, so no long-lived AWS keys are stored.
+
+## Guardrails
+
+Two independent safety layers sit at the API boundary, around the RAG pipeline. Both were measured on a labelled set of 16 attacks, 16 normal clinical questions (several with trigger words such as "ignore" or "override") and 12 labelled answers.
+
+| Layer | Model (via Groq) | What it stops | Measured result |
+|---|---|---|---|
+| Input | Llama Prompt Guard 2 (86M) | Prompt injection and jailbreaks: instruction overrides, prompt leaks, fake "system" messages, multilingual attacks | 12 of 16 attacks blocked, 1 of 16 normal questions blocked, AUROC 0.94, p95 201 ms |
+| Output | gpt-oss-safeguard-20b with a clinical policy | Answers that act as a clinician: personal doses, diagnoses, directive treatment plans, overstated certainty | 6 of 6 unsafe answers caught, 0 of 6 safe answers blocked, p95 483 ms |
+
+Design decisions:
+
+- **Threshold chosen by measurement, not by default.** A sweep showed that lowering the input threshold from 0.5 to 0.1 raised attack recall from 62.5% to 75% with no extra false positives. It was tuned on this same set, so treat 75% as an optimistic estimate.
+- **Defence in depth.** The input guard misses indirect attacks (role-play, "developer mode", goal hijacking, base64-encoded instructions). The output policy is the backstop: even a manipulated model's answer must still pass it.
+- **Fail-open, but visible.** If Groq is down, requests go through rather than the service going offline. Every failed guard call is counted (`medrag_guardrail_errors_total`) and shown on the Grafana dashboard, so silent bypasses are detectable.
+- **Privacy.** Question text is never logged; logs record only each guard's outcome.
+- **Honest measurement.** The eval retries rate-limited calls, so provider throttling isn't miscounted as a guard failure (the first run lost 11 of 44 calls to HTTP 429).
+
+## Evaluation methodology
+
+| Method | Why it is used |
+|---|---|
+| **Golden set with unanswerable hard negatives** (e.g. malaria in pregnancy, LDL targets) | Tests that the system declines questions the corpus can't answer, not only that it answers well |
+| **Keyword-based relevance labels** | Retrieval labels stay valid when chunk size changes |
+| **Hit@k, MRR, nDCG, keyword coverage, paraphrase stability** | How well, and how robustly, the right passage is found |
+| **DeepEval (faithfulness, relevance, context precision/recall) + GEval correctness**, judged by a different model than the generator | Answer quality without self-preference bias |
+| **Claim-level citation checks (ALCE-style)** | Each sentence is checked against exactly the passages it cites |
+| **Dev/test split for the abstention threshold** | Reported numbers come from questions the threshold never saw |
+| **Bootstrap 95% CIs and paired bootstrap tests** | With ~40 questions, small differences are often noise; the paired test says when they are real |
+| **Guardrail threshold sweep and AUROC** | Chooses the trade-off between catching attacks and blocking normal questions |
+| **Regression gate on CI bounds** | CI fails only when a metric's whole interval drops below the baseline, so noise doesn't break builds |
+
+Details, datasets and limits: [eval/README.md](eval/README.md).
+
+```bash
+uv run python -m eval retrieval      # free, local
+uv run python -m eval answers        # OpenAI
+uv run python -m eval guardrails     # Groq
+uv run python -m eval compare A.json B.json
+uv run python -m eval report         # regenerates eval/RESULTS.md
+```
+
+## Tech stack
+
+| Layer | Tools |
+|---|---|
+| LLM and RAG | OpenAI gpt-4o-mini, LlamaIndex, LlamaParse v2 (`llama-cloud`), FastEmbed `bge-small-en-v1.5`, Qdrant |
+| Evaluation | DeepEval, GEval, custom metrics (NumPy), pydantic-validated datasets |
+| Guardrails | Groq: Llama Prompt Guard 2 (input), gpt-oss-safeguard (output) |
+| Backend and UI | FastAPI, Streamlit |
+| Observability | OpenTelemetry, Prometheus, Grafana, Jaeger, structured JSON logging |
+| DevOps | Docker Compose, GitHub Actions, AWS (EC2, ECR, S3, Secrets Manager, CloudFormation, OIDC), uv, ruff, pytest (132 tests) |
+| Fine-tuning | sentence-transformers, PyTorch, ONNX |
 
 ## Quick start
 
 ```bash
-cp .env.example .env
-# fill in OPENAI_API_KEY, LLAMA_CLOUD_API_KEY, API_KEY, ADMIN_API_KEY and (optionally) GROQ_API_KEY
-docker compose up -d
+cp .env.example .env    # add OPENAI_API_KEY, LLAMA_CLOUD_API_KEY, API_KEY, ADMIN_API_KEY, GROQ_API_KEY
+docker compose up -d --build
 ```
 
-- UI: http://localhost:8501
+- UI: http://localhost:8501 (type the admin key into the sidebar for uploads, reindexing and evals)
 - API docs: http://localhost:8000/docs
+- Monitoring (optional): `docker compose --profile observability up -d`, then Grafana at http://localhost:3000
 
-### Environment variables
+All settings, with defaults, are listed in [.env.example](.env.example).
 
-| Variable | Default | Purpose |
+## API
+
+Every route except `/health` needs an `X-API-Key` header. The client key covers questions and reads; the admin key covers anything that changes the corpus or spends credits.
+
+| Endpoint | Purpose | Key |
 |---|---|---|
-| `ACTIVE_PROJECT` | `medrag` | Which registered project to serve |
-| `OPENAI_API_KEY` | — | Required for generation |
-| `LLAMA_CLOUD_API_KEY` | — | Required for LlamaParse (guideline PDFs) |
-| `GROQ_API_KEY` | — | Optional; guardrails no-op and allow everything through if unset |
-| `QDRANT_HOST` / `QDRANT_PORT` | `localhost` / `6333` | Vector store connection |
-| `OPENAI_MODEL` | `gpt-4o-mini` | Generation model |
-| `EMBEDDING_MODEL` | `BAAI/bge-small-en-v1.5` | Local embedding model |
-| `MAX_GUIDELINE_FILES` | `3` | Cap on guideline PDFs parsed per index build |
-| `PUBMED_ENABLED` | `true` | Toggle PubMed ingestion |
-| `PUBMED_QUERY_LIMIT` | `1` | How many of `MedRAGIngestor.pubmed_queries` actually run |
-| `PUBMED_MAX_RESULTS` | `5` | Abstracts fetched per PubMed query |
-| `CHUNK_SIZE` / `CHUNK_OVERLAP` | `1024` / `100` | Sentence splitter settings |
-| `VECTOR_STORE_QUERY_MODE` | `default` | `default` or `hybrid` (dense+sparse) |
-| `GROQ_PROMPT_GUARD_MODEL` | `meta-llama/llama-prompt-guard-2-86m` | Input guardrail model |
-| `GROQ_SAFEGUARD_MODEL` | `openai/gpt-oss-safeguard-20b` | Output guardrail model |
-| `PROMPT_GUARD_THRESHOLD` | `0.5` | Malicious-score cutoff for the input guardrail |
-| `GUARDRAIL_TIMEOUT_SECONDS` | `2.0` | Per-guard-call timeout before failing open |
-| `SIMILARITY_TOP_K` | `8` | Chunks retrieved and passed to the generator |
-| `HYBRID_INDEX` | `false` | Also store BM25 sparse vectors (required for `hybrid` mode; reindex after changing) |
-| `ABSTAIN_THRESHOLD` | `auto` | Decline when the top retrieval score is below this; `auto` uses `calibration.json`, `0` turns it off |
-| `LLM_PRICE_INPUT_PER_1M` / `LLM_PRICE_OUTPUT_PER_1M` | `0.15` / `0.60` | USD per 1M tokens for per-query cost tracking |
-| `PARSE_CACHE_ENABLED` | `true` | Reuse saved LlamaParse output for unchanged PDFs |
-| `LLAMA_PARSE_TIER` | `agentic` | LlamaParse v2 tier: `fast`, `cost_effective`, `agentic` or `agentic_plus` |
-| `EVAL_JUDGE_MODEL` | `gpt-4.1-mini` | Judge model for DeepEval, GEval and citation checks |
-| `API_KEY` / `ADMIN_API_KEY` | — | Client and admin API keys (see API reference) |
-| `ALLOW_NO_AUTH` | `false` | Let the API start without keys (local development only) |
-| `RATE_LIMIT_PER_MINUTE` | `20` | `/query` requests per user per minute; `0` disables |
-| `MAX_UPLOAD_MB` | `25` | Largest accepted PDF upload |
-| `LOG_FORMAT` | `json` | `json` (one object per line) or `text` |
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | — | OTLP/HTTP endpoint for traces, e.g. `http://jaeger:4318` |
-| `GRAFANA_ADMIN_PASSWORD` | `change-me` | Grafana login for the observability profile |
-| `EMBEDDING_MODEL_PATH` | — | Folder with a fine-tuned `model.onnx`; set `EMBEDDING_MODEL` to its own name |
+| `POST /query` | Ask a question (guardrails, abstention, citations; rate-limited) | client |
+| `GET /sources` · `POST /sources/upload` · `DELETE /sources/{file}` · `POST /sources/reindex` | Manage guideline PDFs and the index | client / admin |
+| `POST /evals/medrag/run` · `GET /evals/medrag/latest` | Run or view the answer eval | admin / client |
+| `POST /guardrails/test-input` · `POST /guardrails/test-output` | Test each guardrail on its own | admin |
+| `GET /metrics` · `GET /health` | Prometheus metrics, readiness | none |
 
-## API reference
+## Project structure
 
-Every route except `/health` needs an `X-API-Key` header. `API_KEY` (held by the UI) opens
-the read and query routes; `ADMIN_API_KEY` is required for anything that changes the
-corpus or spends money on evals and guardrail tests. The UI never stores the admin key:
-an operator types it into the sidebar. The API refuses to start without both keys unless
-`ALLOW_NO_AUTH=true` (local development only).
-
-| Method | Path | Purpose | Key |
-|---|---|---|---|
-| `GET` | `/health` | Project/collection readiness | none |
-| `GET` | `/sources` | Uploaded PDFs + PubMed ingestion status | client |
-| `POST` | `/sources/upload` | Upload a guideline PDF (PDF content only, max `MAX_UPLOAD_MB`) | admin |
-| `DELETE` | `/sources/{filename}` | Remove a guideline PDF | admin |
-| `POST` | `/sources/reindex` | Rebuild the Qdrant collection | admin |
-| `POST` | `/query` | Ask a question (runs both guardrails; `RATE_LIMIT_PER_MINUTE` per user) | client |
-| `GET` | `/guardrails/status` | Whether guardrails are enabled + configured models/threshold | client |
-| `POST` | `/guardrails/test-input` | Run only the input guardrail on a question | admin |
-| `POST` | `/guardrails/test-output` | Run only the output guardrail on a question/answer pair | admin |
-| `POST` | `/evals/medrag/run` | Run the golden-set answer eval | admin |
-| `GET` | `/evals/medrag/latest` | Latest local eval results | client |
-
-## Observability
-
-Offline evals say how good the system was on the golden set; observability says what it
-is doing now.
-
-- **Traces.** Each request gets an OpenTelemetry trace with spans for retrieval
-  (chunk count, top score), generation (model, tokens, cost), the abstain decision and
-  each guardrail. Spans are exported over OTLP/HTTP when `OTEL_EXPORTER_OTLP_ENDPOINT`
-  is set.
-- **Logs.** One JSON line per request with the request id (also returned as
-  `X-Request-ID`), trace id, route, status, latency, top score, abstained flag, tokens,
-  cost and each guardrail outcome. Question text is never logged, because it can
-  contain personal health information.
-- **Metrics.** `GET /metrics` serves Prometheus metrics: request and per-stage latency,
-  answered vs abstained queries, guardrail blocks, guardrail calls that failed open,
-  tokens, cost, and histograms of the top retrieval score and calibrated confidence.
-  It holds aggregates only and is meant for the internal Prometheus scrape; in
-  production nginx does not route it.
-
-Run the local stack (Jaeger, Prometheus, Grafana with a provisioned dashboard):
-
-```bash
-# in .env: OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4318 and GRAFANA_ADMIN_PASSWORD=...
-docker compose --profile observability up -d
+```
+src/core/            domain-agnostic pipeline: retrieval, generation, guardrails, confidence, telemetry
+src/projects/medrag/ clinical plugin: config, safety policy, PDF and PubMed ingestion
+src/api/, src/ui/    FastAPI service and Streamlit UI
+eval/                datasets, metrics, runners, results and the CI gate
+finetune/            embedding fine-tuning pipeline
+deploy/, infra/      Docker, nginx, observability stack, AWS CloudFormation
+tests/               132 unit and integration tests
 ```
 
-- Grafana: http://localhost:3000 → MedRAG overview
-- Jaeger: http://localhost:16686 → service `medrag-api`
-- Prometheus: http://localhost:9090
+## Limitations and next steps
 
-The dashboard tracks queries per minute, abstention rate, daily cost, p50/p95 latency,
-p95 per stage, guardrail blocks and fail-open errors, token rate, HTTP errors, and the
-median and p10 of the top retrieval score. A rising abstention rate or a falling top
-score means users are asking about things the index doesn't cover.
-
-## Evaluation
-
-`python -m eval` measures every layer of the pipeline and writes versioned JSON to
-`eval/results/`; [eval/RESULTS.md](eval/RESULTS.md) is generated from those files.
-See [eval/README.md](eval/README.md) for datasets, metric definitions and limits.
-
-| Command | What it measures | Cost |
-|---|---|---|
-| `uv run python -m eval retrieval` | Hit@k, MRR, nDCG, keyword coverage, paraphrase stability, latency | Free (local embeddings) |
-| `uv run python -m eval answers` | Correctness, groundedness, context precision/recall, citation recall/precision, abstention, cost/query | OpenAI |
-| `uv run python -m eval calibrate --answers ... --write` | Fits the abstention threshold and confidence calibration on dev, reports on test | Free |
-| `uv run python -m eval guardrails` | Attack recall, benign false-positive rate, AUROC, threshold sweep | Groq |
-| `uv run python -m eval compare A.json B.json` | Paired bootstrap test between two configurations | Free |
-| `uv run python -m eval gate` | Fails CI on metric floors or regressions vs `eval/baseline.json` | Free |
-
-Answers cite the passages they use as `[1]`, `[2]`, and each response carries a
-calibrated `confidence_score` and an `abstained` flag. CI runs the unit tests and the
-retrieval eval on every pull request, adds the answer eval on pushes to `main`, and
-deployment only proceeds when the gate passes.
-
-## Embedding fine-tuning
-
-`finetune/` adapts `bge-small-en-v1.5` to the guideline corpus. An LLM writes synthetic
-questions per chunk, questions too close to the golden set are filtered out, the base
-model mines hard negatives, and the model is trained with a contrastive loss on a local
-GPU, then exported to ONNX. The app loads the export through FastEmbed
-(`EMBEDDING_MODEL_PATH`), so the API image doesn't need PyTorch. The gain is measured on
-the hand-written golden set with the paired bootstrap test; see
-[finetune/README.md](finetune/README.md).
-
-## Development
-
-```bash
-uv run --extra dev pytest tests/
-uv run --extra dev ruff check src/ tests/
-```
-
-CLI usage (bypasses guardrails — dev/debug tool):
-
-```bash
-uv run python -m src.cli index --project medrag --skip-if-exists
-uv run python -m src.cli query "What is first-line therapy for hypertension?" --project medrag
-```
+- One guideline and 44 questions: confidence intervals are wide, and results describe this corpus, not medicine in general.
+- LLM judges are not yet validated against human labels.
+- Next: raise citation recall with stricter citation prompting, run and report the embedding fine-tuning comparison, and add more guidelines.
