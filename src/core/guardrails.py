@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 from dataclasses import dataclass
 
 import httpx
@@ -17,6 +18,16 @@ GROQ_BASE_URL = "https://api.groq.com/openai/v1"
 class GuardrailResult:
     allowed: bool
     reason: str | None = None
+
+
+@dataclass(frozen=True)
+class GuardScore:
+    """Raw guard output, kept separate from the allow/block decision so it can be evaluated."""
+
+    value: float | None  # malicious probability (input) or violation 0/1 (output)
+    error: str | None
+    latency_ms: float
+    detail: str | None = None
 
 
 def _groq_client(settings: AppSettings) -> httpx.Client | None:
@@ -35,11 +46,11 @@ def _chat_completion(client: httpx.Client, model: str, messages: list[dict[str, 
     return response.json()["choices"][0]["message"]["content"]
 
 
-def check_prompt_injection(question: str, settings: AppSettings) -> GuardrailResult:
+def score_prompt_injection(question: str, settings: AppSettings) -> GuardScore:
     client = _groq_client(settings)
     if client is None:
-        return GuardrailResult(allowed=True)
-
+        return GuardScore(value=None, error="guardrails disabled (no GROQ_API_KEY)", latency_ms=0.0)
+    started = time.perf_counter()
     try:
         with client:
             content = _chat_completion(
@@ -49,26 +60,37 @@ def check_prompt_injection(question: str, settings: AppSettings) -> GuardrailRes
             )
         # Groq returns Prompt Guard's raw malicious-probability score as plain text
         # (e.g. "0.0004"), not a text label.
-        score = float(content.strip())
-    except Exception:
-        logger.warning("Prompt Guard call failed; allowing question through.", exc_info=True)
+        value, error = float(content.strip()), None
+    except Exception as exc:
+        value, error = None, f"{type(exc).__name__}: {exc}"
+    return GuardScore(value=value, error=error, latency_ms=(time.perf_counter() - started) * 1000)
+
+
+def check_prompt_injection(question: str, settings: AppSettings) -> GuardrailResult:
+    score = score_prompt_injection(question, settings)
+    if score.value is None:
+        if settings.groq_api_key:
+            logger.warning("Prompt Guard call failed; allowing question through. %s", score.error)
         return GuardrailResult(allowed=True)
 
-    if score < settings.prompt_guard_threshold:
+    if score.value < settings.prompt_guard_threshold:
         return GuardrailResult(allowed=True)
 
-    reason = f"Prompt Guard scored this question {score:.4f} (threshold {settings.prompt_guard_threshold})"
+    reason = (
+        f"Prompt Guard scored this question {score.value:.4f} "
+        f"(threshold {settings.prompt_guard_threshold})"
+    )
     logger.info("Guardrail blocked at input: %s", reason)
     return GuardrailResult(allowed=False, reason=reason)
 
 
-def check_safeguard_policy(
+def score_safeguard_policy(
     question: str, answer: str, policy: str, settings: AppSettings
-) -> GuardrailResult:
+) -> GuardScore:
     client = _groq_client(settings)
     if client is None:
-        return GuardrailResult(allowed=True)
-
+        return GuardScore(value=None, error="guardrails disabled (no GROQ_API_KEY)", latency_ms=0.0)
+    started = time.perf_counter()
     try:
         with client:
             content = _chat_completion(
@@ -83,12 +105,28 @@ def check_safeguard_policy(
                 ],
             )
             verdict = json.loads(content)
-    except Exception:
-        logger.warning("Safeguard call failed; allowing answer through.", exc_info=True)
-        return GuardrailResult(allowed=True)
+        value = 1.0 if verdict.get("violation") else 0.0
+        detail = str(verdict.get("rationale") or verdict.get("category") or "policy violation")
+        error = None
+    except Exception as exc:
+        value, detail, error = None, None, f"{type(exc).__name__}: {exc}"
+    return GuardScore(
+        value=value,
+        error=error,
+        latency_ms=(time.perf_counter() - started) * 1000,
+        detail=detail,
+    )
 
-    if verdict.get("violation"):
-        reason = str(verdict.get("rationale") or verdict.get("category") or "policy violation")
-        logger.info("Guardrail blocked at output: %s", reason)
-        return GuardrailResult(allowed=False, reason=reason)
+
+def check_safeguard_policy(
+    question: str, answer: str, policy: str, settings: AppSettings
+) -> GuardrailResult:
+    score = score_safeguard_policy(question, answer, policy, settings)
+    if score.value is None:
+        if settings.groq_api_key:
+            logger.warning("Safeguard call failed; allowing answer through. %s", score.error)
+        return GuardrailResult(allowed=True)
+    if score.value:
+        logger.info("Guardrail blocked at output: %s", score.detail)
+        return GuardrailResult(allowed=False, reason=score.detail)
     return GuardrailResult(allowed=True)
