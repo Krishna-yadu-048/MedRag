@@ -5,16 +5,16 @@ on:
     branches: ["main"]
   push:
     branches: ["main"]
+  workflow_dispatch:
+    inputs:
+      answers:
+        description: "Also run the end-to-end answer eval (uses OpenAI credits)"
+        type: boolean
+        default: true
 
 jobs:
-  medrag-eval:
+  unit-tests:
     runs-on: ubuntu-latest
-    services:
-      qdrant:
-        image: qdrant/qdrant:v1.16.2
-        ports:
-          - 6333:6333
-
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,10 +23,57 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - name: Install dependencies
         run: uv sync --extra dev
-      - name: Run unit tests
-        run: uv run pytest tests
-      - name: Run MedRAG eval
-        env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          LLAMA_CLOUD_API_KEY: ${{ secrets.LLAMA_CLOUD_API_KEY }}
-        run: uv run pytest eval/medrag/test_medrag.py -s
+      - name: Lint
+        run: uv run ruff check src tests eval
+      - name: Unit tests
+        run: uv run pytest tests -q
+
+  medrag-eval:
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    services:
+      qdrant:
+        image: qdrant/qdrant:v1.16.2
+        ports:
+          - 6333:6333
+    env:
+      # A fixed corpus keeps runs comparable: guideline PDFs (from the parse cache)
+      # plus seed summaries, no live PubMed results.
+      PUBMED_ENABLED: "false"
+      MEDRAG_INCLUDE_BOOTSTRAP: "true"
+      DEEPEVAL_TELEMETRY_OPT_OUT: "YES"
+      LLAMA_CLOUD_API_KEY: ${{ secrets.LLAMA_CLOUD_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: astral-sh/setup-uv@v5
+      - name: Install dependencies
+        run: uv sync --extra dev
+      - name: Build the index
+        run: |
+          uv run python -m src.wait_for qdrant --host localhost --port 6333 --timeout 120
+          uv run python -m src.cli index --project medrag
+      - name: Retrieval eval (no LLM calls)
+        run: uv run python -m eval retrieval
+      - name: Retrieval gate
+        run: uv run python -m eval gate --kinds retrieval
+      - name: Answer eval
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.answers)
+        run: uv run python -m eval answers
+      - name: Answer gate
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.answers)
+        run: uv run python -m eval gate --kinds answers
+      - name: Build report
+        if: always()
+        run: uv run python -m eval report
+      - name: Upload eval results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: |
+            eval/results/
+            eval/RESULTS.md
