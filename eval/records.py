@@ -20,6 +20,7 @@ RESULTS_DIR = Path(__file__).resolve().parent / "results"
 _SNAPSHOT_FIELDS = (
     "openai_model",
     "embedding_model",
+    "embedding_model_path",
     "chunk_size",
     "chunk_overlap",
     "query_mode",

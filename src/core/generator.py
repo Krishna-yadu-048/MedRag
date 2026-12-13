@@ -4,7 +4,12 @@ import time
 from typing import Any
 
 from src.core.base import ProjectConfig
-from src.core.confidence import Calibration, confidence_label, resolve_abstain_threshold
+from src.core.confidence import (
+    Calibration,
+    calibration_applies,
+    confidence_label,
+    resolve_abstain_threshold,
+)
 from src.core.retriever import retrieve_chunks
 from src.core.schemas import QueryArtifacts, RAGResponse, RetrievedChunk
 from src.core.settings import AppSettings
@@ -63,14 +68,14 @@ def answer_question(
     retrieval_ms = (time.perf_counter() - started) * 1000
 
     top_score = chunks[0].score if chunks else None
-    calibrated = calibration is not None and calibration.score_kind == settings.query_mode
+    calibrated = calibration_applies(calibration, settings.query_mode, settings.embedding_model)
     probability = (
         round(calibration.probability(top_score), 4)
         if calibrated and top_score is not None
         else None
     )
     threshold = resolve_abstain_threshold(
-        settings.abstain_threshold, calibration, settings.query_mode
+        settings.abstain_threshold, calibration, settings.query_mode, settings.embedding_model
     )
     abstained = not chunks or (
         threshold is not None and (top_score is None or top_score < threshold)

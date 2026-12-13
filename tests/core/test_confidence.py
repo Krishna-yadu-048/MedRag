@@ -56,3 +56,12 @@ def test_abstain_threshold_env_parsing(monkeypatch):
     assert AppSettings.from_env().abstain_threshold is None
     monkeypatch.setenv("ABSTAIN_THRESHOLD", "0.62")
     assert AppSettings.from_env().abstain_threshold == 0.62
+
+
+def test_calibration_is_ignored_for_another_embedding_model():
+    from dataclasses import replace
+
+    calibration = replace(_calibration(), embedding_model="BAAI/bge-small-en-v1.5")
+
+    assert resolve_abstain_threshold(None, calibration, "default", "BAAI/bge-small-en-v1.5") == 0.66
+    assert resolve_abstain_threshold(None, calibration, "default", "medrag/bge-ft") is None

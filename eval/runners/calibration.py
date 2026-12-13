@@ -122,6 +122,7 @@ def run_calibration(
         score_kind=query_mode,
         fitted_on=f"dev split, dataset {answers_record['dataset'].get('fingerprint')}",
         n_examples=len(dev_rows),
+        embedding_model=settings.get("embedding_model"),
     )
     record = {
         "kind": "calibration",
