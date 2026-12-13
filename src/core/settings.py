@@ -85,7 +85,7 @@ class AppSettings:
                 "GROQ_SAFEGUARD_MODEL", "openai/gpt-oss-safeguard-20b"
             ),
             guardrail_timeout_seconds=float(os.getenv("GUARDRAIL_TIMEOUT_SECONDS", "2.0")),
-            prompt_guard_threshold=float(os.getenv("PROMPT_GUARD_THRESHOLD", "0.5")),
+            prompt_guard_threshold=float(os.getenv("PROMPT_GUARD_THRESHOLD", "0.1")),
             # USD per 1M tokens; defaults are gpt-4o-mini list prices. Update if you
             # change OPENAI_MODEL or OpenAI changes its pricing.
             llm_price_input_per_1m=float(os.getenv("LLM_PRICE_INPUT_PER_1M", "0.15")),

@@ -16,3 +16,6 @@ models/
 
 # DeepEval local cache
 .deepeval/
+
+# Runtime eval output written by the API
+src/projects/medrag/data/evals/
