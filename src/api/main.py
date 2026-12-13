@@ -4,7 +4,7 @@ import logging
 import os
 from threading import RLock
 
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, HTTPException, UploadFile
 
 from src.core.schemas import (
     EvalRunResponse,
@@ -22,6 +22,13 @@ from src.core.schemas import (
     SourceListResponse,
     SourceMutationResponse,
 )
+from src.api.security import (
+    check_auth_configured,
+    rate_limit_query,
+    require_admin_key,
+    require_client_key,
+    validate_pdf_upload,
+)
 from src.core.evals import load_latest_eval_result, run_medrag_eval
 from src.core.guardrails import check_prompt_injection, check_safeguard_policy
 from src.core.service import RAGService
@@ -36,6 +43,13 @@ source_manager = SourceManager(service.config)
 service_lock = RLock()
 
 app = FastAPI(title="RAG Toolkit API")
+CLIENT = [Depends(require_client_key)]
+ADMIN = [Depends(require_admin_key)]
+
+
+@app.on_event("startup")
+def check_auth() -> None:
+    check_auth_configured(get_settings())
 
 
 @app.on_event("startup")
@@ -88,17 +102,18 @@ def _pubmed_status_payload() -> PubMedStatusResponse:
     )
 
 
-@app.get("/sources", response_model=SourceListResponse)
+@app.get("/sources", response_model=SourceListResponse, dependencies=CLIENT)
 def list_sources() -> SourceListResponse:
     return SourceListResponse(
         sources=[SourceFileResponse.model_validate(record.__dict__) for record in source_manager.list_sources()],
         pubmed=_pubmed_status_payload(),
     )
 
-@app.post("/sources/upload", response_model=SourceMutationResponse)
+@app.post("/sources/upload", response_model=SourceMutationResponse, dependencies=ADMIN)
 async def upload_source(file: UploadFile = File(...)) -> SourceMutationResponse:
     try:
         content = await file.read()
+        validate_pdf_upload(file.filename or "", content, service.settings.max_upload_mb)
         record = source_manager.save_source(file.filename or "", content)
         return SourceMutationResponse(
             message=f"Uploaded '{record.name}'. Rebuild the index to make it queryable.",
@@ -108,7 +123,9 @@ async def upload_source(file: UploadFile = File(...)) -> SourceMutationResponse:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
-@app.delete("/sources/{filename}", response_model=SourceMutationResponse)
+@app.delete(
+    "/sources/{filename}", response_model=SourceMutationResponse, dependencies=ADMIN
+)
 def delete_source(filename: str) -> SourceMutationResponse:
     try:
         source_manager.delete_source(filename)
@@ -121,7 +138,7 @@ def delete_source(filename: str) -> SourceMutationResponse:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
-@app.post("/sources/reindex", response_model=ReindexResponse)
+@app.post("/sources/reindex", response_model=ReindexResponse, dependencies=ADMIN)
 def reindex_sources() -> ReindexResponse:
     try:
         with service_lock:
@@ -138,7 +155,7 @@ def reindex_sources() -> ReindexResponse:
 
 
 
-@app.post("/query", response_model=RAGResponse)
+@app.post("/query", response_model=RAGResponse, dependencies=[Depends(rate_limit_query)])
 def query(payload: QueryRequest) -> RAGResponse:
     input_check = check_prompt_injection(payload.question, service.settings)
     if not input_check.allowed:
@@ -165,7 +182,7 @@ def query(payload: QueryRequest) -> RAGResponse:
     return result.response
 
 
-@app.get("/guardrails/status", response_model=GuardrailStatusResponse)
+@app.get("/guardrails/status", response_model=GuardrailStatusResponse, dependencies=CLIENT)
 def guardrail_status() -> GuardrailStatusResponse:
     return GuardrailStatusResponse(
         enabled=bool(service.settings.groq_api_key),
@@ -175,13 +192,13 @@ def guardrail_status() -> GuardrailStatusResponse:
     )
 
 
-@app.post("/guardrails/test-input", response_model=GuardrailTestResponse)
+@app.post("/guardrails/test-input", response_model=GuardrailTestResponse, dependencies=ADMIN)
 def test_input_guardrail(payload: GuardrailInputTestRequest) -> GuardrailTestResponse:
     result = check_prompt_injection(payload.question, service.settings)
     return GuardrailTestResponse(allowed=result.allowed, reason=result.reason)
 
 
-@app.post("/guardrails/test-output", response_model=GuardrailTestResponse)
+@app.post("/guardrails/test-output", response_model=GuardrailTestResponse, dependencies=ADMIN)
 def test_output_guardrail(payload: GuardrailOutputTestRequest) -> GuardrailTestResponse:
     result = check_safeguard_policy(
         payload.question, payload.answer, service.config.safeguard_policy, service.settings
@@ -189,7 +206,7 @@ def test_output_guardrail(payload: GuardrailOutputTestRequest) -> GuardrailTestR
     return GuardrailTestResponse(allowed=result.allowed, reason=result.reason)
 
 
-@app.post("/evals/medrag/run", response_model=EvalRunResponse)
+@app.post("/evals/medrag/run", response_model=EvalRunResponse, dependencies=ADMIN)
 def run_medrag_eval_endpoint() -> EvalRunResponse:
     try:
         with service_lock:
@@ -203,7 +220,7 @@ def run_medrag_eval_endpoint() -> EvalRunResponse:
 
 
 
-@app.get("/evals/medrag/latest", response_model=EvalRunResponse)
+@app.get("/evals/medrag/latest", response_model=EvalRunResponse, dependencies=CLIENT)
 def latest_medrag_eval() -> EvalRunResponse:
     result = load_latest_eval_result(service)
     if result is None:
