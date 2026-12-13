@@ -2,6 +2,7 @@
 
     uv run python -m eval retrieval [--split all|dev|test] [--label NAME]
     uv run python -m eval answers [--split ...] [--label NAME] [--limit N] [--no-deepeval]
+    uv run python -m eval calibrate --answers eval/results/answers-noabstain.json [--write]
     uv run python -m eval compare eval/results/retrieval-a.json eval/results/retrieval-b.json
 """
 
@@ -79,6 +80,30 @@ def cmd_answers(args: argparse.Namespace) -> None:
     print(f"  latency: {record['latency']}\n  cost: {record['cost']}")
 
 
+def cmd_calibrate(args: argparse.Namespace) -> None:
+    from eval.runners.calibration import run_calibration
+    from src.core.confidence import calibration_path
+    from src.core.service import RAGService
+
+    service = RAGService.from_project_name()
+    answers = load_record(Path(args.answers))
+    record, calibration = run_calibration(answers, query_mode=service.settings.query_mode)
+    record["label"] = args.label
+    saved = save_record(record)
+    abstention, confidence = record["abstention"], record["confidence"]
+    print(f"Calibration -> {saved}")
+    print(f"  abstain threshold (fit on dev): {abstention['threshold']}")
+    print(f"  test behaviour: {abstention['test']}")
+    for name in ("legacy_label", "raw_top_score", "platt_scaled"):
+        report = confidence[name]
+        print(f"  {name:<14} ECE={report['ece']['mean']:.3f} Brier={report['brier']['mean']:.3f} "
+              f"AUROC={report['auroc']['mean']}")
+    if args.write:
+        path = calibration_path(service.config.data_dir)
+        path.write_text(calibration.to_json(), encoding="utf-8")
+        print(f"  wrote {path} (restart the API to load it)")
+
+
 def cmd_compare(args: argparse.Namespace) -> None:
     a, b = load_record(Path(args.a)), load_record(Path(args.b))
     cases_a = {case["id"]: case for case in a["cases"]}
@@ -121,6 +146,12 @@ def build_parser() -> argparse.ArgumentParser:
     answers.add_argument("--no-deepeval", action="store_true", help="Skip DeepEval metrics")
     answers.add_argument("--no-judge", action="store_true", help="Skip the citation judge")
     answers.set_defaults(func=cmd_answers)
+
+    calibrate = sub.add_parser("calibrate", help="Fit confidence + abstention threshold")
+    calibrate.add_argument("--answers", required=True, help="answers run made with ABSTAIN_THRESHOLD=0")
+    calibrate.add_argument("--label", default="latest")
+    calibrate.add_argument("--write", action="store_true", help="Save calibration.json for the app")
+    calibrate.set_defaults(func=cmd_calibrate)
 
     compare = sub.add_parser("compare", help="Paired bootstrap comparison of two runs")
     compare.add_argument("a")

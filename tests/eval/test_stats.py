@@ -51,3 +51,13 @@ def test_paired_bootstrap_drops_incomplete_pairs_and_rejects_empty():
     assert result.n == 1
     with pytest.raises(ValueError):
         paired_bootstrap("m", [None], [None])
+
+
+def test_bootstrap_statistic_wraps_any_metric():
+    from eval.metrics.calibration import auroc
+    from eval.stats import bootstrap_statistic
+
+    summary = bootstrap_statistic(auroc, [0.9, 0.8, 0.3, 0.2], [1, 1, 0, 0])
+
+    assert summary.mean == 1.0 and summary.n == 4
+    assert summary.ci_low is not None and summary.ci_high == 1.0

@@ -109,3 +109,33 @@ def paired_bootstrap(
         p_value=p_value,
         n=int(diffs.size),
     )
+
+
+def bootstrap_statistic(
+    statistic,
+    *columns,
+    n_resamples: int = DEFAULT_RESAMPLES,
+    confidence: float = 0.95,
+    seed: int = 0,
+) -> MetricSummary:
+    """Bootstrap CI for any statistic over paired columns, e.g. AUROC(scores, labels).
+
+    Resamples that make the statistic undefined (it returns None) are skipped.
+    """
+    arrays = [np.asarray(column, dtype=float) for column in columns]
+    n = arrays[0].size if arrays else 0
+    if n == 0:
+        return MetricSummary(mean=None, ci_low=None, ci_high=None, n=0)
+    point = statistic(*arrays)
+    rng = np.random.default_rng(seed)
+    values = []
+    for _ in range(n_resamples):
+        idx = rng.integers(0, n, size=n)
+        value = statistic(*[array[idx] for array in arrays])
+        if value is not None:
+            values.append(value)
+    if point is None or not values:
+        return MetricSummary(mean=point, ci_low=None, ci_high=None, n=n)
+    tail = (1 - confidence) / 2 * 100
+    low, high = np.percentile(values, [tail, 100 - tail])
+    return MetricSummary(mean=float(point), ci_low=float(low), ci_high=float(high), n=n)
