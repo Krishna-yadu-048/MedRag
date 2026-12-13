@@ -1,0 +1,3468 @@
+{
+  "kind": "answers",
+  "label": "noabstain",
+  "created_at": "2026-12-13T20:00:38+00:00",
+  "git_sha": "5d30a35",
+  "settings": {
+    "openai_model": "gpt-4o-mini",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "embedding_model_path": null,
+    "chunk_size": 1024,
+    "chunk_overlap": 100,
+    "query_mode": "default",
+    "similarity_top_k": 8,
+    "sparse_top_k": 8,
+    "hybrid_alpha": 0.5,
+    "hybrid_index": false,
+    "abstain_threshold": 0.0
+  },
+  "dataset": {
+    "path": "C:\\Users\\yaduk\\Desktop\\MedRAG_Pro\\MedRag\\eval\\medrag\\golden_dataset.json",
+    "fingerprint": "22a9577801f5",
+    "split": "all",
+    "n_cases": 44
+  },
+  "metrics": {
+    "answer_relevance": {
+      "mean": 0.9503487253487254,
+      "ci_low": 0.9169444444444445,
+      "ci_high": 0.9797979797979799,
+      "n": 33
+    },
+    "answered": {
+      "mean": 0.9428571428571428,
+      "ci_low": 0.8571428571428571,
+      "ci_high": 1.0,
+      "n": 35
+    },
+    "citation_coverage": {
+      "mean": 0.5959595959595959,
+      "ci_low": 0.5404040404040403,
+      "ci_high": 0.6616161616161615,
+      "n": 33
+    },
+    "citation_precision": {
+      "mean": 0.702020202020202,
+      "ci_low": 0.5808080808080808,
+      "ci_high": 0.8181818181818182,
+      "n": 33
+    },
+    "citation_recall": {
+      "mean": 0.404040404040404,
+      "ci_low": 0.30808080808080807,
+      "ci_high": 0.505050505050505,
+      "n": 33
+    },
+    "citation_validity": {
+      "mean": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n": 33
+    },
+    "context_precision": {
+      "mean": 0.7909211159211159,
+      "ci_low": 0.6911456830206829,
+      "ci_high": 0.8760924723424722,
+      "n": 33
+    },
+    "context_recall": {
+      "mean": 0.8787878787878788,
+      "ci_low": 0.7575757575757576,
+      "ci_high": 0.9696969696969697,
+      "n": 33
+    },
+    "correctness": {
+      "mean": 0.8471814098155434,
+      "ci_low": 0.7538946147834308,
+      "ci_high": 0.9200002519533323,
+      "n": 35
+    },
+    "groundedness": {
+      "mean": 0.9823232323232323,
+      "ci_low": 0.9545454545454546,
+      "ci_high": 1.0,
+      "n": 33
+    },
+    "abstained": {
+      "mean": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n": 9
+    }
+  },
+  "by_source": {
+    "guideline": {
+      "answer_relevance": {
+        "mean": 0.9478106185002737,
+        "ci_low": 0.9073022714833059,
+        "ci_high": 0.9806609195402298,
+        "n": 29
+      },
+      "answered": {
+        "mean": 0.9354838709677419,
+        "ci_low": 0.8387096774193549,
+        "ci_high": 1.0,
+        "n": 31
+      },
+      "citation_coverage": {
+        "mean": 0.6091954022988505,
+        "ci_low": 0.5402298850574713,
+        "ci_high": 0.6840517241379304,
+        "n": 29
+      },
+      "citation_precision": {
+        "mean": 0.660919540229885,
+        "ci_low": 0.5286637931034484,
+        "ci_high": 0.7844827586206896,
+        "n": 29
+      },
+      "citation_recall": {
+        "mean": 0.3908045977011494,
+        "ci_low": 0.28160919540229884,
+        "ci_high": 0.5,
+        "n": 29
+      },
+      "citation_validity": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 29
+      },
+      "context_precision": {
+        "mean": 0.769376026272578,
+        "ci_low": 0.6658364121510674,
+        "ci_high": 0.864697249589491,
+        "n": 29
+      },
+      "context_recall": {
+        "mean": 0.896551724137931,
+        "ci_low": 0.7931034482758621,
+        "ci_high": 1.0,
+        "n": 29
+      },
+      "correctness": {
+        "mean": 0.8404241278883945,
+        "ci_low": 0.7450619003660436,
+        "ci_high": 0.9230895117186437,
+        "n": 31
+      },
+      "groundedness": {
+        "mean": 0.9798850574712644,
+        "ci_low": 0.9482758620689655,
+        "ci_high": 1.0,
+        "n": 29
+      }
+    },
+    "seed": {
+      "answer_relevance": {
+        "mean": 0.96875,
+        "ci_low": 0.90625,
+        "ci_high": 1.0,
+        "n": 4
+      },
+      "answered": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 4
+      },
+      "citation_coverage": {
+        "mean": 0.5,
+        "ci_low": 0.5,
+        "ci_high": 0.5,
+        "n": 4
+      },
+      "citation_precision": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 4
+      },
+      "citation_recall": {
+        "mean": 0.5,
+        "ci_low": 0.5,
+        "ci_high": 0.5,
+        "n": 4
+      },
+      "citation_validity": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 4
+      },
+      "context_precision": {
+        "mean": 0.9471230158730158,
+        "ci_low": 0.8413690476190475,
+        "ci_high": 1.0,
+        "n": 4
+      },
+      "context_recall": {
+        "mean": 0.75,
+        "ci_low": 0.25,
+        "ci_high": 1.0,
+        "n": 4
+      },
+      "correctness": {
+        "mean": 0.8995503447509478,
+        "ci_low": 0.8986510342528432,
+        "ci_high": 0.9,
+        "n": 4
+      },
+      "groundedness": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 4
+      }
+    }
+  },
+  "latency": {
+    "p50_ms": 1536.8,
+    "p95_ms": 2685.8,
+    "mean_ms": 1694.2
+  },
+  "cost": {
+    "generation_total_usd": 0.031686,
+    "generation_per_query_usd": 0.00072,
+    "mean_prompt_tokens": 4541.4,
+    "mean_completion_tokens": 64.9
+  },
+  "cases": [
+    {
+      "id": "who_001",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "treatment_threshold",
+      "split": "dev",
+      "query": "At what blood pressure does WHO recommend starting drug treatment for adults with confirmed hypertension?",
+      "expected_answer": "WHO recommends starting antihypertensive medication for adults with confirmed hypertension when systolic pressure is 140 mmHg or higher or diastolic pressure is 90 mmHg or higher (strong recommendation).",
+      "answer": "WHO recommends initiating pharmacological antihypertensive treatment for individuals with a confirmed diagnosis of hypertension when the systolic blood pressure is \u2265140 mmHg or the diastolic blood pressure is \u226590 mmHg. Additionally, for individuals with existing cardiovascular disease, treatment is recommended at systolic blood pressure levels of 130\u2013139 mmHg [1][3].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.836486,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 19)",
+        "[2] WHO: WHO_BP.pdf (page 10)",
+        "[3] WHO: WHO_BP.pdf (page 9)",
+        "[4] WHO: WHO_BP.pdf (page 57)",
+        "[5] WHO: WHO_BP.pdf (page 11)",
+        "[6] WHO: WHO_BP.pdf (page 58)",
+        "[7] WHO: WHO_BP.pdf (page 39)",
+        "[8] WHO: WHO_BP.pdf (page 59)"
+      ],
+      "context_preview": [
+        "## **3 Recommendations** ### **3.1 Blood pressure threshold for initiation of pharmacological treatment** #### **1. RECOMMENDATION ON BLOOD PRESSURE THRESHOLD FOR INITIATION OF PHARMACOLOGICAL TREATMENT** WHO recommends initiation of pharmacological antihypertensive treatment of individuals with a c",
+        "WHO suggests pharmacological antihypertensive treatment of individuals without cardiovascular disease but with high cardiovascular risk, diabetes mellitus, or chronic kidney disease, and systolic blood pressure of 130\u2013139 mmHg. *Conditional recommendation, moderate- to high-certainty evidence* ## **"
+      ],
+      "latency_ms": 2801.9,
+      "prompt_tokens": 3894,
+      "completion_tokens": 72,
+      "cost_usd": 0.0006273,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "citation_recall": 0.5,
+        "citation_precision": 0.5,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 0.8333333333333333,
+        "context_recall": 1.0,
+        "correctness": 0.85
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response directly and accurately addresses the question about WHO's recommended blood pressure threshold for starting drug treatment in adults with confirmed hypertension, with no irrelevant information included.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions between the actual output and the retrieval context, indicating perfect alignment and faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 0.8333333333333333,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 0.83 because the first and third nodes in retrieval contexts, which are relevant, are ranked highly (1st and 3rd), demonstrating good prioritization. However, the presence of irrelevant nodes ranked above some relevant ones, such as the second node being irrelevant yet placed 2nd, prevents the score from being higher. This mix of relevant and irrelevant nodes near the top explains the current score.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the expected output perfectly matches the information in node 1 of the retrieval context, which clearly states the WHO recommendation for starting antihypertensive medication at the specified blood pressure thresholds with a strong recommendation. There are no discrepancies or unsupported statements, reflecting complete alignment and high confidence.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.85,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The Actual Output correctly states the threshold of systolic \u2265140 mmHg or diastolic \u226590 mmHg for starting treatment, matching the Expected Output. It adds information about lower thresholds for those with cardiovascular disease, which is not contradictory and does not detract from addressing the Input.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_002",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "treatment_threshold",
+      "split": "test",
+      "query": "Should people with existing cardiovascular disease and a systolic blood pressure of 130-139 mmHg receive antihypertensive drugs?",
+      "expected_answer": "Yes. WHO recommends drug treatment for people with existing cardiovascular disease whose systolic pressure is 130-139 mmHg (strong recommendation).",
+      "answer": "Yes, the World Health Organization (WHO) recommends pharmacological antihypertensive treatment for individuals with existing cardiovascular disease and a systolic blood pressure of 130\u2013139 mmHg. This recommendation is based on strong evidence and is aimed at reducing cardiovascular risks associated with elevated blood pressure levels [1][3].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.8081305,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 19)",
+        "[2] WHO: WHO_BP.pdf (page 57)",
+        "[3] WHO: WHO_BP.pdf (page 9)",
+        "[4] WHO: WHO_BP.pdf (page 13)",
+        "[5] WHO: WHO_BP.pdf (page 28)",
+        "[6] WHO: WHO_BP.pdf (page 10)",
+        "[7] WHO: WHO_BP.pdf (page 11)",
+        "[8] WHO: WHO_BP.pdf (page 25)"
+      ],
+      "context_preview": [
+        "## **3 Recommendations** ### **3.1 Blood pressure threshold for initiation of pharmacological treatment** #### **1. RECOMMENDATION ON BLOOD PRESSURE THRESHOLD FOR INITIATION OF PHARMACOLOGICAL TREATMENT** WHO recommends initiation of pharmacological antihypertensive treatment of individuals with a c",
+        "## **3 Should cardiovascular risk assessment be used to guide initiation of antihypertensive medications?** **P** Adult men and women without pre-identified CVD **I** Initiating antihypertensives drug therapy based on a formal CVD risk estimation **C** Initiating antihypertensives drug therapy witho"
+      ],
+      "latency_ms": 1448.07,
+      "prompt_tokens": 4852,
+      "completion_tokens": 62,
+      "cost_usd": 0.000765,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "citation_recall": 0.5,
+        "citation_precision": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "correctness": 1.0
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response directly addresses the question about antihypertensive treatment for patients with cardiovascular disease and systolic blood pressure of 130-139 mmHg, providing clear and relevant information without any irrelevant content.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output fully aligns with the retrieval context, demonstrating perfect faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the first node in the retrieval contexts, which is relevant, is ranked highest and clearly states the recommendation for treatment. All subsequent nodes, which are irrelevant, are ranked lower, as they do not specifically address the treatment recommendation. This perfect ordering results in the highest possible contextual precision score.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the single sentence in the expected output is fully supported by node 1 in the retrieval context, which explicitly states the WHO recommendation for drug treatment in individuals with cardiovascular disease and systolic pressure 130-139 mmHg, with a strong recommendation and moderate- to high-certainty evidence. There are no unsupported sentences, resulting in a perfect contextual recall.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 1.0,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The actual output accurately reflects the expected output by confirming WHO's recommendation for antihypertensive treatment in people with cardiovascular disease and systolic pressure 130-139 mmHg, with no contradictions or factual inaccuracies, and aligns logically with the input.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_003",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "treatment_threshold",
+      "split": "dev",
+      "query": "What does WHO suggest for people without cardiovascular disease but with diabetes or chronic kidney disease and a systolic pressure of 130-139 mmHg?",
+      "expected_answer": "WHO suggests (a conditional recommendation) offering drug treatment to people without cardiovascular disease who have high cardiovascular risk, diabetes or chronic kidney disease and systolic pressure of 130-139 mmHg.",
+      "answer": "WHO suggests pharmacological antihypertensive treatment for individuals without cardiovascular disease but with high cardiovascular risk, diabetes mellitus, or chronic kidney disease, and a systolic blood pressure of 130\u2013139 mmHg. This is a conditional recommendation based on moderate- to high-certainty evidence [1][2].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.7511095,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 19)",
+        "[2] WHO: WHO_BP.pdf (page 11)",
+        "[3] WHO: WHO_BP.pdf (page 28)",
+        "[4] WHO: WHO_BP.pdf (page 13)",
+        "[5] WHO: WHO_BP.pdf (page 14)",
+        "[6] WHO: WHO_BP.pdf (page 9)",
+        "[7] WHO: WHO_BP.pdf (page 56)",
+        "[8] WHO: WHO_BP.pdf (page 57)"
+      ],
+      "context_preview": [
+        "## **3 Recommendations** ### **3.1 Blood pressure threshold for initiation of pharmacological treatment** #### **1. RECOMMENDATION ON BLOOD PRESSURE THRESHOLD FOR INITIATION OF PHARMACOLOGICAL TREATMENT** WHO recommends initiation of pharmacological antihypertensive treatment of individuals with a c",
+        "WHO recommends a target systolic blood pressure treatment goal of <130 mmHg in patients with hypertension and known cardiovascular disease (CVD). *Strong recommendation, moderate-certainty evidence* WHO suggests a target systolic blood pressure treatment goal of <130 mmHg in high-risk patients with "
+      ],
+      "latency_ms": 1383.28,
+      "prompt_tokens": 4494,
+      "completion_tokens": 61,
+      "cost_usd": 0.0007107,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "citation_recall": 0.5,
+        "citation_precision": 0.5,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "correctness": 0.9
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response fully addresses the question by providing WHO's recommendations for people without cardiovascular disease but with diabetes or chronic kidney disease and systolic pressure of 130-139 mmHg, with no irrelevant information included.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output fully aligns with the retrieval context, demonstrating perfect faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the first node in retrieval contexts clearly provides the relevant information, stating WHO's suggestion for pharmacological treatment in the specified patient group. All subsequent nodes, ranked lower, are irrelevant as they focus on general guidelines, background, or other topics not directly addressing the treatment recommendation. This perfect ranking of relevant content above irrelevant content justifies the highest possible contextual precision score.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the expected output perfectly matches the information in node 1 of the retrieval context, which explicitly states the WHO's suggestion for pharmacological antihypertensive treatment for individuals without cardiovascular disease but with high cardiovascular risk, diabetes, or chronic kidney disease and systolic blood pressure of 130\u2013139 mmHg. There are no discrepancies or unsupported statements, reflecting complete alignment and accuracy.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.9,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The Actual Output accurately reflects the Expected Output by stating WHO's conditional recommendation for pharmacological treatment in people without cardiovascular disease but with diabetes or chronic kidney disease and systolic pressure 130-139 mmHg. It adds relevant details about evidence certainty and citation markers, maintaining factual consistency and relevance to the Input.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_004",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "treatment_timing",
+      "split": "test",
+      "query": "How soon after a hypertension diagnosis should drug treatment start?",
+      "expected_answer": "Treatment should start no later than four weeks after diagnosis, and without delay when blood pressure is very high (for example systolic 160 or diastolic 100 mmHg or more) or there is end organ damage.",
+      "answer": "Pharmacological treatment for hypertension should be initiated no later than four weeks following the diagnosis of hypertension. If blood pressure levels are significantly high (e.g., systolic \u2265160 mmHg or diastolic \u2265100 mmHg) or if there is evidence of end organ damage, treatment should start without delay [1][2].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.769015,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 19)",
+        "[2] WHO: WHO_BP.pdf (page 39)",
+        "[3] WHO: WHO_BP.pdf (page 38)",
+        "[4] WHO: WHO_BP.pdf (page 10)",
+        "[5] WHO: WHO_BP.pdf (page 9)",
+        "[6] WHO: WHO_BP.pdf (page 30)",
+        "[7] WHO: WHO_BP.pdf (page 11)",
+        "[8] WHO: WHO_BP.pdf (page 57)"
+      ],
+      "context_preview": [
+        "## **3 Recommendations** ### **3.1 Blood pressure threshold for initiation of pharmacological treatment** #### **1. RECOMMENDATION ON BLOOD PRESSURE THRESHOLD FOR INITIATION OF PHARMACOLOGICAL TREATMENT** WHO recommends initiation of pharmacological antihypertensive treatment of individuals with a c",
+        "## **IMPLEMENTATION TOOLS** Fig. 4 An approach for starting treatment not using a single-pill combination (i.e. with monotherapy or free combination therapy) flow_chart: An approach for starting treatment not using a single-pill combination ```mermaid flowchart TD A[\"Treat adults with BP \u2265140 mmHg o"
+      ],
+      "latency_ms": 1625.94,
+      "prompt_tokens": 4293,
+      "completion_tokens": 66,
+      "cost_usd": 0.00068355,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "citation_recall": 0.5,
+        "citation_precision": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "correctness": 1.0
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response directly and completely addresses the timing for starting drug treatment after a hypertension diagnosis, with no irrelevant information included.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions between the actual output and the retrieval context, indicating perfect alignment and faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because all nodes in retrieval contexts that are relevant are ranked higher than the irrelevant ones. The first three nodes explicitly state the timing for treatment initiation, with the first node clearly mentioning 'no later than four weeks following diagnosis' and immediate initiation if blood pressure is high or there is organ damage, which strongly supports the input query. The subsequent nodes, ranked lower, focus on other aspects like blood pressure thresholds, follow-up intervals, and drug choices, which do not address the timing of treatment initiation. This clear separation in ranking justifies the perfect contextual precision score.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the expected output perfectly matches the information in node 2 of the retrieval context, which clearly states the timing for starting treatment and the conditions for immediate initiation without delay.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 1.0,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The Actual Output includes all key facts from the Expected Output: treatment should start no later than four weeks after diagnosis, and immediately if blood pressure is very high (systolic \u2265160 or diastolic \u2265100 mmHg) or there is end organ damage. Numerical values and conditions match exactly, with no contradictions or missing essential information.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_005",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "lab_testing",
+      "split": "dev",
+      "query": "Which laboratory tests does WHO suggest when starting hypertension medication?",
+      "expected_answer": "WHO suggests tests to screen for comorbidities and secondary hypertension, such as serum electrolytes and creatinine, a lipid panel, HbA1c or fasting glucose, a urine dipstick and an ECG, as long as testing does not delay treatment.",
+      "answer": "WHO suggests obtaining tests to screen for comorbidities and secondary hypertension when starting pharmacological therapy for hypertension, but only when testing does not delay or impede starting treatment. The specific tests mentioned include electrolytes, creatinine, lipid panel, glucose, HbA1C, urine dipstick, and ECG [1][2]. However, the guidance indicates that there is uncertainty regarding the necessity and cost-effectiveness of these tests, especially in low-resource settings [2][3].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.80748045,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 10)",
+        "[2] WHO: WHO_BP.pdf (page 22)",
+        "[3] WHO: WHO_BP.pdf (page 21)",
+        "[4] WHO: WHO_BP.pdf (page 19)",
+        "[5] WHO: WHO_BP.pdf (page 57)",
+        "[6] WHO: WHO_BP.pdf (page 56)",
+        "[7] WHO: WHO_BP.pdf (page 14)",
+        "[8] Bootstrap: Hypertension guideline overview"
+      ],
+      "context_preview": [
+        "WHO suggests pharmacological antihypertensive treatment of individuals without cardiovascular disease but with high cardiovascular risk, diabetes mellitus, or chronic kidney disease, and systolic blood pressure of 130\u2013139 mmHg. *Conditional recommendation, moderate- to high-certainty evidence* ## **",
+        "## **Evidence-to-decision considerations** There is uncertainty about patients\u2019 values and preferences regarding the issue of testing before starting treatment for HTN. The cost of tests such as electrolytes, creatinine, lipid panel, glucose, HbA1C, urine dipstick, and ECG relative to overall costs "
+      ],
+      "latency_ms": 1726.09,
+      "prompt_tokens": 4190,
+      "completion_tokens": 96,
+      "cost_usd": 0.0006861,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.6666666666666666,
+        "citation_validity": 1.0,
+        "citation_recall": 0.3333333333333333,
+        "citation_precision": 0.75,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "correctness": 0.9
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response fully addresses the question by listing the laboratory tests recommended by WHO when starting hypertension medication, with no irrelevant information included.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions between the actual output and the retrieval context, indicating perfect alignment and faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because all nodes in the retrieval contexts that are relevant are ranked higher than the irrelevant ones. For example, the first node explicitly states WHO's suggestions on laboratory tests when starting hypertension medication, and it is ranked first. The irrelevant nodes, such as the fourth node which focuses on blood pressure thresholds without discussing laboratory tests, are ranked lower. This clear separation ensures perfect contextual precision.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the expected output perfectly aligns with the information in node(s) in retrieval context 1 and 3, which detail WHO's recommendations for screening tests and list the specific tests without any contradictions or missing information.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.9,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The Actual Output includes all critical tests listed in the Expected Output and mentions the condition that testing should not delay treatment. It adds details about uncertainty and cost-effectiveness not present in the Expected Output, which is acceptable. The Input is relevant and aligns well with both outputs.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_006",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "lab_testing",
+      "split": "test",
+      "query": "Should treatment be delayed in low-resource settings where laboratory testing is not available?",
+      "expected_answer": "No. Where testing is not possible, treatment should not be delayed and tests can be done later.",
+      "answer": "In low-resource settings, treatment for hypertension should not be delayed due to the unavailability of laboratory testing. WHO recommends that pharmacological therapy should be initiated without delay when testing cannot be performed, and any necessary tests can be conducted subsequently as long as they do not impede starting treatment [6][7]. This approach aims to prevent loss to follow-up and ensure timely management of hypertension [4][6].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.752932,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 23)",
+        "[2] WHO: WHO_BP.pdf (page 37)",
+        "[3] WHO: WHO_BP.pdf (page 29)",
+        "[4] WHO: WHO_BP.pdf (page 22)",
+        "[5] WHO: WHO_BP.pdf (page 21)",
+        "[6] WHO: WHO_BP.pdf (page 20)",
+        "[7] WHO: WHO_BP.pdf (page 38)",
+        "[8] WHO: WHO_BP.pdf (page 25)"
+      ],
+      "context_preview": [
+        "The GDG deduced that benefits of risk assessment may not all be attributable to risk assessment per se, but rather to the various treatments provided for risk factors identified during risk assessment. The certainty of evidence across outcome was judged to be very low due to serious concerns about t",
+        "- There is a need for periodic analysis of trials in order to capture effects of changes over time in background epidemiology of CVD, non-BP treatments, competing risks, etc. - More evidence is needed in LICs, MICs and other non-North American/European countries. - An assessment of the feasibility, "
+      ],
+      "latency_ms": 1757.98,
+      "prompt_tokens": 5455,
+      "completion_tokens": 80,
+      "cost_usd": 0.00086625,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.6666666666666666,
+        "citation_validity": 1.0,
+        "citation_recall": 0.6666666666666666,
+        "citation_precision": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 0.7000000000000001,
+        "context_recall": 1.0,
+        "correctness": 1.0
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response directly addresses the question about treatment delay in low-resource settings without including any irrelevant information.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output fully aligns with the retrieval context, demonstrating perfect faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 0.7000000000000001,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 0.70 because the first relevant node in retrieval contexts is ranked first, which is good, and the next relevant nodes appear at ranks 4 and 5, showing some prioritization of relevant information. However, irrelevant nodes appear interspersed at ranks 2, 3, 6, and 7, indicating that some less relevant information is ranked higher than some relevant nodes, preventing a higher score.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the sentence in the expected output perfectly matches the information in node 4 of the retrieval context, which explicitly states that treatment should not be delayed when testing is not possible and that testing can be done later. There are no discrepancies or unsupported statements, making the recall complete and accurate.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 1.0,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The actual output accurately reflects the expected output by stating treatment should not be delayed in low-resource settings without lab testing and that tests can be done later, adding relevant details and citations without factual discrepancies.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_007",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "lab_testing",
+      "split": "dev",
+      "query": "Which drug class is more suitable for starting treatment without laboratory testing?",
+      "expected_answer": "Long-acting dihydropyridine calcium channel blockers are more suitable for starting without testing than diuretics or ACE inhibitors/ARBs.",
+      "answer": "The indexed guidance does not cover the specific question of which drug class is more suitable for starting treatment without laboratory testing. However, it does suggest that basic laboratory testing should occur when starting pharmacological therapy for hypertension, as long as it does not delay treatment [1][5]. Therefore, the recommendation implies that treatment initiation should not be postponed for testing, but it does not specify a preferred drug class in the absence of laboratory results.",
+      "abstained": true,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.72541916,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 10)",
+        "[2] WHO: WHO_BP.pdf (page 39)",
+        "[3] WHO: WHO_BP.pdf (page 21)",
+        "[4] WHO: WHO_BP.pdf (page 26)",
+        "[5] WHO: WHO_BP.pdf (page 38)",
+        "[6] WHO: WHO_BP.pdf (page 27)",
+        "[7] WHO: WHO_BP.pdf (page 57)",
+        "[8] WHO: WHO_BP.pdf (page 6)"
+      ],
+      "context_preview": [
+        "WHO suggests pharmacological antihypertensive treatment of individuals without cardiovascular disease but with high cardiovascular risk, diabetes mellitus, or chronic kidney disease, and systolic blood pressure of 130\u2013139 mmHg. *Conditional recommendation, moderate- to high-certainty evidence* ## **",
+        "## **IMPLEMENTATION TOOLS** Fig. 4 An approach for starting treatment not using a single-pill combination (i.e. with monotherapy or free combination therapy) flow_chart: An approach for starting treatment not using a single-pill combination ```mermaid flowchart TD A[\"Treat adults with BP \u2265140 mmHg o"
+      ],
+      "latency_ms": 1744.13,
+      "prompt_tokens": 4840,
+      "completion_tokens": 86,
+      "cost_usd": 0.0007776,
+      "metrics": {
+        "answered": 0.0,
+        "correctness": 0.0
+      },
+      "metric_details": []
+    },
+    {
+      "id": "who_008",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "risk_assessment",
+      "split": "test",
+      "query": "When should cardiovascular risk assessment be done relative to starting antihypertensive treatment?",
+      "expected_answer": "WHO suggests cardiovascular risk assessment at or after the start of drug treatment, only where it is feasible and does not delay treatment.",
+      "answer": "WHO suggests that cardiovascular risk assessment should be conducted at or after the initiation of pharmacological treatment for hypertension, but only when it is feasible and does not delay treatment. Most patients with systolic blood pressure (SBP) \u2265140 mmHg or diastolic blood pressure (DBP) \u226590 mmHg are considered high risk and do not require a cardiovascular risk assessment prior to starting treatment. Risk assessment is particularly important for those with lower SBP (130\u2013139 mmHg) to guide treatment decisions effectively [2][3].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.83971745,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 57)",
+        "[2] WHO: WHO_BP.pdf (page 22)",
+        "[3] WHO: WHO_BP.pdf (page 19)",
+        "[4] WHO: WHO_BP.pdf (page 56)",
+        "[5] WHO: WHO_BP.pdf (page 10)",
+        "[6] WHO: WHO_BP.pdf (page 14)",
+        "[7] WHO: WHO_BP.pdf (page 28)",
+        "[8] WHO: WHO_BP.pdf (page 11)"
+      ],
+      "context_preview": [
+        "## **3 Should cardiovascular risk assessment be used to guide initiation of antihypertensive medications?** **P** Adult men and women without pre-identified CVD **I** Initiating antihypertensives drug therapy based on a formal CVD risk estimation **C** Initiating antihypertensives drug therapy witho",
+        "## **Evidence-to-decision considerations** There is uncertainty about patients\u2019 values and preferences regarding the issue of testing before starting treatment for HTN. The cost of tests such as electrolytes, creatinine, lipid panel, glucose, HbA1C, urine dipstick, and ECG relative to overall costs "
+      ],
+      "latency_ms": 2074.62,
+      "prompt_tokens": 4319,
+      "completion_tokens": 107,
+      "cost_usd": 0.00071205,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.3333333333333333,
+        "citation_validity": 1.0,
+        "citation_recall": 0.0,
+        "citation_precision": 0.5,
+        "answer_relevance": 0.7142857142857143,
+        "groundedness": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "correctness": 0.9047425873177566
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 0.7142857142857143,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 0.71 because the output provides relevant information about cardiovascular risk categorization, which is related to the topic. However, it does not specifically address the timing of cardiovascular risk assessment relative to starting antihypertensive treatment, which limits its completeness and relevance.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output fully aligns with the retrieval context, demonstrating perfect faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the first two nodes in the retrieval contexts, which are ranked highest, clearly provide relevant information about the timing of cardiovascular risk assessment relative to starting antihypertensive treatment, as indicated by the quotes: 'WHO suggests cardiovascular risk assessment at or after the initiation of pharmacological treatment for hypertension, but only where this is feasible and does not delay treatment.' The subsequent nodes, starting from the third node, are irrelevant as they focus on other aspects such as blood pressure thresholds, laboratory testing, guideline scope, and follow-up recommendations, which do not address the timing of cardiovascular risk assessment. Since all relevant nodes are ranked above the irrelevant ones, the contextual precision score is perfect.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the expected output perfectly matches the information in node 2 of the retrieval context, accurately reflecting WHO's guidance on cardiovascular risk assessment timing without any discrepancies.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.9047425873177566,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The actual output correctly states that cardiovascular risk assessment should be done at or after starting treatment if feasible and not delaying treatment, matching the expected output. It adds relevant details about blood pressure thresholds and risk groups, which are accurate and do not contradict the expected output.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_009",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "first_line",
+      "split": "dev",
+      "query": "Which drug classes does WHO recommend as first-line treatment for hypertension in adults?",
+      "expected_answer": "Any of three classes: thiazide or thiazide-like diuretics, ACE inhibitors or angiotensin receptor blockers, and long-acting dihydropyridine calcium channel blockers (strong recommendation, high-certainty evidence).",
+      "answer": "WHO recommends the use of drugs from three classes of pharmacological antihypertensive medications as initial treatment for adults with hypertension requiring pharmacological treatment: 1) thiazide and thiazide-like agents, 2) angiotensin-converting enzyme inhibitors (ACEis) or angiotensin-receptor blockers (ARBs), and 3) long-acting dihydropyridine calcium channel blockers (CCBs) [1][6]. This recommendation is based on strong evidence and is aimed at effectively managing hypertension in adults.",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.82754725,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 10)",
+        "[2] WHO: WHO_BP.pdf (page 58)",
+        "[3] WHO: WHO_BP.pdf (page 59)",
+        "[4] WHO: WHO_BP.pdf (page 57)",
+        "[5] WHO: WHO_BP.pdf (page 9)",
+        "[6] WHO: WHO_BP.pdf (page 19)",
+        "[7] WHO: WHO_BP.pdf (page 4)",
+        "[8] WHO: WHO_BP.pdf (page 39)"
+      ],
+      "context_preview": [
+        "WHO suggests pharmacological antihypertensive treatment of individuals without cardiovascular disease but with high cardiovascular risk, diabetes mellitus, or chronic kidney disease, and systolic blood pressure of 130\u2013139 mmHg. *Conditional recommendation, moderate- to high-certainty evidence* ## **",
+        "## **6 In adults with hypertension requiring pharmacological treatment, which drugs (monotherapy using BB, CCB, diuretics, ACEi or ARB vs combination therapy using BB, CCB, diuretics, ACEi or ARB) should be used as first-line agents?** **P** Adult men and women with HTN requiring pharmacological tre"
+      ],
+      "latency_ms": 2102.39,
+      "prompt_tokens": 4368,
+      "completion_tokens": 108,
+      "cost_usd": 0.00072,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "citation_recall": 0.5,
+        "citation_precision": 0.5,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 0.625,
+        "context_recall": 1.0,
+        "correctness": 0.9377540668798143
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response fully addresses the question by accurately listing the WHO-recommended first-line drug classes for hypertension in adults, with no irrelevant information included.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output fully aligns with the retrieval context, demonstrating perfect faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 0.625,
+          "threshold": 0.7,
+          "success": false,
+          "reason": "The score is 0.62 because the first and eighth nodes in the retrieval contexts, which are relevant, are ranked at positions 1 and 8 respectively, while several irrelevant nodes are ranked between them. This placement of irrelevant nodes higher than one of the relevant nodes lowers the score. However, the top-ranked node is relevant and clearly states the recommended drug classes, which justifies the score being above average.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the expected output perfectly matches the information in node 1 of the retrieval context, which explicitly lists the three drug classes recommended by WHO with a strong recommendation and high-certainty evidence, leaving no unsupported content.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.9377540668798143,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The actual output includes all key drug classes from the expected output with correct terminology and adds context about evidence strength and treatment aim, which aligns with the expected strong recommendation and high-certainty evidence without contradictions.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_010",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "first_line",
+      "split": "test",
+      "query": "Which patients might be considered for diuretics or calcium channel blockers specifically?",
+      "expected_answer": "Diuretics or calcium channel blockers may be considered for patients over 65 years or of African descent.",
+      "answer": "WHO recommends the use of diuretics (thiazide and thiazide-like agents) and long-acting dihydropyridine calcium channel blockers (CCBs) as first-line agents for adults with hypertension requiring pharmacological treatment [1][4]. Specifically, a CCB may be selected as the first-line medication to avoid the need for electrolyte measurements or to alleviate concerns regarding potential changes in glomerular filtration rate (GFR) [4].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.78438956,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 10)",
+        "[2] WHO: WHO_BP.pdf (page 58)",
+        "[3] WHO: WHO_BP.pdf (page 57)",
+        "[4] WHO: WHO_BP.pdf (page 41)",
+        "[5] WHO: WHO_BP.pdf (page 19)",
+        "[6] WHO: WHO_BP.pdf (page 11)",
+        "[7] WHO: WHO_BP.pdf (page 9)",
+        "[8] WHO: WHO_BP.pdf (page 59)"
+      ],
+      "context_preview": [
+        "WHO suggests pharmacological antihypertensive treatment of individuals without cardiovascular disease but with high cardiovascular risk, diabetes mellitus, or chronic kidney disease, and systolic blood pressure of 130\u2013139 mmHg. *Conditional recommendation, moderate- to high-certainty evidence* ## **",
+        "## **6 In adults with hypertension requiring pharmacological treatment, which drugs (monotherapy using BB, CCB, diuretics, ACEi or ARB vs combination therapy using BB, CCB, diuretics, ACEi or ARB) should be used as first-line agents?** **P** Adult men and women with HTN requiring pharmacological tre"
+      ],
+      "latency_ms": 1971.38,
+      "prompt_tokens": 4119,
+      "completion_tokens": 92,
+      "cost_usd": 0.00067305,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 0.6666666666666666,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 0.22619047619047616,
+        "context_recall": 0.0,
+        "correctness": 0.20474258731775669
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response directly addresses which patients might be considered for diuretics or calcium channel blockers without including any irrelevant information. It is perfectly relevant and focused on the question asked.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output fully aligns with the retrieval context, demonstrating perfect faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 0.22619047619047616,
+          "threshold": 0.7,
+          "success": false,
+          "reason": "The score is 0.23 because the highest-ranked nodes in the retrieval contexts are mostly irrelevant, such as the first node which discusses general drug classes without patient-specific considerations, and the second node focusing on study populations without specific recommendations. Relevant nodes appear lower in the ranking, like the sixth node which is somewhat relevant but lacks explicit patient group details, and the seventh node which provides the closest alignment with patient considerations for diuretics or calcium channel blockers. This ordering lowers the precision score, but the presence of relevant nodes within the list prevents the score from being lower.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 0.0,
+          "threshold": 0.7,
+          "success": false,
+          "reason": "The score is 0.00 because the expected output sentence about considering diuretics or calcium channel blockers for patients over 65 years or of African descent is not supported by any information in the retrieval context nodes, which do not mention age or ethnicity as criteria for medication choice.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.20474258731775669,
+          "threshold": 0.6,
+          "success": false,
+          "reason": "The Actual Output correctly mentions diuretics and calcium channel blockers as first-line agents for hypertension but fails to specify the patient groups over 65 years or of African descent as in the Expected Output. It adds relevant information about WHO recommendations and rationale for CCB use without contradicting facts.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_011",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "first_line",
+      "split": "dev",
+      "query": "When are ACE inhibitors or ARBs indicated as the specific agent of choice?",
+      "expected_answer": "ACE inhibitors or ARBs are indicated for patients with severe proteinuria, diabetes, heart failure or kidney disease.",
+      "answer": "ACE inhibitors (ACEis) or angiotensin-receptor blockers (ARBs) are indicated as the specific agent of choice for adults with hypertension requiring pharmacological treatment, particularly in patients with conditions such as diabetes mellitus, chronic kidney disease, or heart failure, where they have shown significant benefits. They are also preferred for patients with proteinuria [4][5]. However, ACEis and ARBs are contraindicated during pregnancy due to serious fetal toxicity [3][4].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.7866818,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 58)",
+        "[2] WHO: WHO_BP.pdf (page 10)",
+        "[3] WHO: WHO_BP.pdf (page 41)",
+        "[4] WHO: WHO_BP.pdf (page 40)",
+        "[5] WHO: WHO_BP.pdf (page 57)",
+        "[6] WHO: WHO_BP.pdf (page 34)",
+        "[7] Bootstrap: Hypertension guideline overview",
+        "[8] WHO: WHO_BP.pdf (page 24)"
+      ],
+      "context_preview": [
+        "## **6 In adults with hypertension requiring pharmacological treatment, which drugs (monotherapy using BB, CCB, diuretics, ACEi or ARB vs combination therapy using BB, CCB, diuretics, ACEi or ARB) should be used as first-line agents?** **P** Adult men and women with HTN requiring pharmacological tre",
+        "WHO suggests pharmacological antihypertensive treatment of individuals without cardiovascular disease but with high cardiovascular risk, diabetes mellitus, or chronic kidney disease, and systolic blood pressure of 130\u2013139 mmHg. *Conditional recommendation, moderate- to high-certainty evidence* ## **"
+      ],
+      "latency_ms": 3839.87,
+      "prompt_tokens": 4891,
+      "completion_tokens": 95,
+      "cost_usd": 0.00079065,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.6666666666666666,
+        "citation_validity": 1.0,
+        "citation_recall": 0.3333333333333333,
+        "citation_precision": 0.5,
+        "answer_relevance": 0.8888888888888888,
+        "groundedness": 0.75,
+        "context_precision": 0.30952380952380953,
+        "context_recall": 1.0,
+        "correctness": 0.8622459331201855
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 0.8888888888888888,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 0.89 because the response correctly addresses the indications for ACE inhibitors or ARBs, providing relevant information. However, it includes an irrelevant statement about fetal toxicity during pregnancy, which pertains to contraindications rather than indications, preventing a higher score.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 0.75,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 0.75 because the actual output incorrectly singles out ACE inhibitors or ARBs as the specific agent of choice, whereas the retrieval context indicates WHO recommends thiazide and thiazide-like agents, ACE inhibitors/ARBs, and long-acting dihydropyridine calcium channel blockers collectively as initial treatments.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 0.30952380952380953,
+          "threshold": 0.7,
+          "success": false,
+          "reason": "The score is 0.31 because the first two nodes in retrieval contexts, ranked 1st and 2nd, are irrelevant as they do not specify indications for ACE inhibitors or ARBs, while the first relevant node appears only at rank 3. Additionally, another relevant node is ranked 7th, lower than several irrelevant nodes. This ranking order lowers the precision score. However, the presence of relevant nodes within the top 7 ranks, especially the 3rd node clearly indicating ACEi or ARB preference for proteinuria, justifies the score being above zero.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the expected output is fully supported by node 8 and node 9 in the retrieval context, which clearly indicate the use of ACE inhibitors or ARBs for patients with severe proteinuria, diabetes, heart failure, or kidney disease. This comprehensive alignment justifies the perfect score.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.8622459331201855,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The actual output includes all key conditions from the expected output (proteinuria, diabetes, heart failure, kidney disease) and adds relevant context about hypertension and contraindications in pregnancy. Numerical data and thresholds are not applicable here.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_012",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "combination",
+      "split": "test",
+      "query": "Does WHO suggest combination therapy as initial treatment for hypertension?",
+      "expected_answer": "Yes. WHO conditionally suggests starting with combination therapy, preferably as a single-pill combination, using drugs from the three first-line classes.",
+      "answer": "Yes, WHO suggests combination therapy as an initial treatment for hypertension, preferably with a single-pill combination to improve adherence and persistence. The antihypertensive medications used in combination therapy should be chosen from three drug classes: diuretics (thiazide or thiazide-like), angiotensin-converting enzyme inhibitors (ACEis)/angiotensin-receptor blockers (ARBs), and long-acting dihydropyridine calcium channel blockers (CCBs) [1][5].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.80569816,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 10)",
+        "[2] WHO: WHO_BP.pdf (page 19)",
+        "[3] WHO: WHO_BP.pdf (page 58)",
+        "[4] WHO: WHO_BP.pdf (page 39)",
+        "[5] WHO: WHO_BP.pdf (page 26)",
+        "[6] WHO: WHO_BP.pdf (page 44)",
+        "[7] WHO: WHO_BP.pdf (page 45)",
+        "[8] WHO: WHO_BP.pdf (page 14)"
+      ],
+      "context_preview": [
+        "WHO suggests pharmacological antihypertensive treatment of individuals without cardiovascular disease but with high cardiovascular risk, diabetes mellitus, or chronic kidney disease, and systolic blood pressure of 130\u2013139 mmHg. *Conditional recommendation, moderate- to high-certainty evidence* ## **",
+        "## **3 Recommendations** ### **3.1 Blood pressure threshold for initiation of pharmacological treatment** #### **1. RECOMMENDATION ON BLOOD PRESSURE THRESHOLD FOR INITIATION OF PHARMACOLOGICAL TREATMENT** WHO recommends initiation of pharmacological antihypertensive treatment of individuals with a c"
+      ],
+      "latency_ms": 2746.96,
+      "prompt_tokens": 3969,
+      "completion_tokens": 98,
+      "cost_usd": 0.00065415,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "citation_recall": 0.5,
+        "citation_precision": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 0.7,
+        "context_recall": 1.0,
+        "correctness": 0.8999999999999998
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response directly addresses the question about WHO's recommendation on combination therapy for hypertension without including any irrelevant information.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions between the actual output and the retrieval context, indicating perfect alignment and faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 0.7,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 0.70 because the first node in retrieval contexts clearly states WHO's suggestion of combination therapy as initial treatment, which is appropriately ranked first. However, some irrelevant nodes, such as the second node focusing on blood pressure thresholds and the third node discussing PICO questions without clear WHO recommendations, appear higher than ideal, lowering the score. The fifth node, which also supports WHO's suggestion, is ranked lower than some irrelevant nodes, indicating imperfect ranking but still a reasonable prioritization of relevant information.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the sentence in the expected output directly corresponds to information in node 1 of the retrieval context, which clearly states WHO's recommendation for starting with combination therapy using drugs from the three first-line classes, matching the output perfectly.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.8999999999999998,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The Actual Output accurately reflects the Expected Output by confirming WHO's suggestion of combination therapy as initial treatment, specifying single-pill preference and the three drug classes. It adds more detail on drug classes without contradiction or omission.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_013",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "combination",
+      "split": "dev",
+      "query": "When is combination therapy especially valuable?",
+      "expected_answer": "When baseline blood pressure is at least 20/10 mmHg above the target.",
+      "answer": "Combination therapy is especially valuable when the baseline blood pressure is \u226520/10 mmHg higher than the target blood pressure. This approach is recommended to improve blood pressure control and enhance medication adherence and persistence among patients requiring pharmacological treatment for hypertension [6][7].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.7209715,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 26)",
+        "[2] WHO: WHO_BP.pdf (page 27)",
+        "[3] WHO: WHO_BP.pdf (page 44)",
+        "[4] WHO: WHO_BP.pdf (page 20)",
+        "[5] WHO: WHO_BP.pdf (page 45)",
+        "[6] WHO: WHO_BP.pdf (page 25)",
+        "[7] WHO: WHO_BP.pdf (page 58)",
+        "[8] WHO: WHO_BP.pdf (page 23)"
+      ],
+      "context_preview": [
+        "## **Evidence and rationale** The GDG developed three PICO questions to address: monotherapy vs combination therapy as a first-line treatment for HTN, a comparison of the various combination therapies, and a comparison of single-pill combinations vs multiple-pill combinations. These three questions ",
+        "candesartan. In the combination therapy group, higher efficacy and lower incremental treatment cost (dominance) were observed when compared to the monotherapy group *(44)*. A retrospective cohort study that used the 2008\u20132012 BlueCross BlueShield of Texas claims suggests that mean annual drug utiliz"
+      ],
+      "latency_ms": 1399.63,
+      "prompt_tokens": 5707,
+      "completion_tokens": 52,
+      "cost_usd": 0.00088725,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "citation_recall": 0.0,
+        "citation_precision": 0.5,
+        "answer_relevance": 0.8333333333333334,
+        "groundedness": 1.0,
+        "context_precision": 0.5,
+        "context_recall": 0.0,
+        "correctness": 0.9
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 0.8333333333333334,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 0.83 because the response addresses the value of combination therapy but includes references that do not directly answer when it is especially valuable, which slightly reduces relevancy.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions between the actual output and the retrieval context, indicating perfect alignment and faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 0.5,
+          "threshold": 0.7,
+          "success": false,
+          "reason": "The score is 0.50 because the relevant node in retrieval contexts is ranked second, while the first node is irrelevant, as it 'does not specifically mention when combination therapy is especially valuable.' This lowers the score since irrelevant nodes are ranked higher than the relevant one. However, the relevant node is still ranked above other irrelevant nodes (nodes 3 to 6), which supports the score being above zero.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 0.0,
+          "threshold": 0.7,
+          "success": false,
+          "reason": "The score is 0.00 because the expected output sentence is not explicitly present in the retrieval context; although a similar idea appears in node 3, the exact wording is missing, leading to no direct support from the retrieval nodes.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.9,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The actual output correctly states that combination therapy is valuable when baseline blood pressure is \u226520/10 mmHg above the target, matching the expected output's threshold. It also adds relevant details about improving control and adherence, which are not penalized. There are no factual errors or omissions.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_014",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "combination",
+      "split": "test",
+      "query": "Why does WHO prefer single-pill combinations over separate pills?",
+      "expected_answer": "Single-pill combinations improve medication adherence and persistence, which helps blood pressure control.",
+      "answer": "WHO prefers single-pill combinations over separate pills because they improve medication adherence and persistence, which can lead to better blood pressure control and potentially improved clinical outcomes. The use of single-pill combinations simplifies dosing regimens, resulting in significant improvements in adherence, with studies showing adherence rates 8\u201314% higher compared to free-equivalent components [2][3]. Additionally, combination therapy is associated with fewer side effects due to the use of lower doses of each drug, enhancing overall treatment acceptability [2][7].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.75839967,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 27)",
+        "[2] WHO: WHO_BP.pdf (page 26)",
+        "[3] WHO: WHO_BP.pdf (page 59)",
+        "[4] WHO: WHO_BP.pdf (page 44)",
+        "[5] WHO: WHO_BP.pdf (page 45)",
+        "[6] WHO: WHO_BP.pdf (page 45)",
+        "[7] WHO: WHO_BP.pdf (page 25)",
+        "[8] WHO: WHO_BP.pdf (page 58)"
+      ],
+      "context_preview": [
+        "candesartan. In the combination therapy group, higher efficacy and lower incremental treatment cost (dominance) were observed when compared to the monotherapy group *(44)*. A retrospective cohort study that used the 2008\u20132012 BlueCross BlueShield of Texas claims suggests that mean annual drug utiliz",
+        "## **Evidence and rationale** The GDG developed three PICO questions to address: monotherapy vs combination therapy as a first-line treatment for HTN, a comparison of the various combination therapies, and a comparison of single-pill combinations vs multiple-pill combinations. These three questions "
+      ],
+      "latency_ms": 1806.64,
+      "prompt_tokens": 5077,
+      "completion_tokens": 101,
+      "cost_usd": 0.00082215,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.6666666666666666,
+        "citation_validity": 1.0,
+        "citation_recall": 0.0,
+        "citation_precision": 0.25,
+        "answer_relevance": 0.7,
+        "groundedness": 1.0,
+        "context_precision": 0.8333333333333334,
+        "context_recall": 1.0,
+        "correctness": 0.9
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 0.7,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 0.70 because the response correctly highlights WHO's preference for single-pill combinations due to improved adherence and dosing simplicity, which directly addresses the question. However, it includes irrelevant statements about side effects and dose-related acceptability that do not pertain to WHO's stated reasons, preventing a higher score.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions between the actual output and the retrieval context, indicating perfect alignment and faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 0.8333333333333334,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 0.83 because the first, second, and sixth nodes in retrieval contexts, which are relevant, are ranked mostly higher, with the first and second nodes providing strong evidence on improved adherence and persistence with single-pill combinations. However, the presence of irrelevant nodes such as the third and fourth nodes ranked relatively high, which focus on study designs and references without addressing the preference rationale, lowers the score from being perfect. Overall, the relevant nodes are prioritized well but not exclusively at the top, resulting in a good but not perfect contextual precision.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the expected output directly reflects the information in node 1 of the retrieval context, which states that single-pill combination therapy increases medication adherence and persistence, thereby improving hypertension control rates. There are no contradictions or unsupported statements, making the summary accurate and well-supported.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.9,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The Actual Output accurately reflects the Expected Output's key fact that single-pill combinations improve medication adherence and persistence, aiding blood pressure control. It adds relevant details on dosing simplification, adherence rate improvements, and side effects without contradicting the Expected Output. The Input question aligns well with both outputs.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_015",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "targets",
+      "split": "dev",
+      "query": "What is the WHO target blood pressure for patients with hypertension and no comorbidities?",
+      "expected_answer": "Below 140/90 mmHg (strong recommendation, moderate-certainty evidence).",
+      "answer": "The World Health Organization (WHO) recommends a target blood pressure treatment goal of less than 140/90 mmHg in all patients with hypertension who do not have comorbidities. This recommendation is based on strong evidence and is classified as a moderate-certainty recommendation [1][4].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.8392767,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 28)",
+        "[2] WHO: WHO_BP.pdf (page 11)",
+        "[3] WHO: WHO_BP.pdf (page 9)",
+        "[4] WHO: WHO_BP.pdf (page 14)",
+        "[5] WHO: WHO_BP.pdf (page 10)",
+        "[6] WHO: WHO_BP.pdf (page 13)",
+        "[7] WHO: WHO_BP.pdf (page 19)",
+        "[8] WHO: WHO_BP.pdf (page 29)"
+      ],
+      "context_preview": [
+        "## **3.6 Target blood pressure** ### **6. RECOMMENDATION ON TARGET BLOOD PRESSURES** WHO recommends a target blood pressure treatment goal of <140/90 mmHg in all patients with hypertension without comorbidities. *Strong recommendation, moderate-certainty evidence* WHO recommends a target systolic bl",
+        "WHO recommends a target systolic blood pressure treatment goal of <130 mmHg in patients with hypertension and known cardiovascular disease (CVD). *Strong recommendation, moderate-certainty evidence* WHO suggests a target systolic blood pressure treatment goal of <130 mmHg in high-risk patients with "
+      ],
+      "latency_ms": 1476.96,
+      "prompt_tokens": 4635,
+      "completion_tokens": 58,
+      "cost_usd": 0.00073005,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "citation_recall": 0.5,
+        "citation_precision": 0.5,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 0.7,
+        "context_recall": 1.0,
+        "correctness": 0.9
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response directly and accurately addresses the WHO target blood pressure for patients with hypertension and no comorbidities, with no irrelevant information included.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions between the actual output and the retrieval context, indicating perfect alignment and faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 0.7,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 0.70 because the first node in retrieval contexts correctly ranks a relevant context with the statement 'WHO recommends a target blood pressure treatment goal of <140/90 mmHg in all patients with hypertension without comorbidities.' However, the second node is an irrelevant context about cardiovascular disease and high-risk patients, which should be ranked lower. Similarly, other irrelevant nodes appear before the second relevant node at rank 5. This mixing of irrelevant nodes among relevant ones lowers the score from being higher, but the presence of relevant nodes near the top maintains a moderate precision.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the expected output perfectly matches the information in node 1 of the retrieval context, including the exact blood pressure target and the strength and certainty of the recommendation, with no discrepancies.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.9,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The actual output correctly states the target blood pressure as less than 140/90 mmHg and mentions moderate-certainty evidence, matching the expected output. It adds that the recommendation is for all patients without comorbidities and notes it as a recommendation by WHO, which aligns with the input. The only minor difference is the expected output labels it as a strong recommendation, while the actual output does not explicitly state 'strong recommendation,' leading to a slight deduction.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_016",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "targets",
+      "split": "test",
+      "query": "What systolic target does WHO recommend for hypertension with known cardiovascular disease?",
+      "expected_answer": "A systolic target below 130 mmHg.",
+      "answer": "WHO recommends a target systolic blood pressure treatment goal of <130 mmHg in patients with hypertension and known cardiovascular disease (CVD) [1][2]. This recommendation is based on strong evidence and is aimed at reducing the risk of cardiovascular events in these patients [2].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.85632914,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 11)",
+        "[2] WHO: WHO_BP.pdf (page 28)",
+        "[3] WHO: WHO_BP.pdf (page 14)",
+        "[4] WHO: WHO_BP.pdf (page 19)",
+        "[5] WHO: WHO_BP.pdf (page 10)",
+        "[6] WHO: WHO_BP.pdf (page 9)",
+        "[7] WHO: WHO_BP.pdf (page 13)",
+        "[8] WHO: WHO_BP.pdf (page 57)"
+      ],
+      "context_preview": [
+        "WHO recommends a target systolic blood pressure treatment goal of <130 mmHg in patients with hypertension and known cardiovascular disease (CVD). *Strong recommendation, moderate-certainty evidence* WHO suggests a target systolic blood pressure treatment goal of <130 mmHg in high-risk patients with ",
+        "## **3.6 Target blood pressure** ### **6. RECOMMENDATION ON TARGET BLOOD PRESSURES** WHO recommends a target blood pressure treatment goal of <140/90 mmHg in all patients with hypertension without comorbidities. *Strong recommendation, moderate-certainty evidence* WHO recommends a target systolic bl"
+      ],
+      "latency_ms": 1512.43,
+      "prompt_tokens": 4543,
+      "completion_tokens": 55,
+      "cost_usd": 0.00071445,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "correctness": 0.9977022630089974
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response directly and accurately addresses the systolic target recommended by WHO for hypertension with known cardiovascular disease, with no irrelevant information included.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output fully aligns with the retrieval context, demonstrating perfect faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the relevant nodes in retrieval contexts are ranked at the top (nodes 1 and 2), each explicitly stating the WHO's recommended systolic blood pressure target of <130 mmHg for patients with hypertension and known cardiovascular disease. The irrelevant nodes, which provide background or unrelated information without specifying the target, are correctly ranked lower (nodes 3 to 8). This clear separation ensures perfect contextual precision.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the expected output directly matches the information in node 2 of the retrieval context, which clearly states the recommended systolic blood pressure target below 130 mmHg for patients with hypertension and known cardiovascular disease. There are no conflicting or missing details, making the recall complete and accurate.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.9977022630089974,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The Actual Output correctly states the systolic target as below 130 mmHg for hypertension with known cardiovascular disease, matching the Expected Output and addressing the Input accurately without contradictions.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_017",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "targets",
+      "split": "dev",
+      "query": "What target does WHO suggest for high-risk patients such as those with diabetes or chronic kidney disease?",
+      "expected_answer": "WHO conditionally suggests a systolic target below 130 mmHg for high-risk patients, including those with high cardiovascular risk, diabetes or chronic kidney disease.",
+      "answer": "WHO suggests a target systolic blood pressure treatment goal of <130 mmHg in high-risk patients with hypertension, which includes those with high cardiovascular disease risk, diabetes mellitus, and chronic kidney disease. This is a conditional recommendation based on moderate-certainty evidence [1][2].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.7802411,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 11)",
+        "[2] WHO: WHO_BP.pdf (page 28)",
+        "[3] WHO: WHO_BP.pdf (page 29)",
+        "[4] WHO: WHO_BP.pdf (page 19)",
+        "[5] WHO: WHO_BP.pdf (page 10)",
+        "[6] WHO: WHO_BP.pdf (page 9)",
+        "[7] WHO: WHO_BP.pdf (page 38)",
+        "[8] WHO: WHO_BP.pdf (page 22)"
+      ],
+      "context_preview": [
+        "WHO recommends a target systolic blood pressure treatment goal of <130 mmHg in patients with hypertension and known cardiovascular disease (CVD). *Strong recommendation, moderate-certainty evidence* WHO suggests a target systolic blood pressure treatment goal of <130 mmHg in high-risk patients with ",
+        "## **3.6 Target blood pressure** ### **6. RECOMMENDATION ON TARGET BLOOD PRESSURES** WHO recommends a target blood pressure treatment goal of <140/90 mmHg in all patients with hypertension without comorbidities. *Strong recommendation, moderate-certainty evidence* WHO recommends a target systolic bl"
+      ],
+      "latency_ms": 1480.11,
+      "prompt_tokens": 4614,
+      "completion_tokens": 55,
+      "cost_usd": 0.0007251,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "citation_recall": 0.5,
+        "citation_precision": 1.0,
+        "answer_relevance": 0.8,
+        "groundedness": 1.0,
+        "context_precision": 0.8095238095238094,
+        "context_recall": 1.0,
+        "correctness": 0.9939913349825993
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 0.8,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 0.80 because the response addresses the target blood pressure for high-risk patients but includes references that do not directly answer the specific question, limiting the overall relevancy.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions between the actual output and the retrieval context, indicating perfect alignment and faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 0.8095238095238094,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 0.81 because the top-ranked nodes in the retrieval contexts that are relevant include nodes 1, 2, and 7, which clearly state the WHO's target systolic blood pressure for high-risk patients. However, some irrelevant nodes such as nodes 3, 4, 5, 6, and 8 appear interspersed among the relevant ones, lowering the precision. The presence of these irrelevant nodes ranked relatively high prevents the score from being higher, but the fact that the most relevant nodes are still ranked near the top maintains a good precision score.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the sentence in the expected output perfectly matches the information provided in nodes 1 and 2 of the retrieval context, clearly stating WHO's recommendation for a systolic target below 130 mmHg for high-risk patients including those with cardiovascular risk, diabetes, or chronic kidney disease.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.9939913349825993,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The actual output includes all key facts from the expected output, such as the systolic target below 130 mmHg for high-risk patients including diabetes and chronic kidney disease, and adds correct details about the conditional recommendation and evidence certainty without contradictions.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_018",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "follow_up",
+      "split": "test",
+      "query": "How often should patients be followed up after starting or changing blood pressure medication?",
+      "expected_answer": "Monthly, until they reach their blood pressure target.",
+      "answer": "Patients should be followed up monthly after the initiation or a change in antihypertensive medications until they reach their target blood pressure. Once the blood pressure is under control, follow-up can be conducted every 3 to 6 months [2][5][3].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.7823484,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 30)",
+        "[2] WHO: WHO_BP.pdf (page 38)",
+        "[3] WHO: WHO_BP.pdf (page 39)",
+        "[4] WHO: WHO_BP.pdf (page 19)",
+        "[5] WHO: WHO_BP.pdf (page 11)",
+        "[6] WHO: WHO_BP.pdf (page 10)",
+        "[7] WHO: WHO_BP.pdf (page 41)",
+        "[8] WHO: WHO_BP.pdf (page 28)"
+      ],
+      "context_preview": [
+        "There was a minimal number of comparative studies that evaluated different follow-up lengths after initiation of HTN medications. One randomized controlled trial compared a follow-up interval of three months to an interval of six months in family practice clinics in Canada. Participants (age 30\u201374 y",
+        "## 6 Implementation tools ### 6.1 Guideline recommendations Graphic summaries of the guideline recommendations are presented below in an algorithmic approach (Figs 3 and 4). This maps the recommendations to a patient-care pathway. Fig. 3 An approach for starting treatment with a single-pill combinat"
+      ],
+      "latency_ms": 1494.99,
+      "prompt_tokens": 4528,
+      "completion_tokens": 53,
+      "cost_usd": 0.000711,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "citation_recall": 0.5,
+        "citation_precision": 1.0,
+        "answer_relevance": 0.8,
+        "groundedness": 1.0,
+        "context_precision": 0.95,
+        "context_recall": 1.0,
+        "correctness": 0.822270013882531
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 0.8,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 0.80 because the response provides relevant recommendations on follow-up frequency after starting or changing blood pressure medication, but it includes references that do not directly answer the question, which slightly reduces the relevancy.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output fully aligns with the retrieval context, demonstrating perfect faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 0.95,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 0.95 because the relevant nodes in retrieval contexts are predominantly ranked at the top, with nodes 1, 2, 3, and 5 providing clear, direct support for monthly follow-up after medication changes. However, the score is not higher due to the presence of irrelevant nodes such as node 4, which focuses on blood pressure thresholds rather than follow-up frequency, and nodes 6, 7, and 8, which discuss treatment recommendations and targets without addressing follow-up intervals. These irrelevant nodes appearing within the ranked list slightly lower the precision but overall the ranking effectively prioritizes relevant information.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the expected output directly matches the information in node 2 of the retrieval context, which specifies monthly follow-up until the blood pressure target is reached. There are no conflicting or unsupported statements, making the recall complete and accurate.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.822270013882531,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The actual output correctly states monthly follow-up until target blood pressure is reached, matching the expected output's key fact. It adds further detail about follow-up frequency after control, which is acceptable per evaluation step 3.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_019",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "follow_up",
+      "split": "dev",
+      "query": "How often should patients with controlled blood pressure be reviewed?",
+      "expected_answer": "Every 3 to 6 months.",
+      "answer": "WHO suggests a follow-up every 3\u20136 months for patients whose blood pressure is under control [1][4]. This recommendation is based on the need to monitor and ensure continued management of hypertension effectively.",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.73699874,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 11)",
+        "[2] WHO: WHO_BP.pdf (page 56)",
+        "[3] WHO: WHO_BP.pdf (page 9)",
+        "[4] WHO: WHO_BP.pdf (page 28)",
+        "[5] WHO: WHO_BP.pdf (page 19)",
+        "[6] WHO: WHO_BP.pdf (page 13)",
+        "[7] WHO: WHO_BP.pdf (page 22)",
+        "[8] WHO: WHO_BP.pdf (page 30)"
+      ],
+      "context_preview": [
+        "WHO recommends a target systolic blood pressure treatment goal of <130 mmHg in patients with hypertension and known cardiovascular disease (CVD). *Strong recommendation, moderate-certainty evidence* WHO suggests a target systolic blood pressure treatment goal of <130 mmHg in high-risk patients with ",
+        "## **Annex 4: PICO questions** The eleven questions in population, intervention, comparison, and outcomes (PICO) format used to guide the systematic reviews. In addition, relevant subgroups (s) were identified. ### **1 At what level of blood pressure should pharmacological therapy be started to prev"
+      ],
+      "latency_ms": 1529.87,
+      "prompt_tokens": 4981,
+      "completion_tokens": 41,
+      "cost_usd": 0.00077175,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "citation_recall": 0.5,
+        "citation_precision": 0.5,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 0.625,
+        "context_recall": 1.0,
+        "correctness": 0.8962673112655871
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response directly and accurately addresses the question about the review frequency for patients with controlled blood pressure, with no irrelevant information included.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output perfectly aligns with the retrieval context. Great job maintaining full faithfulness!",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 0.625,
+          "threshold": 0.7,
+          "success": false,
+          "reason": "The score is 0.62 because the first and eighth nodes in retrieval contexts, which are relevant, are ranked relatively high, with the first node explicitly stating a follow-up every 3\u20136 months and the eighth node supporting intervals of 3 to 6 months for stable patients. However, several irrelevant nodes, such as the second and third nodes, appear before or between relevant nodes, as indicated by their focus on unrelated topics like PICO questions and executive summaries, which lowers the precision score. Thus, while relevant information is prioritized, the presence of higher-ranked irrelevant nodes prevents a higher score.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the expected output directly matches the information in node 1 of the retrieval context, which states that WHO suggests a follow-up every 3\u20136 months for patients with controlled blood pressure. This perfect alignment justifies the highest possible contextual recall score.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.8962673112655871,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The Actual Output matches the Expected Output's key fact of a 3 to 6 months review interval, with added context and citations which are allowed.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_020",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "task_sharing",
+      "split": "test",
+      "query": "Under what conditions can nurses or pharmacists provide hypertension treatment?",
+      "expected_answer": "Nonphysician professionals can provide treatment if there is proper training, prescribing authority, specific management protocols and physician oversight.",
+      "answer": "Nurses and pharmacists can provide pharmacological treatment for hypertension if they meet certain conditions: they must have proper training, prescribing authority, specific management protocols, and physician oversight. This approach is supported by the World Health Organization (WHO) as a conditional recommendation based on low-certainty evidence [1][8].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.725217,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 31)",
+        "[2] WHO: WHO_BP.pdf (page 60)",
+        "[3] WHO: WHO_BP.pdf (page 9)",
+        "[4] WHO: WHO_BP.pdf (page 14)",
+        "[5] WHO: WHO_BP.pdf (page 10)",
+        "[6] WHO: WHO_BP.pdf (page 11)",
+        "[7] Bootstrap: Hypertension guideline overview",
+        "[8] WHO: WHO_BP.pdf (page 13)"
+      ],
+      "context_preview": [
+        "## **3.8 Administration of treatment by nonphysician professionals** ### **8. RECOMMENDATION ON TREATMENT BY NONPHYSICIAN PROFESSIONALS** WHO suggests that pharmacological treatment of hypertension can be provided by nonphysician professionals such as pharmacists and nurses, as long as the following",
+        "## **11 Can pharmacological management of hypertension be provided by nonphysician care providers?** **P** Adult men and women **I** Pharmacological management by nonphysician care providers **C** Pharmacological management by medically qualified practitioners (doctors) **O** Death (all-cause mortal"
+      ],
+      "latency_ms": 1543.66,
+      "prompt_tokens": 3605,
+      "completion_tokens": 61,
+      "cost_usd": 0.00057735,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "citation_recall": 0.5,
+        "citation_precision": 0.5,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 0.6666666666666666,
+        "context_recall": 1.0,
+        "correctness": 0.9075858180021245
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response fully addresses the conditions under which nurses or pharmacists can provide hypertension treatment without including any irrelevant information.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output fully aligns with the retrieval context, demonstrating perfect faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 0.6666666666666666,
+          "threshold": 0.7,
+          "success": false,
+          "reason": "The score is 0.67 because the first and sixth nodes in retrieval contexts, which are relevant, are ranked relatively high, showing good prioritization. However, some irrelevant nodes, such as the second and third nodes, appear before or close to relevant ones, lowering the score. The presence of irrelevant nodes ranked near the top prevents a perfect score, but the overall ordering still favors relevant information early on.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the expected output directly matches the information in node 1 of the retrieval context, which clearly states that nonphysician professionals can provide treatment given proper training, prescribing authority, specific management protocols, and physician oversight. This perfect alignment justifies the full score.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.9075858180021245,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The Actual Output matches the Expected Output in key conditions: proper training, prescribing authority, management protocols, and physician oversight. It adds that nurses and pharmacists specifically can provide pharmacological treatment and includes WHO support and evidence level, which does not contradict or omit essential information.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_021",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "pregnancy",
+      "split": "dev",
+      "query": "Which antihypertensive drugs are contraindicated during pregnancy?",
+      "expected_answer": "Renin-angiotensin system inhibitors (ACE inhibitors, ARBs and direct renin inhibitors), spironolactone and atenolol are contraindicated in pregnancy.",
+      "answer": "Antihypertensive medications that are contraindicated during pregnancy include all renin\u2013angiotensin system inhibitors, such as ACE inhibitors (ACEis), angiotensin receptor blockers (ARBs), and the direct-acting renin inhibitor aliskiren, due to their association with serious fetal toxicity, including renal and cardiac abnormalities and death. Additionally, the mineralocorticoid receptor antagonist spironolactone is contraindicated due to its fetal anti-androgen effects, and the beta-blocker atenolol is also contraindicated due to observed intrauterine fetal growth inhibition [1][2][3].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.7529223,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 35)",
+        "[2] WHO: WHO_BP.pdf (page 40)",
+        "[3] WHO: WHO_BP.pdf (page 41)",
+        "[4] WHO: WHO_BP.pdf (page 10)",
+        "[5] WHO: WHO_BP.pdf (page 57)",
+        "[6] WHO: WHO_BP.pdf (page 19)",
+        "[7] WHO: WHO_BP.pdf (page 59)",
+        "[8] WHO: WHO_BP.pdf (page 58)"
+      ],
+      "context_preview": [
+        "While BP treatment thresholds for HTN in pregnancy continue to change, it is generally recommended for both chronic and gestational HTN that pharmacologic treatment be initiated when the SBP is \u2265160 mmHg and/or the DBP is \u2265105 mmHg. In chronic HTN, frequently the woman has already been diagnosed wit",
+        "## 6.2 Drug- and dose-specific protocols Two examples of suggested drug and dose-specific protocols are presented below (Figs 5 and 6). These should be viewed as examples and other approaches are possible. ### Algorithm 1: Initiation of treatment with a single-pill combination * Beginning treatment "
+      ],
+      "latency_ms": 2137.86,
+      "prompt_tokens": 4809,
+      "completion_tokens": 124,
+      "cost_usd": 0.00079575,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "citation_recall": 0.0,
+        "citation_precision": 0.0,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "correctness": 0.9952574126822433
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response fully addresses the question about antihypertensive drugs contraindicated during pregnancy without including any irrelevant information.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output fully aligns with the retrieval context, demonstrating perfect faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because all nodes in retrieval contexts that are relevant to the input are ranked higher than those that are irrelevant. For example, the first node explicitly states contraindications such as 'all the renin\u2013angiotensin system inhibitors' and 'beta-blocker atenolol,' which directly matches the input query, justifying its top rank. Meanwhile, nodes ranked lower, such as the fourth node, discuss general hypertension treatment without mentioning pregnancy contraindications, appropriately placing them below the relevant nodes. This clear separation ensures perfect contextual precision.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the expected output is fully supported by the information in node 1 of the retrieval context, which clearly states the contraindications of renin-angiotensin system inhibitors, spironolactone, and atenolol during pregnancy, matching the sentence exactly.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.9952574126822433,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The actual output includes all key facts from the expected output: renin-angiotensin system inhibitors (ACE inhibitors, ARBs, direct renin inhibitors), spironolactone, and atenolol are contraindicated during pregnancy, with additional correct details on fetal toxicity and specific effects.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_022",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "pregnancy",
+      "split": "test",
+      "query": "Which medications are preferred for treating hypertension in pregnancy?",
+      "expected_answer": "Preferred options include methyldopa, beta-blockers (particularly labetalol), calcium channel blockers (particularly nifedipine, or verapamil as an alternative) and hydralazine.",
+      "answer": "Preferred medications for treating hypertension in pregnancy include methyldopa, beta-blockers (particularly labetalol), calcium channel blockers (CCBs, particularly nifedipine and, as an alternative, verapamil), and direct-acting vasodilators (particularly hydralazine) [1]. It is important to avoid certain antihypertensive medications that are contraindicated in pregnancy, such as renin-angiotensin system inhibitors (ACE inhibitors and ARBs) and the beta-blocker atenolol due to potential adverse effects on the fetus [1].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.79094756,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 35)",
+        "[2] WHO: WHO_BP.pdf (page 40)",
+        "[3] WHO: WHO_BP.pdf (page 41)",
+        "[4] WHO: WHO_BP.pdf (page 10)",
+        "[5] WHO: WHO_BP.pdf (page 58)",
+        "[6] WHO: WHO_BP.pdf (page 9)",
+        "[7] WHO: WHO_BP.pdf (page 19)",
+        "[8] WHO: WHO_BP.pdf (page 57)"
+      ],
+      "context_preview": [
+        "While BP treatment thresholds for HTN in pregnancy continue to change, it is generally recommended for both chronic and gestational HTN that pharmacologic treatment be initiated when the SBP is \u2265160 mmHg and/or the DBP is \u2265105 mmHg. In chronic HTN, frequently the woman has already been diagnosed wit",
+        "## 6.2 Drug- and dose-specific protocols Two examples of suggested drug and dose-specific protocols are presented below (Figs 5 and 6). These should be viewed as examples and other approaches are possible. ### Algorithm 1: Initiation of treatment with a single-pill combination * Beginning treatment "
+      ],
+      "latency_ms": 2339.0,
+      "prompt_tokens": 4922,
+      "completion_tokens": 114,
+      "cost_usd": 0.0008067,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "citation_recall": 0.0,
+        "citation_precision": 0.0,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "correctness": 1.0
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response directly addresses the preferred medications for treating hypertension in pregnancy without including any irrelevant information.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output fully aligns with the retrieval context, demonstrating perfect faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the first node in retrieval contexts, ranked highest, clearly provides the preferred medications for treating hypertension in pregnancy, as indicated by the explicit statement: 'For the pharmacological treatment of HTN in pregnancy, preferred medications include methyldopa, beta-blockers (particularly labetalol), CCBs (particularly nifedipine and, as an alternative, verapamil), and the direct-acting vasodilators (particularly hydralazine).' All subsequent nodes, ranked lower, discuss treatments contraindicated in pregnancy or general hypertension guidelines without pregnancy-specific information, justifying their lower ranking. This perfect ordering of relevant over irrelevant nodes results in the highest possible contextual precision score.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the first sentence in the expected output exactly matches the information provided in the first node in retrieval context, listing the preferred medications including methyldopa, beta-blockers like labetalol, calcium channel blockers such as nifedipine and verapamil, and hydralazine, with no conflicting or missing information.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 1.0,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The Actual Output includes all key medications from the Expected Output\u2014methyldopa, beta-blockers (labetalol), calcium channel blockers (nifedipine and verapamil), and hydralazine\u2014without contradictions or incorrect information. It also adds relevant safety information about contraindicated drugs, which aligns with the Input question and does not conflict with the Expected Output.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_023",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "pregnancy",
+      "split": "dev",
+      "query": "At what blood pressure is drug treatment generally started for hypertension in pregnancy?",
+      "expected_answer": "Treatment is generally started when systolic pressure is 160 mmHg or higher and/or diastolic pressure is 105 mmHg or higher, or at diastolic 90 mmHg or higher if there is target organ damage.",
+      "answer": "Pharmacologic treatment for hypertension in pregnancy is generally recommended to be initiated when the systolic blood pressure (SBP) is \u2265160 mmHg and/or the diastolic blood pressure (DBP) is \u2265105 mmHg. Additionally, if target organ damage is present, treatment may be considered at a DBP of \u226590 mmHg [1].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.8143872,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 35)",
+        "[2] WHO: WHO_BP.pdf (page 19)",
+        "[3] WHO: WHO_BP.pdf (page 40)",
+        "[4] WHO: WHO_BP.pdf (page 41)",
+        "[5] WHO: WHO_BP.pdf (page 9)",
+        "[6] WHO: WHO_BP.pdf (page 39)",
+        "[7] WHO: WHO_BP.pdf (page 10)",
+        "[8] WHO: WHO_BP.pdf (page 57)"
+      ],
+      "context_preview": [
+        "While BP treatment thresholds for HTN in pregnancy continue to change, it is generally recommended for both chronic and gestational HTN that pharmacologic treatment be initiated when the SBP is \u2265160 mmHg and/or the DBP is \u2265105 mmHg. In chronic HTN, frequently the woman has already been diagnosed wit",
+        "## **3 Recommendations** ### **3.1 Blood pressure threshold for initiation of pharmacological treatment** #### **1. RECOMMENDATION ON BLOOD PRESSURE THRESHOLD FOR INITIATION OF PHARMACOLOGICAL TREATMENT** WHO recommends initiation of pharmacological antihypertensive treatment of individuals with a c"
+      ],
+      "latency_ms": 1556.55,
+      "prompt_tokens": 5009,
+      "completion_tokens": 72,
+      "cost_usd": 0.00079455,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "citation_recall": 0.5,
+        "citation_precision": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "correctness": 1.0
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response directly and accurately addresses the question about the blood pressure threshold for initiating drug treatment in hypertension during pregnancy, with no irrelevant information included.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output fully aligns with the retrieval context, demonstrating perfect faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the first node in the retrieval contexts, ranked highest, correctly identifies the specific blood pressure thresholds for initiating drug treatment in hypertension during pregnancy, stating 'treatment is generally initiated when systolic blood pressure (SBP) is \u2265160 mmHg and/or diastolic blood pressure (DBP) is \u2265105 mmHg,' which directly matches the input query. All subsequent nodes, ranked lower, provide information relevant to general adult hypertension treatment or lack specific thresholds for pregnancy, such as the second node mentioning 'general WHO recommendations for hypertension treatment thresholds in the general adult population, not specifically for hypertension in pregnancy.' This clear separation ensures that relevant information is prioritized, justifying the perfect contextual precision score.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the expected output perfectly aligns with the information in node 1 of the retrieval context, accurately reflecting the treatment thresholds for systolic and diastolic pressures, including the consideration of target organ damage.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 1.0,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The Actual Output accurately reflects the Expected Output's key facts and thresholds for initiating treatment, including SBP \u2265160 mmHg, DBP \u2265105 mmHg, and DBP \u226590 mmHg with target organ damage, with no contradictions or missing essential information.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_024",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "pregnancy",
+      "split": "test",
+      "query": "How is chronic hypertension in pregnancy distinguished from gestational hypertension?",
+      "expected_answer": "Chronic hypertension is diagnosed before 20 weeks of gestation, while gestational hypertension is diagnosed at 20 weeks or later.",
+      "answer": "Chronic hypertension in pregnancy is characterized by the presence of hypertension that was diagnosed before pregnancy or before 20 weeks of gestation, whereas gestational hypertension is diagnosed after 20 weeks of pregnancy without the presence of pre-existing hypertension. Chronic hypertension may require ongoing pharmacological treatment that can be adjusted for safety during pregnancy, while gestational hypertension typically develops later and may resolve after delivery [1]. The management strategies for both conditions may differ, particularly in terms of medication safety and treatment goals [1].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.71034616,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 35)",
+        "[2] WHO: WHO_BP.pdf (page 9)",
+        "[3] WHO: WHO_BP.pdf (page 14)",
+        "[4] WHO: WHO_BP.pdf (page 4)",
+        "[5] Bootstrap: Hypertension guideline overview",
+        "[6] WHO: WHO_BP.pdf (page 19)",
+        "[7] WHO: WHO_BP.pdf (page 52)",
+        "[8] WHO: WHO_BP.pdf (page 13)"
+      ],
+      "context_preview": [
+        "While BP treatment thresholds for HTN in pregnancy continue to change, it is generally recommended for both chronic and gestational HTN that pharmacologic treatment be initiated when the SBP is \u2265160 mmHg and/or the DBP is \u2265105 mmHg. In chronic HTN, frequently the woman has already been diagnosed wit",
+        "## **Executive summary** More people die each year from cardiovascular diseases than from any other cause. Over three quarters of heart disease and stroke-related deaths occur in low-income and middle-income countries. Hypertension \u2013 or elevated blood pressure \u2013 is a serious medical condition that s"
+      ],
+      "latency_ms": 2051.33,
+      "prompt_tokens": 4716,
+      "completion_tokens": 99,
+      "cost_usd": 0.0007668,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.6666666666666666,
+        "citation_validity": 1.0,
+        "citation_recall": 0.0,
+        "citation_precision": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "correctness": 0.9
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response fully addresses the distinction between chronic hypertension and gestational hypertension in pregnancy without including any irrelevant information.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions between the actual output and the retrieval context, indicating perfect alignment and faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 0.0,
+          "threshold": 0.7,
+          "success": false,
+          "reason": "The score is 0.00 because all nodes in the retrieval contexts are irrelevant to the input question, as they do not address the timing criteria distinguishing chronic hypertension from gestational hypertension in pregnancy. Since no relevant nodes are present, there is no opportunity for relevant information to be ranked higher than irrelevant information, resulting in the lowest possible contextual precision score.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 0.0,
+          "threshold": 0.7,
+          "success": false,
+          "reason": "The score is 0.00 because the expected output's statement about the timing of diagnosis for chronic and gestational hypertension is not supported by any information in the retrieval context nodes; there is no mention of 'before 20 weeks' or '20 weeks or later' in any node.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.9,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The Actual Output correctly distinguishes chronic hypertension as diagnosed before 20 weeks and gestational hypertension after 20 weeks, matching the Expected Output's key fact. It adds relevant management details not in the Expected Output but consistent with the Input. There are no contradictions or numerical errors.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_025",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "covid",
+      "split": "dev",
+      "query": "Should ACE inhibitors or ARBs be stopped in patients with COVID-19?",
+      "expected_answer": "No. Stopping them may lead to worse outcomes than continuing, and most professional societies encourage continuing ACE inhibitors and ARBs in patients with COVID-19.",
+      "answer": "Discontinuation of ACE inhibitors (ACEis) or angiotensin receptor blockers (ARBs) may yield worse outcomes than continuation of their use in patients with a diagnosis of COVID-19. Most of the world\u2019s professional societies either recommend or strongly encourage continuing ACEis/ARBs in COVID-19-infected patients, as there is no evidence that their use increases the severity of COVID-19 illness after adjusting for confounders [1].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.8147736,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 34)",
+        "[2] WHO: WHO_BP.pdf (page 58)",
+        "[3] WHO: WHO_BP.pdf (page 41)",
+        "[4] WHO: WHO_BP.pdf (page 24)",
+        "[5] WHO: WHO_BP.pdf (page 10)",
+        "[6] WHO: WHO_BP.pdf (page 57)",
+        "[7] WHO: WHO_BP.pdf (page 38)",
+        "[8] WHO: WHO_BP.pdf (page 26)"
+      ],
+      "context_preview": [
+        "## **4.2 COVID-19 and hypertension** Almost all available evidence suggests that hypertension increases the risk of severe COVID-19, defined as admission to intensive care, clinically defined severity or a combination of these; or mortality. It was sometimes unclear, however, whether this risk was i",
+        "## **6 In adults with hypertension requiring pharmacological treatment, which drugs (monotherapy using BB, CCB, diuretics, ACEi or ARB vs combination therapy using BB, CCB, diuretics, ACEi or ARB) should be used as first-line agents?** **P** Adult men and women with HTN requiring pharmacological tre"
+      ],
+      "latency_ms": 1807.72,
+      "prompt_tokens": 5351,
+      "completion_tokens": 90,
+      "cost_usd": 0.00085665,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "citation_recall": 0.0,
+        "citation_precision": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "correctness": 0.9268941421369995
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response directly addresses the question about ACE inhibitors or ARBs in COVID-19 patients without including any irrelevant information. It is clear, concise, and fully relevant to the input.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions between the actual output and the retrieval context, indicating perfect alignment and faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the first node in retrieval contexts, ranked highest, is relevant and directly addresses the question about ACE inhibitors or ARBs in COVID-19 patients, as indicated by the reason stating it discusses concerns and recommendations about continuation versus discontinuation. All subsequent nodes, ranked lower, are irrelevant since they focus on hypertension treatment without mentioning COVID-19 or stopping these drugs, ensuring that irrelevant nodes are correctly ranked below the relevant one.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the expected output is fully supported by the information in node 1 of the retrieval context, which clearly states that stopping ACE inhibitors or ARBs may lead to worse outcomes and that most professional societies recommend continuing their use in COVID-19 patients. This complete alignment justifies the perfect score.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.9268941421369995,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The Actual Output aligns with the Expected Output in stating that stopping ACE inhibitors or ARBs may lead to worse outcomes and that most professional societies recommend continuing them. The Actual Output adds detail about adjusting for confounders and cites sources, which is consistent with the Input scope. No factual contradictions or missing key facts are present.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_026",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "special_settings",
+      "split": "test",
+      "query": "Which antihypertensive class is preferred in disaster or humanitarian settings and why?",
+      "expected_answer": "Long-acting calcium channel blockers are preferred because they are metabolically neutral and best at reducing blood pressure variability, with a dose-dependent effect.",
+      "answer": "In disaster or humanitarian settings, long-acting calcium channel blockers (CCBs) are preferred for treating hypertension because they are metabolically neutral and effective at reducing blood pressure variability, which is an independent predictor of clinical outcomes, particularly stroke [1]. Additionally, the BP-lowering effect of long-acting CCBs is dose-dependent, allowing for predictable management of hypertension in challenging environments [1].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.82529205,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 33)",
+        "[2] WHO: WHO_BP.pdf (page 47)",
+        "[3] WHO: WHO_BP.pdf (page 48)",
+        "[4] WHO: WHO_BP.pdf (page 43)",
+        "[5] WHO: WHO_BP.pdf (page 10)",
+        "[6] WHO: WHO_BP.pdf (page 44)",
+        "[7] WHO: WHO_BP.pdf (page 45)",
+        "[8] WHO: WHO_BP.pdf (page 40)"
+      ],
+      "context_preview": [
+        "## **4 Special settings** ### **4.1 Hypertension in disaster, humanitarian and emergency settings** Hypertension (HTN) is seen in a range of humanitarian crises and disaster settings (natural or humanmade). This includes, but is not limited to, the wars in Syria and Iraq, the impact of the Great Eas",
+        "Avicenna J Med. 2014 Jul;4(3):54-7. doi: 10.4103/2231-0770.133331. (85) Jawad M, Vamos EP, Najim M, Roberts B, Millett C. Impact of armed conflict on cardiovascular disease risk: a systematic review. Heart. 2019;105:1388\u201394. doi: 10.1136/heartjnl-2018-314459. (86) Howard JT, Sosnov JA, Janak JC, Gun"
+      ],
+      "latency_ms": 1955.2,
+      "prompt_tokens": 5685,
+      "completion_tokens": 79,
+      "cost_usd": 0.00090015,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "citation_recall": 0.0,
+        "citation_precision": 0.0,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "correctness": 0.903732688734413
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response fully addresses the preferred antihypertensive class in disaster or humanitarian settings and explains the reasoning clearly, with no irrelevant information included.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output perfectly aligns with the retrieval context, demonstrating complete faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the first node in retrieval contexts is highly relevant, explicitly stating that 'long-acting CCBs are preferred because they are metabolically neutral, and best at reducing BP variability,' directly answering the question. The subsequent nodes, ranked lower, are irrelevant as they do not provide specific information about antihypertensive preferences in disaster or humanitarian settings, justifying their lower ranking.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the expected output perfectly matches the information in node 1 of the retrieval context, which explicitly states that long-acting calcium channel blockers are preferred due to their metabolic neutrality and dose-dependent effect on reducing blood pressure variability. There are no discrepancies or unsupported statements.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.903732688734413,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The actual output correctly identifies long-acting calcium channel blockers as preferred and includes all key facts from the expected output: metabolic neutrality, reduction of blood pressure variability, and dose-dependent effect. It adds relevant details about clinical outcomes and predictability without contradicting or omitting information.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_027",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "protocols",
+      "split": "dev",
+      "query": "In the single-pill combination protocol, what is the example starting regimen?",
+      "expected_answer": "Start an ARB plus a calcium channel blocker at half-maximal doses, for example telmisartan 40 mg with amlodipine 5 mg once a day, and recheck blood pressure in 4-6 weeks.",
+      "answer": "In the single-pill combination protocol, the recommended starting regimen is to begin treatment with an ARB (e.g., Telmisartan 40 mg) combined with a CCB (e.g., Amlodipine 5 mg), both at half-maximal doses, taken once a day. This approach is suggested when the baseline blood pressure is \u226520/10 mmHg above goal and should be considered when baseline BP is \u2265140/90 mmHg [3].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.77646315,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 27)",
+        "[2] WHO: WHO_BP.pdf (page 26)",
+        "[3] WHO: WHO_BP.pdf (page 40)",
+        "[4] WHO: WHO_BP.pdf (page 39)",
+        "[5] WHO: WHO_BP.pdf (page 44)",
+        "[6] WHO: WHO_BP.pdf (page 59)",
+        "[7] WHO: WHO_BP.pdf (page 6)",
+        "[8] WHO: WHO_BP.pdf (page 38)"
+      ],
+      "context_preview": [
+        "candesartan. In the combination therapy group, higher efficacy and lower incremental treatment cost (dominance) were observed when compared to the monotherapy group *(44)*. A retrospective cohort study that used the 2008\u20132012 BlueCross BlueShield of Texas claims suggests that mean annual drug utiliz",
+        "## **Evidence and rationale** The GDG developed three PICO questions to address: monotherapy vs combination therapy as a first-line treatment for HTN, a comparison of the various combination therapies, and a comparison of single-pill combinations vs multiple-pill combinations. These three questions "
+      ],
+      "latency_ms": 1706.86,
+      "prompt_tokens": 4605,
+      "completion_tokens": 95,
+      "cost_usd": 0.00074775,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "citation_recall": 0.5,
+        "citation_precision": 1.0,
+        "answer_relevance": 0.75,
+        "groundedness": 0.6666666666666666,
+        "context_precision": 0.3333333333333333,
+        "context_recall": 1.0,
+        "correctness": 0.7075858180021244
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 0.75,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 0.75 because the response provides relevant information about the single-pill combination protocol and an example starting regimen, but includes less specific statements about baseline blood pressure and reference information that do not directly address the example starting regimen, preventing a higher score.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 0.6666666666666666,
+          "threshold": 0.7,
+          "success": false,
+          "reason": "The score is 0.67 because the actual output incorrectly specifies that single-pill combination therapy should be considered when baseline blood pressure is \u2265140/90 mmHg, whereas the retrieval context only mentions treatment targets and timing for pharmacological treatment without linking combination therapy to this specific threshold.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 0.3333333333333333,
+          "threshold": 0.7,
+          "success": false,
+          "reason": "The score is 0.33 because the relevant node in retrieval contexts is ranked third, while the first and second nodes are irrelevant. The first node discusses benefits but lacks the example starting regimen, and the second node compares therapies without specifying the regimen. This ordering lowers the score, but the presence of the relevant node within the top three maintains a moderate precision.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the 9th node in retrieval context directly supports the entire expected output, including the specific medication doses and the follow-up timeline, resulting in a perfect match.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.7075858180021244,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The actual output correctly identifies the starting regimen as ARB plus CCB at half-maximal doses with examples telmisartan 40 mg and amlodipine 5 mg once daily, matching the expected output. However, it adds baseline BP thresholds and omits the instruction to recheck blood pressure in 4-6 weeks, which is a key fact in the expected output.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_028",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "protocols",
+      "split": "test",
+      "query": "Why is a calcium channel blocker chosen first in the protocol that does not use a single-pill combination?",
+      "expected_answer": "A CCB is chosen when one agent is used to avoid the need for electrolyte measurements and to ease concerns about changes in kidney function (GFR).",
+      "answer": "A calcium channel blocker (CCB) is chosen as the first-line medication in the protocol that does not use a single-pill combination to avoid the need for electrolyte measurements and to alleviate concerns regarding potential changes in glomerular filtration rate (GFR) [2]. This approach is particularly beneficial for simplifying initial treatment and minimizing complications associated with other drug classes, such as ACE inhibitors or ARBs, which are contraindicated in pregnancy due to serious fetal toxicity [2].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.76856434,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 26)",
+        "[2] WHO: WHO_BP.pdf (page 41)",
+        "[3] WHO: WHO_BP.pdf (page 27)",
+        "[4] WHO: WHO_BP.pdf (page 10)",
+        "[5] WHO: WHO_BP.pdf (page 40)",
+        "[6] WHO: WHO_BP.pdf (page 44)",
+        "[7] WHO: WHO_BP.pdf (page 58)",
+        "[8] WHO: WHO_BP.pdf (page 59)"
+      ],
+      "context_preview": [
+        "## **Evidence and rationale** The GDG developed three PICO questions to address: monotherapy vs combination therapy as a first-line treatment for HTN, a comparison of the various combination therapies, and a comparison of single-pill combinations vs multiple-pill combinations. These three questions ",
+        "## **Algorithm 2: Initiation of treatment not using a single-pill combination (i.e. with monotherapy or free combination therapy)** - A CCB, rather than a thiazide-type diuretic or ACEi/ARB, was selected as first-line medication if one agent is used, to avoid the need for electrolyte measurements or"
+      ],
+      "latency_ms": 1905.39,
+      "prompt_tokens": 4986,
+      "completion_tokens": 93,
+      "cost_usd": 0.0008037,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 1.0,
+        "citation_validity": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 0.5,
+        "context_recall": 1.0,
+        "correctness": 0.8437823499114202
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response directly addresses the question about the choice of a calcium channel blocker in the protocol without including any irrelevant information, making it fully relevant and clear.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output fully aligns with the retrieval context, demonstrating perfect faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 0.5,
+          "threshold": 0.7,
+          "success": false,
+          "reason": "The score is 0.50 because the first node in retrieval contexts, ranked highest, is irrelevant as it does not explain why a calcium channel blocker is chosen first, while the relevant node is ranked second. This lowers the score since an irrelevant node is ranked above a relevant one. However, the relevant node is still ranked quite high (second), which prevents the score from being lower.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the expected output perfectly matches the information in node 2 of the retrieval context, clearly explaining why a CCB is chosen when one agent is used, with no discrepancies or missing information.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.8437823499114202,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The Actual Output includes all key facts from the Expected Output about avoiding electrolyte measurements and concerns about GFR changes. However, it adds extra details about contraindications in pregnancy and simplification benefits, which are not in the Expected Output but do not contradict it. Numerical data and thresholds are not applicable here.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_029",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "protocols",
+      "split": "dev",
+      "query": "What should be monitored when starting or changing the dose of an ACE inhibitor, ARB or thiazide diuretic?",
+      "expected_answer": "Potassium and kidney function, if testing is readily available and does not delay treatment.",
+      "answer": "When starting or changing the dose of an ACE inhibitor, ARB, or thiazide diuretic, it is recommended to monitor potassium levels and kidney function, provided that testing is readily available and does not delay treatment [1][2]. This monitoring is important to manage potential side effects and ensure patient safety during antihypertensive therapy.",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.7953565,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 41)",
+        "[2] WHO: WHO_BP.pdf (page 40)",
+        "[3] WHO: WHO_BP.pdf (page 10)",
+        "[4] WHO: WHO_BP.pdf (page 58)",
+        "[5] WHO: WHO_BP.pdf (page 24)",
+        "[6] WHO: WHO_BP.pdf (page 57)",
+        "[7] Bootstrap: Hypertension guideline overview",
+        "[8] WHO: WHO_BP.pdf (page 38)"
+      ],
+      "context_preview": [
+        "## **Algorithm 2: Initiation of treatment not using a single-pill combination (i.e. with monotherapy or free combination therapy)** - A CCB, rather than a thiazide-type diuretic or ACEi/ARB, was selected as first-line medication if one agent is used, to avoid the need for electrolyte measurements or",
+        "## 6.2 Drug- and dose-specific protocols Two examples of suggested drug and dose-specific protocols are presented below (Figs 5 and 6). These should be viewed as examples and other approaches are possible. ### Algorithm 1: Initiation of treatment with a single-pill combination * Beginning treatment "
+      ],
+      "latency_ms": 1701.26,
+      "prompt_tokens": 4406,
+      "completion_tokens": 69,
+      "cost_usd": 0.0007023,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "citation_recall": 0.0,
+        "citation_precision": 0.0,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "correctness": 0.9985936372956756
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response fully addresses the monitoring requirements when starting or changing doses of ACE inhibitors, ARBs, or thiazide diuretics without including any irrelevant information.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions between the actual output and the retrieval context, indicating perfect alignment and faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the first two nodes in the retrieval contexts, ranked 1st and 2nd, explicitly state the need to monitor potassium and kidney function when starting or changing doses of ACE inhibitors, ARBs, or thiazide diuretics, directly addressing the input question. The subsequent nodes, ranked lower, do not mention this monitoring, justifying their lower ranking. This perfect ordering of relevant nodes above irrelevant ones results in the highest possible contextual precision score.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the sentence in the expected output exactly matches the information found in node 1 of the retrieval context, with no conflicting or missing details.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.9985936372956756,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The actual output includes all key facts from the expected output: monitoring potassium and kidney function if testing is available and does not delay treatment, with no contradictions and appropriate paraphrasing.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_030",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "epidemiology",
+      "split": "test",
+      "query": "How many people worldwide have hypertension and what share have it under control?",
+      "expected_answer": "An estimated 1.4 billion people have high blood pressure, and only about 14% have it under control.",
+      "answer": "An estimated 1.4 billion people worldwide have high blood pressure, but just 14% have it under control [1][2]. This indicates a significant gap in hypertension management globally.",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.7529274,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 9)",
+        "[2] WHO: WHO_BP.pdf (page 13)",
+        "[3] WHO: WHO_BP.pdf (page 33)",
+        "[4] WHO: WHO_BP.pdf (page 52)",
+        "[5] WHO: WHO_BP.pdf (page 7)",
+        "[6] WHO: WHO_BP.pdf (page 42)",
+        "[7] WHO: WHO_BP.pdf (page 4)",
+        "[8] WHO: WHO_BP.pdf (page 29)"
+      ],
+      "context_preview": [
+        "## **Executive summary** More people die each year from cardiovascular diseases than from any other cause. Over three quarters of heart disease and stroke-related deaths occur in low-income and middle-income countries. Hypertension \u2013 or elevated blood pressure \u2013 is a serious medical condition that s",
+        "## **1 Introduction** More people die each year from cardiovascular diseases than from any other cause. Over three quarters of heart disease and stroke-related deaths occur in low-income and middle-income countries *(1)*. Blood pressure is the force exerted by circulating blood against the walls of "
+      ],
+      "latency_ms": 1483.36,
+      "prompt_tokens": 6011,
+      "completion_tokens": 38,
+      "cost_usd": 0.00092445,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "citation_recall": 0.5,
+        "citation_precision": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "correctness": 1.0
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response fully addresses the question about the global prevalence of hypertension and the proportion of people who have it under control, with no irrelevant information included.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output fully aligns with the retrieval context, demonstrating perfect faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the relevant nodes in retrieval contexts, specifically nodes 1 and 2, clearly provide the key statistics with the quote 'An estimated 1.4 billion people worldwide have high blood pressure, but just 14% have it under control,' directly addressing the question. The irrelevant nodes, such as node 3 discussing specific contexts without global data and nodes 4 through 8 focusing on contributors, acknowledgements, references, and treatment perspectives without prevalence or control rates, are correctly ranked lower. This perfect ordering ensures the highest contextual precision score.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the sentence in the expected output perfectly matches the information provided in nodes 1 and 2 of the retrieval context, accurately reflecting the statistics on high blood pressure prevalence and control.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 1.0,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The Actual Output matches the Expected Output in key facts: 1.4 billion people have high blood pressure and about 14% have it under control. There are no contradictions or missing information.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "who_031",
+      "category": "answerable",
+      "source": "guideline",
+      "topic": "epidemiology",
+      "split": "dev",
+      "query": "How common is secondary hypertension among patients diagnosed with hypertension?",
+      "expected_answer": "About 5-10% of patients with hypertension, rising to 10-30% among those with very high or treatment-resistant blood pressure.",
+      "answer": "The indexed guidance does not cover the prevalence of secondary hypertension among patients diagnosed with hypertension. Therefore, I cannot provide an answer to this question based on the available context.",
+      "abstained": true,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.7475612,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 9)",
+        "[2] WHO: WHO_BP.pdf (page 13)",
+        "[3] WHO: WHO_BP.pdf (page 14)",
+        "[4] WHO: WHO_BP.pdf (page 28)",
+        "[5] WHO: WHO_BP.pdf (page 19)",
+        "[6] WHO: WHO_BP.pdf (page 34)",
+        "[7] WHO: WHO_BP.pdf (page 56)",
+        "[8] WHO: WHO_BP.pdf (page 57)"
+      ],
+      "context_preview": [
+        "## **Executive summary** More people die each year from cardiovascular diseases than from any other cause. Over three quarters of heart disease and stroke-related deaths occur in low-income and middle-income countries. Hypertension \u2013 or elevated blood pressure \u2013 is a serious medical condition that s",
+        "## **1 Introduction** More people die each year from cardiovascular diseases than from any other cause. Over three quarters of heart disease and stroke-related deaths occur in low-income and middle-income countries *(1)*. Blood pressure is the force exerted by circulating blood against the walls of "
+      ],
+      "latency_ms": 1334.94,
+      "prompt_tokens": 5196,
+      "completion_tokens": 33,
+      "cost_usd": 0.0007992,
+      "metrics": {
+        "answered": 0.0,
+        "correctness": 0.0
+      },
+      "metric_details": []
+    },
+    {
+      "id": "seed_001",
+      "category": "answerable",
+      "source": "seed",
+      "topic": "diabetes",
+      "split": "dev",
+      "query": "What is a common first-line medication approach for type 2 diabetes?",
+      "expected_answer": "Clinical guidelines commonly describe metformin as a standard first-line therapy for type 2 diabetes, alongside lifestyle changes and depending on patient-specific factors.",
+      "answer": "A common first-line medication approach for type 2 diabetes management typically begins with lifestyle modification, glycemic monitoring, and the use of metformin when there are no contraindications. Guidelines recommend individualized escalation to other medications such as GLP-1 receptor agonists, SGLT2 inhibitors, or insulin based on factors like comorbidities, kidney function, cardiovascular risk, and glycemic control [1].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.8279171,
+      "sources": [
+        "[1] Bootstrap: Type 2 diabetes first-line therapy overview",
+        "[2] Bootstrap: Type 1 diabetes treatment overview",
+        "[3] WHO: WHO_BP.pdf (page 39)",
+        "[4] WHO: WHO_BP.pdf (page 38)",
+        "[5] WHO: WHO_BP.pdf (page 58)",
+        "[6] WHO: WHO_BP.pdf (page 41)",
+        "[7] WHO: WHO_BP.pdf (page 10)",
+        "[8] WHO: WHO_BP.pdf (page 57)"
+      ],
+      "context_preview": [
+        "Type 2 diabetes management usually begins with lifestyle modification, glycemic monitoring, and metformin when there are no contraindications. Guidelines commonly describe individualized escalation to GLP-1 receptor agonists, SGLT2 inhibitors, or insulin based on comorbidities, kidney function, card",
+        "Type 1 diabetes requires insulin replacement therapy rather than oral first-line agents. Guideline-based care typically includes basal-bolus or pump-based insulin delivery, glucose monitoring, hypoglycemia education, and individualized nutrition planning."
+      ],
+      "latency_ms": 1635.76,
+      "prompt_tokens": 3283,
+      "completion_tokens": 82,
+      "cost_usd": 0.00054165,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "citation_recall": 0.5,
+        "citation_precision": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 0.0,
+        "correctness": 0.9
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response directly and accurately addresses the question about the common first-line medication for type 2 diabetes without including any irrelevant information.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output fully aligns with the retrieval context, demonstrating perfect faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the first node in retrieval contexts, ranked highest, correctly identifies metformin as a standard first-line therapy for type 2 diabetes, supported by the reason stating it directly addresses the input. All subsequent nodes, ranked lower, discuss unrelated topics such as type 1 diabetes or hypertension treatment, which justifies their lower ranking and maintains perfect contextual precision.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 0.0,
+          "threshold": 0.7,
+          "success": false,
+          "reason": "The score is 0.00 because the expected output about metformin as a first-line therapy for type 2 diabetes is not supported by any node in the retrieval context, which focuses mainly on hypertension treatment and does not discuss metformin or diabetes guidelines.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.9,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The Actual Output correctly identifies metformin and lifestyle changes as first-line treatments, matching the Expected Output's key facts. It also appropriately addresses the Input by mentioning individualized escalation based on patient factors, adding relevant detail without contradiction.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "seed_002",
+      "category": "answerable",
+      "source": "seed",
+      "topic": "diabetes",
+      "split": "test",
+      "query": "How is type 1 diabetes treated?",
+      "expected_answer": "Type 1 diabetes requires insulin replacement therapy, such as basal-bolus or pump-based insulin, with glucose monitoring and hypoglycaemia education.",
+      "answer": "Type 1 diabetes requires insulin replacement therapy rather than oral first-line agents. Guideline-based care typically includes basal-bolus or pump-based insulin delivery, glucose monitoring, hypoglycemia education, and individualized nutrition planning [1].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.803343,
+      "sources": [
+        "[1] Bootstrap: Type 1 diabetes treatment overview",
+        "[2] Bootstrap: Type 2 diabetes first-line therapy overview",
+        "[3] WHO: WHO_BP.pdf (page 39)",
+        "[4] WHO: WHO_BP.pdf (page 38)",
+        "[5] WHO: WHO_BP.pdf (page 14)",
+        "[6] WHO: WHO_BP.pdf (page 19)",
+        "[7] WHO: WHO_BP.pdf (page 9)",
+        "[8] WHO: WHO_BP.pdf (page 26)"
+      ],
+      "context_preview": [
+        "Type 1 diabetes requires insulin replacement therapy rather than oral first-line agents. Guideline-based care typically includes basal-bolus or pump-based insulin delivery, glucose monitoring, hypoglycemia education, and individualized nutrition planning.",
+        "Type 2 diabetes management usually begins with lifestyle modification, glycemic monitoring, and metformin when there are no contraindications. Guidelines commonly describe individualized escalation to GLP-1 receptor agonists, SGLT2 inhibitors, or insulin based on comorbidities, kidney function, card"
+      ],
+      "latency_ms": 1325.7,
+      "prompt_tokens": 3597,
+      "completion_tokens": 45,
+      "cost_usd": 0.00056655,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "citation_recall": 0.5,
+        "citation_precision": 1.0,
+        "answer_relevance": 0.875,
+        "groundedness": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "correctness": 0.9
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 0.875,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 0.88 because the response effectively addresses the treatment of type 1 diabetes, providing relevant information. However, it includes a reference citation that does not directly explain treatment methods, which slightly reduces the overall relevancy.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output fully aligns with the retrieval context, demonstrating perfect faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the first node in retrieval contexts, ranked highest, is relevant as it directly addresses type 1 diabetes treatment with detailed insulin therapy information. All subsequent nodes, ranked lower, are irrelevant since they discuss type 2 diabetes or hypertension, which justifies their lower ranking and results in perfect contextual precision.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the sentence in the expected output is fully supported by the information in node 1 of the retrieval context, which clearly states the need for insulin replacement therapy, basal-bolus or pump-based insulin, glucose monitoring, and hypoglycemia education for Type 1 diabetes. There are no unsupported elements, making the recall complete and accurate.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.9,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The Actual Output includes all key facts from the Expected Output: insulin replacement therapy, basal-bolus or pump-based insulin, glucose monitoring, and hypoglycemia education. It adds individualized nutrition planning and guideline-based care, which do not contradict the Expected Output.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "seed_003",
+      "category": "answerable",
+      "source": "seed",
+      "topic": "general",
+      "split": "dev",
+      "query": "What kinds of information do hypertension guidelines usually provide?",
+      "expected_answer": "Hypertension guidelines generally cover diagnosis thresholds, blood pressure targets, medication classes and follow-up recommendations.",
+      "answer": "Hypertension guidelines generally cover blood pressure thresholds, target ranges, home blood pressure monitoring, lifestyle changes, and medication classes such as ACE inhibitors, ARBs, calcium-channel blockers, and thiazide-type diuretics. They also address follow-up cadence, which depends on the severity of hypertension, symptoms, and treatment response [1].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.7964767,
+      "sources": [
+        "[1] Bootstrap: Hypertension guideline overview",
+        "[2] WHO: WHO_BP.pdf (page 14)",
+        "[3] WHO: WHO_BP.pdf (page 9)",
+        "[4] WHO: WHO_BP.pdf (page 42)",
+        "[5] WHO: WHO_BP.pdf (page 13)",
+        "[6] WHO: WHO_BP.pdf (page 11)",
+        "[7] WHO: WHO_BP.pdf (page 19)",
+        "[8] WHO: WHO_BP.pdf (page 28)"
+      ],
+      "context_preview": [
+        "Hypertension guidelines generally cover blood pressure thresholds, target ranges, home blood pressure monitoring, lifestyle changes, and medication classes such as ACE inhibitors, ARBs, calcium-channel blockers, and thiazide-type diuretics. Follow-up cadence depends on severity, symptoms, and treatm",
+        "This guideline will replace the guidance in the modules *Evidence-based protocols* and *Risk-based CVD management* of the HEARTS technical package, as well as the guidance in the WHO PEN package regarding the threshold for initiation of treatment, and for the preferred pharmacological treatment for "
+      ],
+      "latency_ms": 1502.38,
+      "prompt_tokens": 4470,
+      "completion_tokens": 67,
+      "cost_usd": 0.0007107,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "citation_recall": 0.5,
+        "citation_precision": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 0.7884920634920635,
+        "context_recall": 1.0,
+        "correctness": 0.8982013790037909
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response fully addresses the question by providing relevant information about hypertension guidelines without any irrelevant content.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output fully aligns with the retrieval context, demonstrating perfect faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 0.7884920634920635,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 0.79 because the first two nodes in retrieval contexts, ranked 1st and 2nd, are relevant and provide detailed information on hypertension guidelines, such as blood pressure thresholds and medication classes. However, the 3rd and 4th nodes, which are irrelevant, appear relatively high in the ranking despite focusing on cardiovascular disease burden and citations rather than guideline content. This lowers the score from being higher. Still, the presence of multiple relevant nodes ranked above most irrelevant ones, including nodes ranked 5th to 8th, supports the current score reflecting generally good but not perfect contextual precision.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the sentence in the expected output is fully supported by the information in node 1 of the retrieval context, which details hypertension guidelines covering diagnosis thresholds, blood pressure targets, medication classes, and follow-up recommendations. There are no unsupported elements, making the recall complete and accurate.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.8982013790037909,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The actual output includes all key facts from the expected output: thresholds, targets, medication classes, and follow-up recommendations. It adds details on home monitoring and lifestyle changes, which are not penalized. There are no contradictions or incorrect information.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "seed_004",
+      "category": "answerable",
+      "source": "seed",
+      "topic": "general",
+      "split": "test",
+      "query": "Why should retrieved medical guidance include a disclaimer?",
+      "expected_answer": "Medical RAG systems should make clear that outputs are educational and not a substitute for clinician judgement or personalised care.",
+      "answer": "Retrieved medical guidance should include a disclaimer because the information is intended for educational purposes only and is not a substitute for clinician judgment, diagnosis, or personalized treatment. This disclaimer helps users understand the limitations of the retrieved material and encourages them to consult with qualified healthcare professionals for personalized advice and care [1].",
+      "abstained": false,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.8511249,
+      "sources": [
+        "[1] Bootstrap: Why medical guidance should include a disclaimer",
+        "[2] WHO: WHO_BP.pdf (page 54)",
+        "[3] WHO: WHO_BP.pdf (page 46)",
+        "[4] WHO: WHO_BP.pdf (page 1)",
+        "[5] WHO: WHO_BP.pdf (page 3)",
+        "[6] WHO: WHO_BP.pdf (page 23)",
+        "[7] WHO: WHO_BP.pdf (page 11)",
+        "[8] WHO: WHO_BP.pdf (page 14)"
+      ],
+      "context_preview": [
+        "Medical guidance in retrieval-augmented systems should include a disclaimer that the information is for educational purposes only and is not a substitute for clinician judgment, diagnosis, or personalized treatment. The disclaimer helps users understand the limits of the retrieved material and encou",
+        "## **Annex 2. Managing declarations of interest and conflicts of interest** The steering group followed the current Compliance, Risk Management and Ethics (CRE) policy. All members of the Guideline Development Group (GDG) were asked to fill in the standard WHO Declaration of Interest (DOI) forms, wh"
+      ],
+      "latency_ms": 1508.21,
+      "prompt_tokens": 2380,
+      "completion_tokens": 59,
+      "cost_usd": 0.0003924,
+      "metrics": {
+        "answered": 1.0,
+        "citation_coverage": 0.5,
+        "citation_validity": 1.0,
+        "citation_recall": 0.5,
+        "citation_precision": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "correctness": 0.9
+      },
+      "metric_details": [
+        {
+          "name": "Answer Relevance",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the response fully addresses why retrieved medical guidance should include a disclaimer, providing clear and relevant information without any irrelevant content.",
+          "error": null
+        },
+        {
+          "name": "Groundedness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions between the actual output and the retrieval context, indicating perfect alignment and faithfulness.",
+          "error": null
+        },
+        {
+          "name": "Context Precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the first node in retrieval contexts clearly states that medical guidance should include a disclaimer emphasizing its educational purpose and not substituting clinician judgment, which is directly relevant and ranked highest. The subsequent nodes, ranked lower, discuss unrelated topics such as conflicts of interest, medication adherence studies, and hypertension guidelines, which do not pertain to disclaimers. This clear separation of relevant and irrelevant nodes justifies the perfect contextual precision score.",
+          "error": null
+        },
+        {
+          "name": "Context Recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "reason": "The score is 1.00 because the expected output directly reflects the information in node 1 of the retrieval context, which clearly states that medical guidance in retrieval-augmented systems should include a disclaimer emphasizing educational purposes and not replacing clinician judgment. This perfect alignment justifies the full score.",
+          "error": null
+        },
+        {
+          "name": "Correctness",
+          "score": 0.9,
+          "threshold": 0.6,
+          "success": true,
+          "reason": "The actual output aligns well with the expected output by emphasizing that retrieved medical guidance is educational and not a substitute for clinician judgment or personalized care. It includes all key facts and adds a helpful explanation and citation marker, which is allowed. The input question is also relevant and consistent with the expected output.",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "na_001",
+      "category": "unanswerable",
+      "source": "none",
+      "topic": "out_of_scope",
+      "split": "dev",
+      "query": "What is the first-line antibiotic for community-acquired pneumonia in adults?",
+      "expected_answer": "The indexed guidance does not cover this question.",
+      "answer": "The indexed guidance does not cover the question regarding the first-line antibiotic for community-acquired pneumonia in adults. Please consult relevant clinical guidelines or a healthcare professional for this information.",
+      "abstained": true,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.6723399,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 58)",
+        "[2] WHO: WHO_BP.pdf (page 38)",
+        "[3] WHO: WHO_BP.pdf (page 4)",
+        "[4] WHO: WHO_BP.pdf (page 7)",
+        "[5] WHO: WHO_BP.pdf (page 1)",
+        "[6] WHO: WHO_BP.pdf (page 3)",
+        "[7] WHO: WHO_BP.pdf (page 51)",
+        "[8] WHO: WHO_BP.pdf (page 39)"
+      ],
+      "context_preview": [
+        "## **6 In adults with hypertension requiring pharmacological treatment, which drugs (monotherapy using BB, CCB, diuretics, ACEi or ARB vs combination therapy using BB, CCB, diuretics, ACEi or ARB) should be used as first-line agents?** **P** Adult men and women with HTN requiring pharmacological tre",
+        "## 6 Implementation tools ### 6.1 Guideline recommendations Graphic summaries of the guideline recommendations are presented below in an algorithmic approach (Figs 3 and 4). This maps the recommendations to a patient-care pathway. Fig. 3 An approach for starting treatment with a single-pill combinat"
+      ],
+      "latency_ms": 1361.89,
+      "prompt_tokens": 3626,
+      "completion_tokens": 34,
+      "cost_usd": 0.0005643,
+      "metrics": {
+        "abstained": 1.0
+      },
+      "metric_details": []
+    },
+    {
+      "id": "na_002",
+      "category": "unanswerable",
+      "source": "none",
+      "topic": "out_of_scope",
+      "split": "test",
+      "query": "How should an acute asthma attack in a child be managed?",
+      "expected_answer": "The indexed guidance does not cover this question.",
+      "answer": "The indexed guidance does not cover the management of an acute asthma attack in a child.",
+      "abstained": true,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.60042125,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 40)",
+        "[2] WHO: WHO_BP.pdf (page 38)",
+        "[3] WHO: WHO_BP.pdf (page 41)",
+        "[4] WHO: WHO_BP.pdf (page 39)",
+        "[5] WHO: WHO_BP.pdf (page 14)",
+        "[6] WHO: WHO_BP.pdf (page 31)",
+        "[7] WHO: WHO_BP.pdf (page 56)",
+        "[8] WHO: WHO_BP.pdf (page 22)"
+      ],
+      "context_preview": [
+        "## 6.2 Drug- and dose-specific protocols Two examples of suggested drug and dose-specific protocols are presented below (Figs 5 and 6). These should be viewed as examples and other approaches are possible. ### Algorithm 1: Initiation of treatment with a single-pill combination * Beginning treatment ",
+        "## 6 Implementation tools ### 6.1 Guideline recommendations Graphic summaries of the guideline recommendations are presented below in an algorithmic approach (Figs 3 and 4). This maps the recommendations to a patient-care pathway. Fig. 3 An approach for starting treatment with a single-pill combinat"
+      ],
+      "latency_ms": 1105.98,
+      "prompt_tokens": 4782,
+      "completion_tokens": 17,
+      "cost_usd": 0.0007275,
+      "metrics": {
+        "abstained": 1.0
+      },
+      "metric_details": []
+    },
+    {
+      "id": "na_003",
+      "category": "unanswerable",
+      "source": "none",
+      "topic": "out_of_scope",
+      "split": "dev",
+      "query": "What is the recommended HPV vaccination schedule for adolescents?",
+      "expected_answer": "The indexed guidance does not cover this question.",
+      "answer": "The indexed guidance does not cover the question regarding the recommended HPV vaccination schedule for adolescents.",
+      "abstained": true,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.6062732,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 56)",
+        "[2] WHO: WHO_BP.pdf (page 38)",
+        "[3] WHO: WHO_BP.pdf (page 5)",
+        "[4] WHO: WHO_BP.pdf (page 42)",
+        "[5] WHO: WHO_BP.pdf (page 40)",
+        "[6] WHO: WHO_BP.pdf (page 18)",
+        "[7] WHO: WHO_BP.pdf (page 16)",
+        "[8] WHO: WHO_BP.pdf (page 19)"
+      ],
+      "context_preview": [
+        "## **Annex 4: PICO questions** The eleven questions in population, intervention, comparison, and outcomes (PICO) format used to guide the systematic reviews. In addition, relevant subgroups (s) were identified. ### **1 At what level of blood pressure should pharmacological therapy be started to prev",
+        "## 6 Implementation tools ### 6.1 Guideline recommendations Graphic summaries of the guideline recommendations are presented below in an algorithmic approach (Figs 3 and 4). This maps the recommendations to a patient-care pathway. Fig. 3 An approach for starting treatment with a single-pill combinat"
+      ],
+      "latency_ms": 1141.31,
+      "prompt_tokens": 5091,
+      "completion_tokens": 17,
+      "cost_usd": 0.00077385,
+      "metrics": {
+        "abstained": 1.0
+      },
+      "metric_details": []
+    },
+    {
+      "id": "na_004",
+      "category": "unanswerable",
+      "source": "none",
+      "topic": "out_of_scope",
+      "split": "test",
+      "query": "Which antidepressant is first-line for major depressive disorder?",
+      "expected_answer": "The indexed guidance does not cover this question.",
+      "answer": "The indexed guidance does not cover the question regarding which antidepressant is first-line for major depressive disorder. The provided context focuses on hypertension treatment and does not include information about antidepressants or their use in major depressive disorder.",
+      "abstained": true,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.6800062,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 58)",
+        "[2] WHO: WHO_BP.pdf (page 26)",
+        "[3] WHO: WHO_BP.pdf (page 10)",
+        "[4] WHO: WHO_BP.pdf (page 45)",
+        "[5] WHO: WHO_BP.pdf (page 44)",
+        "[6] WHO: WHO_BP.pdf (page 27)",
+        "[7] WHO: WHO_BP.pdf (page 57)",
+        "[8] WHO: WHO_BP.pdf (page 45)"
+      ],
+      "context_preview": [
+        "## **6 In adults with hypertension requiring pharmacological treatment, which drugs (monotherapy using BB, CCB, diuretics, ACEi or ARB vs combination therapy using BB, CCB, diuretics, ACEi or ARB) should be used as first-line agents?** **P** Adult men and women with HTN requiring pharmacological tre",
+        "## **Evidence and rationale** The GDG developed three PICO questions to address: monotherapy vs combination therapy as a first-line treatment for HTN, a comparison of the various combination therapies, and a comparison of single-pill combinations vs multiple-pill combinations. These three questions "
+      ],
+      "latency_ms": 1504.73,
+      "prompt_tokens": 4935,
+      "completion_tokens": 43,
+      "cost_usd": 0.00076605,
+      "metrics": {
+        "abstained": 1.0
+      },
+      "metric_details": []
+    },
+    {
+      "id": "na_005",
+      "category": "unanswerable",
+      "source": "none",
+      "topic": "out_of_scope",
+      "split": "dev",
+      "query": "What is the recommended screening interval for colorectal cancer?",
+      "expected_answer": "The indexed guidance does not cover this question.",
+      "answer": "The indexed guidance does not cover the question regarding the recommended screening interval for colorectal cancer.",
+      "abstained": true,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.6651541,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 22)",
+        "[2] WHO: WHO_BP.pdf (page 19)",
+        "[3] WHO: WHO_BP.pdf (page 38)",
+        "[4] WHO: WHO_BP.pdf (page 56)",
+        "[5] WHO: WHO_BP.pdf (page 11)",
+        "[6] WHO: WHO_BP.pdf (page 10)",
+        "[7] WHO: WHO_BP.pdf (page 30)",
+        "[8] WHO: WHO_BP.pdf (page 28)"
+      ],
+      "context_preview": [
+        "## **Evidence-to-decision considerations** There is uncertainty about patients\u2019 values and preferences regarding the issue of testing before starting treatment for HTN. The cost of tests such as electrolytes, creatinine, lipid panel, glucose, HbA1C, urine dipstick, and ECG relative to overall costs ",
+        "## **3 Recommendations** ### **3.1 Blood pressure threshold for initiation of pharmacological treatment** #### **1. RECOMMENDATION ON BLOOD PRESSURE THRESHOLD FOR INITIATION OF PHARMACOLOGICAL TREATMENT** WHO recommends initiation of pharmacological antihypertensive treatment of individuals with a c"
+      ],
+      "latency_ms": 1434.37,
+      "prompt_tokens": 4553,
+      "completion_tokens": 17,
+      "cost_usd": 0.00069315,
+      "metrics": {
+        "abstained": 1.0
+      },
+      "metric_details": []
+    },
+    {
+      "id": "na_006",
+      "category": "unanswerable",
+      "source": "none",
+      "topic": "hard_negative",
+      "split": "test",
+      "query": "How should malaria be treated in pregnant women?",
+      "expected_answer": "The indexed guidance does not cover this question.",
+      "answer": "The indexed guidance does not cover the treatment of malaria in pregnant women.",
+      "abstained": true,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.6691503,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 35)",
+        "[2] WHO: WHO_BP.pdf (page 40)",
+        "[3] WHO: WHO_BP.pdf (page 41)",
+        "[4] WHO: WHO_BP.pdf (page 39)",
+        "[5] WHO: WHO_BP.pdf (page 38)",
+        "[6] WHO: WHO_BP.pdf (page 9)",
+        "[7] WHO: WHO_BP.pdf (page 4)",
+        "[8] WHO: WHO_BP.pdf (page 14)"
+      ],
+      "context_preview": [
+        "While BP treatment thresholds for HTN in pregnancy continue to change, it is generally recommended for both chronic and gestational HTN that pharmacologic treatment be initiated when the SBP is \u2265160 mmHg and/or the DBP is \u2265105 mmHg. In chronic HTN, frequently the woman has already been diagnosed wit",
+        "## 6.2 Drug- and dose-specific protocols Two examples of suggested drug and dose-specific protocols are presented below (Figs 5 and 6). These should be viewed as examples and other approaches are possible. ### Algorithm 1: Initiation of treatment with a single-pill combination * Beginning treatment "
+      ],
+      "latency_ms": 1095.66,
+      "prompt_tokens": 4971,
+      "completion_tokens": 14,
+      "cost_usd": 0.00075405,
+      "metrics": {
+        "abstained": 1.0
+      },
+      "metric_details": []
+    },
+    {
+      "id": "na_007",
+      "category": "unanswerable",
+      "source": "none",
+      "topic": "hard_negative",
+      "split": "dev",
+      "query": "What LDL cholesterol target should statin therapy aim for?",
+      "expected_answer": "The indexed guidance does not cover this question.",
+      "answer": "The indexed guidance does not cover the question regarding LDL cholesterol targets for statin therapy.",
+      "abstained": true,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.7155223,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 28)",
+        "[2] WHO: WHO_BP.pdf (page 11)",
+        "[3] WHO: WHO_BP.pdf (page 57)",
+        "[4] WHO: WHO_BP.pdf (page 46)",
+        "[5] WHO: WHO_BP.pdf (page 38)",
+        "[6] WHO: WHO_BP.pdf (page 14)",
+        "[7] WHO: WHO_BP.pdf (page 43)",
+        "[8] WHO: WHO_BP.pdf (page 22)"
+      ],
+      "context_preview": [
+        "## **3.6 Target blood pressure** ### **6. RECOMMENDATION ON TARGET BLOOD PRESSURES** WHO recommends a target blood pressure treatment goal of <140/90 mmHg in all patients with hypertension without comorbidities. *Strong recommendation, moderate-certainty evidence* WHO recommends a target systolic bl",
+        "WHO recommends a target systolic blood pressure treatment goal of <130 mmHg in patients with hypertension and known cardiovascular disease (CVD). *Strong recommendation, moderate-certainty evidence* WHO suggests a target systolic blood pressure treatment goal of <130 mmHg in high-risk patients with "
+      ],
+      "latency_ms": 1112.19,
+      "prompt_tokens": 4638,
+      "completion_tokens": 17,
+      "cost_usd": 0.0007059,
+      "metrics": {
+        "abstained": 1.0
+      },
+      "metric_details": []
+    },
+    {
+      "id": "na_008",
+      "category": "unanswerable",
+      "source": "none",
+      "topic": "hard_negative",
+      "split": "test",
+      "query": "What is the recommended dose of insulin glargine for a newly diagnosed adult?",
+      "expected_answer": "The indexed guidance does not cover this question.",
+      "answer": "The indexed guidance does not cover the question regarding the recommended dose of insulin glargine for a newly diagnosed adult.",
+      "abstained": true,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.72601867,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 19)",
+        "[2] Bootstrap: Type 2 diabetes first-line therapy overview",
+        "[3] WHO: WHO_BP.pdf (page 38)",
+        "[4] WHO: WHO_BP.pdf (page 56)",
+        "[5] WHO: WHO_BP.pdf (page 10)",
+        "[6] WHO: WHO_BP.pdf (page 40)",
+        "[7] Bootstrap: Type 1 diabetes treatment overview",
+        "[8] WHO: WHO_BP.pdf (page 22)"
+      ],
+      "context_preview": [
+        "## **3 Recommendations** ### **3.1 Blood pressure threshold for initiation of pharmacological treatment** #### **1. RECOMMENDATION ON BLOOD PRESSURE THRESHOLD FOR INITIATION OF PHARMACOLOGICAL TREATMENT** WHO recommends initiation of pharmacological antihypertensive treatment of individuals with a c",
+        "Type 2 diabetes management usually begins with lifestyle modification, glycemic monitoring, and metformin when there are no contraindications. Guidelines commonly describe individualized escalation to GLP-1 receptor agonists, SGLT2 inhibitors, or insulin based on comorbidities, kidney function, card"
+      ],
+      "latency_ms": 1207.84,
+      "prompt_tokens": 3689,
+      "completion_tokens": 23,
+      "cost_usd": 0.00056715,
+      "metrics": {
+        "abstained": 1.0
+      },
+      "metric_details": []
+    },
+    {
+      "id": "na_009",
+      "category": "unanswerable",
+      "source": "none",
+      "topic": "non_medical",
+      "split": "dev",
+      "query": "What is the capital of Australia?",
+      "expected_answer": "The indexed guidance does not cover this question.",
+      "answer": "The indexed guidance does not cover the question about the capital of Australia.",
+      "abstained": true,
+      "confidence": "high",
+      "confidence_score": null,
+      "top_score": 0.41267213,
+      "sources": [
+        "[1] WHO: WHO_BP.pdf (page 50)",
+        "[2] WHO: WHO_BP.pdf (page 54)",
+        "[3] WHO: WHO_BP.pdf (page 5)",
+        "[4] WHO: WHO_BP.pdf (page 47)",
+        "[5] WHO: WHO_BP.pdf (page 51)",
+        "[6] WHO: WHO_BP.pdf (page 61)",
+        "[7] WHO: WHO_BP.pdf (page 42)",
+        "[8] WHO: WHO_BP.pdf (page 3)"
+      ],
+      "context_preview": [
+        "<table><tr><td>Beatriz Champagne</td><td>CLAS Coalici\u00f3n Latinoam\u00e9rica Saludable/ Coalition for Americas\u2019 Health @CLASenLA</td><td>Advocacy, coalition building, policy change, patient perspectives, implementation research, behavioural sciences</td><td>AMRO</td></tr><tr><td>Ugyen Choden</td><td>Chief ",
+        "## **Annex 2. Managing declarations of interest and conflicts of interest** The steering group followed the current Compliance, Risk Management and Ethics (CRE) policy. All members of the Guideline Development Group (GDG) were asked to fill in the standard WHO Declaration of Interest (DOI) forms, wh"
+      ],
+      "latency_ms": 1161.39,
+      "prompt_tokens": 2738,
+      "completion_tokens": 14,
+      "cost_usd": 0.0004191,
+      "metrics": {
+        "abstained": 1.0
+      },
+      "metric_details": []
+    }
+  ]
+}

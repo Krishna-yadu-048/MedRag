@@ -1,0 +1,21 @@
+{
+  "retrieval": {
+    "hit@5": 0.8,
+    "mrr": 0.7248,
+    "keyword_coverage@5": 0.7857
+  },
+  "retrieval_source": {
+    "git_sha": "5d30a35",
+    "label": "latest"
+  },
+  "answers": {
+    "correctness": 0.8268,
+    "groundedness": 0.9859,
+    "citation_recall": 0.4323,
+    "abstained": 1.0
+  },
+  "answers_source": {
+    "git_sha": "5d30a35",
+    "label": "latest"
+  }
+}
