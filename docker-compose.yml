@@ -25,6 +25,8 @@ services:
       PUBMED_ENABLED: ${PUBMED_ENABLED:-true}
       PUBMED_QUERY_LIMIT: ${PUBMED_QUERY_LIMIT:-1}
       PUBMED_MAX_RESULTS: ${PUBMED_MAX_RESULTS:-5}
+      VECTOR_STORE_QUERY_MODE: ${VECTOR_STORE_QUERY_MODE:-default}
+      HYBRID_INDEX: ${HYBRID_INDEX:-false}
     volumes:
       - ./src/projects/medrag/data:/app/src/projects/medrag/data
     depends_on:
@@ -54,6 +56,14 @@ services:
       EMBEDDING_BATCH_SIZE: ${EMBEDDING_BATCH_SIZE:-16}
       CHUNK_SIZE: ${CHUNK_SIZE:-1024}
       CHUNK_OVERLAP: ${CHUNK_OVERLAP:-100}
+      SIMILARITY_TOP_K: ${SIMILARITY_TOP_K:-8}
+      VECTOR_STORE_QUERY_MODE: ${VECTOR_STORE_QUERY_MODE:-default}
+      HYBRID_INDEX: ${HYBRID_INDEX:-false}
+      ABSTAIN_THRESHOLD: ${ABSTAIN_THRESHOLD:-auto}
+      MAX_GUIDELINE_FILES: ${MAX_GUIDELINE_FILES:-3}
+      PUBMED_ENABLED: ${PUBMED_ENABLED:-true}
+      PUBMED_QUERY_LIMIT: ${PUBMED_QUERY_LIMIT:-1}
+      PUBMED_MAX_RESULTS: ${PUBMED_MAX_RESULTS:-5}
     volumes:
       - ./src/projects/medrag/data:/app/src/projects/medrag/data
     depends_on:
