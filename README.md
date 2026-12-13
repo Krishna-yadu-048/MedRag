@@ -200,7 +200,7 @@ flowchart LR
 
 ```bash
 cp .env.example .env
-# fill in OPENAI_API_KEY, LLAMA_CLOUD_API_KEY, and (optionally) GROQ_API_KEY
+# fill in OPENAI_API_KEY, LLAMA_CLOUD_API_KEY, API_KEY, ADMIN_API_KEY and (optionally) GROQ_API_KEY
 docker compose up -d
 ```
 
@@ -234,22 +234,32 @@ docker compose up -d
 | `LLM_PRICE_INPUT_PER_1M` / `LLM_PRICE_OUTPUT_PER_1M` | `0.15` / `0.60` | USD per 1M tokens for per-query cost tracking |
 | `PARSE_CACHE_ENABLED` | `true` | Reuse saved LlamaParse output for unchanged PDFs |
 | `EVAL_JUDGE_MODEL` | `gpt-4.1-mini` | Judge model for DeepEval, GEval and citation checks |
+| `API_KEY` / `ADMIN_API_KEY` | — | Client and admin API keys (see API reference) |
+| `ALLOW_NO_AUTH` | `false` | Let the API start without keys (local development only) |
+| `RATE_LIMIT_PER_MINUTE` | `20` | `/query` requests per user per minute; `0` disables |
+| `MAX_UPLOAD_MB` | `25` | Largest accepted PDF upload |
 
 ## API reference
 
-| Method | Path | Purpose |
-|---|---|---|
-| `GET` | `/health` | Project/collection readiness |
-| `GET` | `/sources` | Uploaded PDFs + PubMed ingestion status |
-| `POST` | `/sources/upload` | Upload a guideline PDF |
-| `DELETE` | `/sources/{filename}` | Remove a guideline PDF |
-| `POST` | `/sources/reindex` | Rebuild the Qdrant collection |
-| `POST` | `/query` | Ask a question (runs both guardrails) |
-| `GET` | `/guardrails/status` | Whether guardrails are enabled + configured models/threshold |
-| `POST` | `/guardrails/test-input` | Run only the input guardrail on a question |
-| `POST` | `/guardrails/test-output` | Run only the output guardrail on a question/answer pair |
-| `POST` | `/evals/medrag/run` | Run the DeepEval golden-dataset suite |
-| `GET` | `/evals/medrag/latest` | Latest local eval results |
+Every route except `/health` needs an `X-API-Key` header. `API_KEY` (held by the UI) opens
+the read and query routes; `ADMIN_API_KEY` is required for anything that changes the
+corpus or spends money on evals and guardrail tests. The UI never stores the admin key:
+an operator types it into the sidebar. The API refuses to start without both keys unless
+`ALLOW_NO_AUTH=true` (local development only).
+
+| Method | Path | Purpose | Key |
+|---|---|---|---|
+| `GET` | `/health` | Project/collection readiness | none |
+| `GET` | `/sources` | Uploaded PDFs + PubMed ingestion status | client |
+| `POST` | `/sources/upload` | Upload a guideline PDF (PDF content only, max `MAX_UPLOAD_MB`) | admin |
+| `DELETE` | `/sources/{filename}` | Remove a guideline PDF | admin |
+| `POST` | `/sources/reindex` | Rebuild the Qdrant collection | admin |
+| `POST` | `/query` | Ask a question (runs both guardrails; `RATE_LIMIT_PER_MINUTE` per user) | client |
+| `GET` | `/guardrails/status` | Whether guardrails are enabled + configured models/threshold | client |
+| `POST` | `/guardrails/test-input` | Run only the input guardrail on a question | admin |
+| `POST` | `/guardrails/test-output` | Run only the output guardrail on a question/answer pair | admin |
+| `POST` | `/evals/medrag/run` | Run the golden-set answer eval | admin |
+| `GET` | `/evals/medrag/latest` | Latest local eval results | client |
 
 ## Evaluation
 
