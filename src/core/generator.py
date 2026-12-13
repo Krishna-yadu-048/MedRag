@@ -8,6 +8,7 @@ from src.core.confidence import Calibration, confidence_label, resolve_abstain_t
 from src.core.retriever import retrieve_chunks
 from src.core.schemas import QueryArtifacts, RAGResponse, RetrievedChunk
 from src.core.settings import AppSettings
+from src.core.telemetry import tracer
 from src.core.usage import QueryUsage
 
 CITATION_RULES = (
@@ -53,7 +54,12 @@ def answer_question(
     calibration: Calibration | None = None,
 ) -> QueryArtifacts:
     started = time.perf_counter()
-    chunks = retrieve_chunks(index, question, settings)
+    with tracer.start_as_current_span("rag.retrieve") as span:
+        chunks = retrieve_chunks(index, question, settings)
+        span.set_attribute("rag.chunks", len(chunks))
+        span.set_attribute("rag.query_mode", settings.query_mode)
+        if chunks and chunks[0].score is not None:
+            span.set_attribute("rag.top_score", chunks[0].score)
     retrieval_ms = (time.perf_counter() - started) * 1000
 
     top_score = chunks[0].score if chunks else None
@@ -70,18 +76,29 @@ def answer_question(
         threshold is not None and (top_score is None or top_score < threshold)
     )
 
+    trace_span = tracer.start_span("rag.decision")
+    trace_span.set_attribute("rag.abstained", abstained)
+    if probability is not None:
+        trace_span.set_attribute("rag.confidence", probability)
+    trace_span.end()
+
     if abstained:
         # Weak retrieval: decline without spending an LLM call on a likely guess.
         answer = NO_CONTEXT_ANSWER
         usage = QueryUsage()
     else:
-        llm_response = _build_llm(settings).chat(build_messages(question, chunks, config))
-        answer = (llm_response.message.content or "").strip()
-        usage = QueryUsage.from_token_counts(
-            getattr(llm_response, "additional_kwargs", None),
-            settings.llm_price_input_per_1m,
-            settings.llm_price_output_per_1m,
-        )
+        with tracer.start_as_current_span("rag.generate") as span:
+            llm_response = _build_llm(settings).chat(build_messages(question, chunks, config))
+            answer = (llm_response.message.content or "").strip()
+            usage = QueryUsage.from_token_counts(
+                getattr(llm_response, "additional_kwargs", None),
+                settings.llm_price_input_per_1m,
+                settings.llm_price_output_per_1m,
+            )
+            span.set_attribute("llm.model", settings.openai_model)
+            span.set_attribute("llm.prompt_tokens", usage.prompt_tokens)
+            span.set_attribute("llm.completion_tokens", usage.completion_tokens)
+            span.set_attribute("llm.cost_usd", usage.cost_usd)
 
     return QueryArtifacts(
         response=RAGResponse(

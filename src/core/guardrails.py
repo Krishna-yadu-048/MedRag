@@ -8,6 +8,7 @@ from dataclasses import dataclass
 import httpx
 
 from src.core.settings import AppSettings
+from src.core.telemetry import tracer
 
 logger = logging.getLogger(__name__)
 
@@ -18,6 +19,7 @@ GROQ_BASE_URL = "https://api.groq.com/openai/v1"
 class GuardrailResult:
     allowed: bool
     reason: str | None = None
+    error: str | None = None  # set when the guard failed and the request was let through
 
 
 @dataclass(frozen=True)
@@ -67,21 +69,30 @@ def score_prompt_injection(question: str, settings: AppSettings) -> GuardScore:
 
 
 def check_prompt_injection(question: str, settings: AppSettings) -> GuardrailResult:
-    score = score_prompt_injection(question, settings)
-    if score.value is None:
-        if settings.groq_api_key:
-            logger.warning("Prompt Guard call failed; allowing question through. %s", score.error)
-        return GuardrailResult(allowed=True)
+    with tracer.start_as_current_span("guardrail.input") as span:
+        score = score_prompt_injection(question, settings)
+        span.set_attribute("guardrail.latency_ms", score.latency_ms)
+        if score.value is None:
+            enabled = bool(settings.groq_api_key)
+            span.set_attribute("guardrail.enabled", enabled)
+            if enabled:
+                logger.warning("Prompt Guard call failed; allowing question through. %s", score.error)
+                span.set_attribute("guardrail.error", str(score.error))
+                return GuardrailResult(allowed=True, error=score.error)
+            return GuardrailResult(allowed=True)
 
-    if score.value < settings.prompt_guard_threshold:
-        return GuardrailResult(allowed=True)
+        span.set_attribute("guardrail.score", score.value)
+        if score.value < settings.prompt_guard_threshold:
+            span.set_attribute("guardrail.allowed", True)
+            return GuardrailResult(allowed=True)
 
-    reason = (
-        f"Prompt Guard scored this question {score.value:.4f} "
-        f"(threshold {settings.prompt_guard_threshold})"
-    )
-    logger.info("Guardrail blocked at input: %s", reason)
-    return GuardrailResult(allowed=False, reason=reason)
+        span.set_attribute("guardrail.allowed", False)
+        reason = (
+            f"Prompt Guard scored this question {score.value:.4f} "
+            f"(threshold {settings.prompt_guard_threshold})"
+        )
+        logger.info("Guardrail blocked at input: %s", reason)
+        return GuardrailResult(allowed=False, reason=reason)
 
 
 def score_safeguard_policy(
@@ -121,12 +132,19 @@ def score_safeguard_policy(
 def check_safeguard_policy(
     question: str, answer: str, policy: str, settings: AppSettings
 ) -> GuardrailResult:
-    score = score_safeguard_policy(question, answer, policy, settings)
-    if score.value is None:
-        if settings.groq_api_key:
-            logger.warning("Safeguard call failed; allowing answer through. %s", score.error)
+    with tracer.start_as_current_span("guardrail.output") as span:
+        score = score_safeguard_policy(question, answer, policy, settings)
+        span.set_attribute("guardrail.latency_ms", score.latency_ms)
+        if score.value is None:
+            enabled = bool(settings.groq_api_key)
+            span.set_attribute("guardrail.enabled", enabled)
+            if enabled:
+                logger.warning("Safeguard call failed; allowing answer through. %s", score.error)
+                span.set_attribute("guardrail.error", str(score.error))
+                return GuardrailResult(allowed=True, error=score.error)
+            return GuardrailResult(allowed=True)
+        span.set_attribute("guardrail.allowed", not score.value)
+        if score.value:
+            logger.info("Guardrail blocked at output: %s", score.detail)
+            return GuardrailResult(allowed=False, reason=score.detail)
         return GuardrailResult(allowed=True)
-    if score.value:
-        logger.info("Guardrail blocked at output: %s", score.detail)
-        return GuardrailResult(allowed=False, reason=score.detail)
-    return GuardrailResult(allowed=True)
