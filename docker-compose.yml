@@ -60,6 +60,11 @@ services:
       VECTOR_STORE_QUERY_MODE: ${VECTOR_STORE_QUERY_MODE:-default}
       HYBRID_INDEX: ${HYBRID_INDEX:-false}
       ABSTAIN_THRESHOLD: ${ABSTAIN_THRESHOLD:-auto}
+      API_KEY: ${API_KEY:-}
+      ADMIN_API_KEY: ${ADMIN_API_KEY:-}
+      ALLOW_NO_AUTH: ${ALLOW_NO_AUTH:-false}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-20}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-25}
       MAX_GUIDELINE_FILES: ${MAX_GUIDELINE_FILES:-3}
       PUBMED_ENABLED: ${PUBMED_ENABLED:-true}
       PUBMED_QUERY_LIMIT: ${PUBMED_QUERY_LIMIT:-1}
@@ -86,6 +91,7 @@ services:
       dockerfile: Dockerfile
     environment:
       API_BASE_URL: http://api:8000
+      API_KEY: ${API_KEY:-}
     depends_on:
       - api
     command:
