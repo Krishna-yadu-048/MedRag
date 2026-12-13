@@ -333,6 +333,11 @@ with query_tab:
                 if response.ok:
                     data = response.json()
                     st.subheader("Answer")
+                    if data.get("abstained"):
+                        st.warning(
+                            "No answer generated: the closest guideline passages scored below "
+                            "the evidence threshold."
+                        )
                     st.write(data["answer"])
 
                     st.subheader("Evidence")
@@ -342,7 +347,9 @@ with query_tab:
                     for source in data["sources"]:
                         st.write(f"- {source}")
 
-                    st.caption(f"Confidence: {data['confidence']}")
+                    score = data.get("confidence_score")
+                    score_text = f" ({score:.0%} calibrated)" if score is not None else ""
+                    st.caption(f"Confidence: {data['confidence']}{score_text}")
                     st.info(data["disclaimer"])
                 else:
                     st.error(response.text)
