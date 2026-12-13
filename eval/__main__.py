@@ -4,6 +4,8 @@
     uv run python -m eval answers [--split ...] [--label NAME] [--limit N] [--no-deepeval]
     uv run python -m eval calibrate --answers eval/results/answers-noabstain.json [--write]
     uv run python -m eval guardrails            (needs GROQ_API_KEY)
+    uv run python -m eval report
+    uv run python -m eval gate [--kinds retrieval answers] [--update-baseline]
     uv run python -m eval compare eval/results/retrieval-a.json eval/results/retrieval-b.json
 """
 
@@ -132,6 +134,28 @@ def cmd_guardrails(args: argparse.Namespace) -> None:
     print(f"Guardrail eval -> {saved}")
 
 
+def cmd_report(args: argparse.Namespace) -> None:
+    from eval.report import write_report
+
+    print(f"Wrote {write_report()}")
+
+
+def cmd_gate(args: argparse.Namespace) -> None:
+    from eval.gate import run_gate, update_baseline
+
+    if args.update_baseline:
+        baseline = update_baseline(args.kinds)
+        print(json.dumps(baseline, indent=2))
+        return
+    failures = run_gate(args.kinds)
+    if failures:
+        print("Eval gate FAILED:")
+        for failure in failures:
+            print(f"  - {failure}")
+        raise SystemExit(1)
+    print(f"Eval gate passed for: {', '.join(args.kinds)}")
+
+
 def cmd_compare(args: argparse.Namespace) -> None:
     a, b = load_record(Path(args.a)), load_record(Path(args.b))
     cases_a = {case["id"]: case for case in a["cases"]}
@@ -184,6 +208,14 @@ def build_parser() -> argparse.ArgumentParser:
     guardrails = sub.add_parser("guardrails", help="Guardrail recall / false-positive eval")
     guardrails.add_argument("--label", default="latest")
     guardrails.set_defaults(func=cmd_guardrails)
+
+    report = sub.add_parser("report", help="Regenerate eval/RESULTS.md")
+    report.set_defaults(func=cmd_report)
+
+    gate = sub.add_parser("gate", help="Fail on metric floors or baseline regressions")
+    gate.add_argument("--kinds", nargs="+", default=["retrieval"])
+    gate.add_argument("--update-baseline", action="store_true")
+    gate.set_defaults(func=cmd_gate)
 
     compare = sub.add_parser("compare", help="Paired bootstrap comparison of two runs")
     compare.add_argument("a")

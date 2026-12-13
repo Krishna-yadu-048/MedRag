@@ -1,0 +1,14 @@
+{
+  "_comment": "Floors are starting values; raise them once eval/baseline.json holds real numbers.",
+  "retrieval": {
+    "hit@5": 0.75,
+    "mrr": 0.55,
+    "keyword_coverage@5": 0.6
+  },
+  "answers": {
+    "correctness": 0.6,
+    "groundedness": 0.75,
+    "citation_recall": 0.5,
+    "abstained": 0.5
+  }
+}
