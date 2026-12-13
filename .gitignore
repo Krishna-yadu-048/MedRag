@@ -13,3 +13,6 @@ wheels/
 # Fine-tuning: model weights and the training venv stay out of git
 models/
 .venv-finetune/
+
+# DeepEval local cache
+.deepeval/
