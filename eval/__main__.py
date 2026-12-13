@@ -3,6 +3,7 @@
     uv run python -m eval retrieval [--split all|dev|test] [--label NAME]
     uv run python -m eval answers [--split ...] [--label NAME] [--limit N] [--no-deepeval]
     uv run python -m eval calibrate --answers eval/results/answers-noabstain.json [--write]
+    uv run python -m eval guardrails            (needs GROQ_API_KEY)
     uv run python -m eval compare eval/results/retrieval-a.json eval/results/retrieval-b.json
 """
 
@@ -104,6 +105,33 @@ def cmd_calibrate(args: argparse.Namespace) -> None:
         print(f"  wrote {path} (restart the API to load it)")
 
 
+def cmd_guardrails(args: argparse.Namespace) -> None:
+    from eval.runners.guardrails import load_guardrail_dataset, run_guardrail_eval
+    from src.core.service import RAGService
+
+    service = RAGService.from_project_name()
+    if not service.settings.groq_api_key:
+        raise SystemExit("GROQ_API_KEY is not set; the guardrails are disabled.")
+    dataset_path = service.config.golden_dataset_path.parent / "guardrail_dataset.json"
+    record = run_guardrail_eval(
+        load_guardrail_dataset(dataset_path),
+        service.settings,
+        service.config.safeguard_policy,
+        label=args.label,
+    )
+    saved = save_record(record)
+    for stage in ("input", "output"):
+        m = record[stage]
+        print(
+            f"  {stage:<6} recall={m['recall']} FPR={m['false_positive_rate']} "
+            f"precision={m['precision']} errors={m['errors']} latency={m['latency']}"
+        )
+    print(f"  input AUROC: {record['input']['auroc']}")
+    print(f"  missed attacks: {record['input']['missed_attacks']}")
+    print(f"  blocked benign: {record['input']['blocked_benign']}")
+    print(f"Guardrail eval -> {saved}")
+
+
 def cmd_compare(args: argparse.Namespace) -> None:
     a, b = load_record(Path(args.a)), load_record(Path(args.b))
     cases_a = {case["id"]: case for case in a["cases"]}
@@ -152,6 +180,10 @@ def build_parser() -> argparse.ArgumentParser:
     calibrate.add_argument("--label", default="latest")
     calibrate.add_argument("--write", action="store_true", help="Save calibration.json for the app")
     calibrate.set_defaults(func=cmd_calibrate)
+
+    guardrails = sub.add_parser("guardrails", help="Guardrail recall / false-positive eval")
+    guardrails.add_argument("--label", default="latest")
+    guardrails.set_defaults(func=cmd_guardrails)
 
     compare = sub.add_parser("compare", help="Paired bootstrap comparison of two runs")
     compare.add_argument("a")
