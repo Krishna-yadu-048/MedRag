@@ -6,7 +6,8 @@ from typing import Any
 from src.core.generator import answer_question
 from src.core.indexer import build_index, collection_exists, load_index
 from src.core.projects import ProjectDefinition, get_project_definition
-from src.core.schemas import QueryArtifacts
+from src.core.retriever import retrieve_chunks
+from src.core.schemas import QueryArtifacts, RetrievedChunk
 from src.core.settings import AppSettings, get_settings
 
 @dataclass
@@ -60,3 +61,8 @@ class RAGService:
             config=self.config,
             settings=self.settings,
         )
+
+    def retrieve(self, question: str) -> list[RetrievedChunk]:
+        """Retrieval only (no LLM call). Used by the retrieval eval."""
+        index = self.ensure_index_loaded()
+        return retrieve_chunks(index=index, question=question, settings=self.settings)
