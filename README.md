@@ -13,7 +13,7 @@ MedRAG is an educational evidence assistant. It does not diagnose, prescribe, re
 - **Vector store**: Qdrant
 - **Embeddings**: FastEmbed (`BAAI/bge-small-en-v1.5`, local, no API key needed)
 - **Generation**: OpenAI (`gpt-4o-mini` by default)
-- **Document parsing**: LlamaParse (guideline PDFs) + PubMed (`PubmedReader`)
+- **Document parsing**: LlamaParse v2 via the `llama-cloud` SDK (guideline PDFs, one document per page) + PubMed (`PubmedReader`)
 - **Guardrails**: Groq-hosted Prompt Guard (input) and a policy-driven safeguard model (output)
 - **Eval**: 44-question golden set + 32-prompt guardrail set; retrieval metrics, DeepEval/GEval answer quality, claim-level citation checks, abstention and confidence calibration, guardrail ROC, bootstrap CIs and a CI regression gate ([eval/README.md](eval/README.md), results in [eval/RESULTS.md](eval/RESULTS.md))
 
@@ -233,6 +233,7 @@ docker compose up -d
 | `ABSTAIN_THRESHOLD` | `auto` | Decline when the top retrieval score is below this; `auto` uses `calibration.json`, `0` turns it off |
 | `LLM_PRICE_INPUT_PER_1M` / `LLM_PRICE_OUTPUT_PER_1M` | `0.15` / `0.60` | USD per 1M tokens for per-query cost tracking |
 | `PARSE_CACHE_ENABLED` | `true` | Reuse saved LlamaParse output for unchanged PDFs |
+| `LLAMA_PARSE_TIER` | `agentic` | LlamaParse v2 tier: `fast`, `cost_effective`, `agentic` or `agentic_plus` |
 | `EVAL_JUDGE_MODEL` | `gpt-4.1-mini` | Judge model for DeepEval, GEval and citation checks |
 | `API_KEY` / `ADMIN_API_KEY` | — | Client and admin API keys (see API reference) |
 | `ALLOW_NO_AUTH` | `false` | Let the API start without keys (local development only) |
