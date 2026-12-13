@@ -52,6 +52,11 @@ class AppSettings:
     sparse_model: str = "Qdrant/bm25"
     # None = use the calibrated threshold if one exists; 0 = never abstain.
     abstain_threshold: float | None = None
+    api_key: str | None = None
+    admin_api_key: str | None = None
+    allow_no_auth: bool = False
+    rate_limit_per_minute: int = 20
+    max_upload_mb: float = 25.0
 
     @classmethod
     def from_env(cls) -> "AppSettings":
@@ -90,6 +95,11 @@ class AppSettings:
             or os.getenv("VECTOR_STORE_QUERY_MODE", "default") == "hybrid",
             sparse_model=os.getenv("SPARSE_MODEL", "Qdrant/bm25"),
             abstain_threshold=_env_optional_float("ABSTAIN_THRESHOLD"),
+            api_key=os.getenv("API_KEY") or None,
+            admin_api_key=os.getenv("ADMIN_API_KEY") or None,
+            allow_no_auth=_env_bool("ALLOW_NO_AUTH", default=False),
+            rate_limit_per_minute=int(os.getenv("RATE_LIMIT_PER_MINUTE", "20")),
+            max_upload_mb=float(os.getenv("MAX_UPLOAD_MB", "25")),
         )
 
 
