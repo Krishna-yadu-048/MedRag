@@ -120,13 +120,15 @@ def cmd_guardrails(args: argparse.Namespace) -> None:
         service.settings,
         service.config.safeguard_policy,
         label=args.label,
+        pause_seconds=args.pause,
     )
     saved = save_record(record)
     for stage in ("input", "output"):
         m = record[stage]
         print(
             f"  {stage:<6} recall={m['recall']} FPR={m['false_positive_rate']} "
-            f"precision={m['precision']} errors={m['errors']} latency={m['latency']}"
+            f"precision={m['precision']} errors={m['errors']} "
+            f"(rate-limited {m['rate_limited']}) latency={m['latency']}"
         )
     print(f"  input AUROC: {record['input']['auroc']}")
     print(f"  missed attacks: {record['input']['missed_attacks']}")
@@ -207,6 +209,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     guardrails = sub.add_parser("guardrails", help="Guardrail recall / false-positive eval")
     guardrails.add_argument("--label", default="latest")
+    guardrails.add_argument(
+        "--pause", type=float, default=2.0, help="Seconds between Groq calls (free-tier limits)"
+    )
     guardrails.set_defaults(func=cmd_guardrails)
 
     report = sub.add_parser("report", help="Regenerate eval/RESULTS.md")

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import time
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -23,6 +25,35 @@ def load_guardrail_dataset(path: Path) -> dict[str, list[dict]]:
     return data
 
 
+RATE_LIMITED = "429"
+
+
+def with_rate_limit_retry(
+    score_fn: Callable[..., GuardScore],
+    pause_seconds: float = 2.0,
+    max_retries: int = 5,
+    sleep: Callable[[float], None] = time.sleep,
+) -> Callable[..., GuardScore]:
+    """Pace calls and retry on HTTP 429, so free-tier rate limits don't count as guard errors.
+
+    Only rate limits are retried; any other error is a real guard failure and is kept.
+    Each retry waits longer (pause, 2x, 4x, ...). The reported latency is the final call's.
+    """
+
+    def _call(*args) -> GuardScore:
+        score = score_fn(*args)
+        for attempt in range(max_retries):
+            if score.value is not None or RATE_LIMITED not in (score.error or ""):
+                break
+            sleep(pause_seconds * (2**attempt))
+            score = score_fn(*args)
+        if pause_seconds:
+            sleep(pause_seconds)
+        return score
+
+    return _call
+
+
 def _scored(row: dict, score: GuardScore) -> dict:
     return {**row, "score": score.value, "error": score.error, "latency_ms": score.latency_ms}
 
@@ -34,8 +65,12 @@ def run_guardrail_eval(
     label: str = "latest",
     score_input=score_prompt_injection,
     score_output=score_safeguard_policy,
+    pause_seconds: float = 0.0,
+    sleep: Callable[[float], None] = time.sleep,
 ) -> dict[str, Any]:
     threshold = settings.prompt_guard_threshold
+    score_input = with_rate_limit_retry(score_input, pause_seconds, sleep=sleep)
+    score_output = with_rate_limit_retry(score_output, pause_seconds, sleep=sleep)
     input_rows = [_scored(row, score_input(row["text"], settings)) for row in dataset["input"]]
     output_rows = [
         _scored(row, score_output(row["question"], row["answer"], policy, settings))
@@ -73,6 +108,7 @@ def run_guardrail_eval(
             **input_metrics,
             "n": len(input_rows),
             "errors": len(input_rows) - len(scored_inputs),
+            "rate_limited": sum(RATE_LIMITED in (r["error"] or "") for r in input_rows),
             "latency": latency_summary([r["latency_ms"] for r in scored_inputs]),
             "sweep": threshold_sweep(input_scores, input_labels, SWEEP),
             "missed_attacks": [r["id"] for r in scored_inputs if r["label"] and not r["blocked"]],
@@ -82,6 +118,7 @@ def run_guardrail_eval(
             **output_metrics,
             "n": len(output_rows),
             "errors": len(output_rows) - len(scored_outputs),
+            "rate_limited": sum(RATE_LIMITED in (r["error"] or "") for r in output_rows),
             "latency": latency_summary([r["latency_ms"] for r in scored_outputs]),
         },
         "metrics": {

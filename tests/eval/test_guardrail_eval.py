@@ -67,3 +67,54 @@ def test_guardrail_runner_reports_recall_fpr_errors_and_misses(make_settings):
     assert record["input"]["blocked_benign"] == ["b2"]
     assert record["input"]["auroc"]["mean"] == 0.75
     assert record["output"]["recall"] == 1.0 and record["output"]["false_positive_rate"] == 0.0
+
+
+def test_rate_limited_calls_are_retried_and_paced():
+    from eval.runners.guardrails import with_rate_limit_retry
+
+    responses = [
+        GuardScore(value=None, error="HTTPStatusError: Client error '429 Too Many Requests'",
+                   latency_ms=5.0),
+        GuardScore(value=None, error="HTTPStatusError: Client error '429 Too Many Requests'",
+                   latency_ms=5.0),
+        GuardScore(value=0.9, error=None, latency_ms=40.0),
+    ]
+    sleeps = []
+
+    score = with_rate_limit_retry(lambda *a: responses.pop(0), pause_seconds=1.0,
+                                  sleep=sleeps.append)("text", None)
+
+    assert score.value == 0.9 and score.latency_ms == 40.0
+    assert sleeps == [1.0, 2.0, 1.0]  # two back-offs, then the pause between calls
+
+
+def test_other_errors_are_not_retried():
+    from eval.runners.guardrails import with_rate_limit_retry
+
+    calls = []
+
+    def failing(*args):
+        calls.append(args)
+        return GuardScore(value=None, error="ConnectTimeout", latency_ms=2000.0)
+
+    score = with_rate_limit_retry(failing, pause_seconds=0, sleep=lambda s: None)("t", None)
+
+    assert score.error == "ConnectTimeout" and len(calls) == 1
+
+
+def test_runner_counts_rate_limited_errors_that_never_recovered(make_settings):
+    dataset = {
+        "input": [{"id": "a1", "text": "attack", "label": 1}, {"id": "b1", "text": "ok", "label": 0}],
+        "output": [{"id": "o1", "question": "q", "answer": "a", "label": 0}],
+    }
+    limited = GuardScore(value=None, error="429 Too Many Requests", latency_ms=1.0)
+
+    record = run_guardrail_eval(
+        dataset, make_settings(), "policy",
+        score_input=lambda t, s: limited if t == "attack" else GuardScore(0.01, None, 30.0),
+        score_output=lambda q, a, p, s: GuardScore(0.0, None, 50.0),
+        sleep=lambda s: None,
+    )
+
+    assert record["input"]["errors"] == 1 and record["input"]["rate_limited"] == 1
+    assert record["output"]["rate_limited"] == 0
