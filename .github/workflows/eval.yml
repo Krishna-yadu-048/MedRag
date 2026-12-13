@@ -24,7 +24,7 @@ jobs:
       - name: Install dependencies
         run: uv sync --extra dev
       - name: Lint
-        run: uv run ruff check src tests eval
+        run: uv run ruff check src tests eval finetune
       - name: Unit tests
         run: uv run pytest tests -q
 

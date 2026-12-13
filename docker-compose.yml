@@ -27,8 +27,10 @@ services:
       PUBMED_MAX_RESULTS: ${PUBMED_MAX_RESULTS:-5}
       VECTOR_STORE_QUERY_MODE: ${VECTOR_STORE_QUERY_MODE:-default}
       HYBRID_INDEX: ${HYBRID_INDEX:-false}
+      EMBEDDING_MODEL_PATH: ${EMBEDDING_MODEL_PATH:-}
     volumes:
       - ./src/projects/medrag/data:/app/src/projects/medrag/data
+      - ./models:/app/models:ro
     depends_on:
       - qdrant
     command:
@@ -73,8 +75,10 @@ services:
       PUBMED_ENABLED: ${PUBMED_ENABLED:-true}
       PUBMED_QUERY_LIMIT: ${PUBMED_QUERY_LIMIT:-1}
       PUBMED_MAX_RESULTS: ${PUBMED_MAX_RESULTS:-5}
+      EMBEDDING_MODEL_PATH: ${EMBEDDING_MODEL_PATH:-}
     volumes:
       - ./src/projects/medrag/data:/app/src/projects/medrag/data
+      - ./models:/app/models:ro
     depends_on:
       - qdrant
       - indexer
