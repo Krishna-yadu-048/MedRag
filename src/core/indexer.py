@@ -128,12 +128,9 @@ def build_qdrant_client(settings: AppSettings) -> QdrantClientCompat:
 
 
 def _build_embed_model(settings: AppSettings):
-    from llama_index.embeddings.fastembed import FastEmbedEmbedding
+    from src.core.embeddings import build_embed_model
 
-    return FastEmbedEmbedding(
-        model_name=settings.embedding_model,
-        embed_batch_size=settings.embedding_batch_size,
-    )
+    return build_embed_model(settings)
 
 
 def _warm_embed_model(embed_model: Any) -> None:

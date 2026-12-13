@@ -57,6 +57,7 @@ class AppSettings:
     allow_no_auth: bool = False
     rate_limit_per_minute: int = 20
     max_upload_mb: float = 25.0
+    embedding_model_path: str | None = None
 
     @classmethod
     def from_env(cls) -> "AppSettings":
@@ -100,6 +101,8 @@ class AppSettings:
             allow_no_auth=_env_bool("ALLOW_NO_AUTH", default=False),
             rate_limit_per_minute=int(os.getenv("RATE_LIMIT_PER_MINUTE", "20")),
             max_upload_mb=float(os.getenv("MAX_UPLOAD_MB", "25")),
+            # Folder with a fine-tuned model.onnx; EMBEDDING_MODEL then names it.
+            embedding_model_path=os.getenv("EMBEDDING_MODEL_PATH") or None,
         )
 
 
