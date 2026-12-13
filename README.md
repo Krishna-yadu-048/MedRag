@@ -238,6 +238,9 @@ docker compose up -d
 | `ALLOW_NO_AUTH` | `false` | Let the API start without keys (local development only) |
 | `RATE_LIMIT_PER_MINUTE` | `20` | `/query` requests per user per minute; `0` disables |
 | `MAX_UPLOAD_MB` | `25` | Largest accepted PDF upload |
+| `LOG_FORMAT` | `json` | `json` (one object per line) or `text` |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | — | OTLP/HTTP endpoint for traces, e.g. `http://jaeger:4318` |
+| `GRAFANA_ADMIN_PASSWORD` | `change-me` | Grafana login for the observability profile |
 
 ## API reference
 
@@ -260,6 +263,41 @@ an operator types it into the sidebar. The API refuses to start without both key
 | `POST` | `/guardrails/test-output` | Run only the output guardrail on a question/answer pair | admin |
 | `POST` | `/evals/medrag/run` | Run the golden-set answer eval | admin |
 | `GET` | `/evals/medrag/latest` | Latest local eval results | client |
+
+## Observability
+
+Offline evals say how good the system was on the golden set; observability says what it
+is doing now.
+
+- **Traces.** Each request gets an OpenTelemetry trace with spans for retrieval
+  (chunk count, top score), generation (model, tokens, cost), the abstain decision and
+  each guardrail. Spans are exported over OTLP/HTTP when `OTEL_EXPORTER_OTLP_ENDPOINT`
+  is set.
+- **Logs.** One JSON line per request with the request id (also returned as
+  `X-Request-ID`), trace id, route, status, latency, top score, abstained flag, tokens,
+  cost and each guardrail outcome. Question text is never logged, because it can
+  contain personal health information.
+- **Metrics.** `GET /metrics` serves Prometheus metrics: request and per-stage latency,
+  answered vs abstained queries, guardrail blocks, guardrail calls that failed open,
+  tokens, cost, and histograms of the top retrieval score and calibrated confidence.
+  It holds aggregates only and is meant for the internal Prometheus scrape; in
+  production nginx does not route it.
+
+Run the local stack (Jaeger, Prometheus, Grafana with a provisioned dashboard):
+
+```bash
+# in .env: OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4318 and GRAFANA_ADMIN_PASSWORD=...
+docker compose --profile observability up -d
+```
+
+- Grafana: http://localhost:3000 → MedRAG overview
+- Jaeger: http://localhost:16686 → service `medrag-api`
+- Prometheus: http://localhost:9090
+
+The dashboard tracks queries per minute, abstention rate, daily cost, p50/p95 latency,
+p95 per stage, guardrail blocks and fail-open errors, token rate, HTTP errors, and the
+median and p10 of the top retrieval score. A rising abstention rate or a falling top
+score means users are asking about things the index doesn't cover.
 
 ## Evaluation
 
