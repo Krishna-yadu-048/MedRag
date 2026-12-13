@@ -11,6 +11,13 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
+def _env_bool(name: str, default: bool) -> bool:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    return value.strip().lower() in {"1", "true", "yes", "on"}
+
+
 @dataclass(frozen=True)
 class AppSettings:
     active_project: str
@@ -34,6 +41,8 @@ class AppSettings:
     # Fields below have defaults so older call sites (and tests) keep working.
     llm_price_input_per_1m: float = 0.15
     llm_price_output_per_1m: float = 0.60
+    hybrid_index: bool = False
+    sparse_model: str = "Qdrant/bm25"
 
     @classmethod
     def from_env(cls) -> "AppSettings":
@@ -66,6 +75,11 @@ class AppSettings:
             # change OPENAI_MODEL or OpenAI changes its pricing.
             llm_price_input_per_1m=float(os.getenv("LLM_PRICE_INPUT_PER_1M", "0.15")),
             llm_price_output_per_1m=float(os.getenv("LLM_PRICE_OUTPUT_PER_1M", "0.60")),
+            # Store BM25 sparse vectors next to dense ones so hybrid queries work.
+            # Hybrid query mode needs an index built with this on.
+            hybrid_index=_env_bool("HYBRID_INDEX", default=False)
+            or os.getenv("VECTOR_STORE_QUERY_MODE", "default") == "hybrid",
+            sparse_model=os.getenv("SPARSE_MODEL", "Qdrant/bm25"),
         )
 
 

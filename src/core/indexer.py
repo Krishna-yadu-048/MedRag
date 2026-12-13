@@ -147,7 +147,13 @@ def _build_vector_store(config: ProjectConfig, settings: AppSettings):
     from llama_index.vector_stores.qdrant import QdrantVectorStore
 
     client = build_qdrant_client(settings)
+    hybrid_kwargs = {}
+    if settings.hybrid_index:
+        # Without enable_hybrid, VECTOR_STORE_QUERY_MODE=hybrid fails at query time
+        # because the collection has no sparse vectors.
+        hybrid_kwargs = {"enable_hybrid": True, "fastembed_sparse_model": settings.sparse_model}
     return QdrantVectorStore(
         client=client,
         collection_name=config.collection_name,
+        **hybrid_kwargs,
     )
