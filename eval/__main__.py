@@ -1,0 +1,106 @@
+"""MedRAG eval CLI.
+
+    uv run python -m eval retrieval [--split all|dev|test] [--label NAME]
+    uv run python -m eval compare eval/results/retrieval-a.json eval/results/retrieval-b.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from eval.dataset import load_golden, select
+from eval.records import load_record, save_record
+from eval.stats import paired_bootstrap
+
+
+def _service():
+    from src.core.service import RAGService
+
+    service = RAGService.from_project_name()
+    if not service.collection_ready():
+        raise SystemExit(
+            f"Collection '{service.config.collection_name}' is missing. "
+            "Run: uv run python -m src.cli index --project medrag"
+        )
+    return service
+
+
+def _print_metrics(record: dict, names: list[str] | None = None) -> None:
+    for name, summary in record["metrics"].items():
+        if names and name not in names:
+            continue
+        if summary["mean"] is None:
+            continue
+        print(
+            f"  {name:<28} {summary['mean']:.3f}  "
+            f"[{summary['ci_low']:.3f}, {summary['ci_high']:.3f}]  n={summary['n']}"
+        )
+
+
+def cmd_retrieval(args: argparse.Namespace) -> None:
+    from eval.runners.retrieval import run_retrieval_eval
+
+    service = _service()
+    path = service.config.golden_dataset_path
+    items = select(load_golden(path), split=args.split)
+    record = run_retrieval_eval(service, items, label=args.label, split=args.split, dataset_path=path)
+    saved = save_record(record)
+    print(f"Retrieval eval on {len(items)} questions -> {saved}")
+    _print_metrics(record, ["hit@1", "hit@5", "mrr", "ndcg@5", "keyword_coverage@5",
+                            "paraphrase_stability@5"])
+    print(f"  latency: {record['latency']}")
+
+
+def cmd_compare(args: argparse.Namespace) -> None:
+    a, b = load_record(Path(args.a)), load_record(Path(args.b))
+    cases_a = {case["id"]: case for case in a["cases"]}
+    shared = [case for case in b["cases"] if case["id"] in cases_a]
+    names = args.metrics or [n for n in b["metrics"] if n in a["metrics"]]
+    print(f"A = {a['label']} ({a['settings']})\nB = {b['label']} ({b['settings']})")
+    results = []
+    for name in names:
+        values_a = [cases_a[case["id"]].get("metrics", {}).get(name) for case in shared]
+        values_b = [case.get("metrics", {}).get(name) for case in shared]
+        try:
+            comparison = paired_bootstrap(name, values_a, values_b)
+        except ValueError:
+            continue
+        results.append(comparison.to_dict())
+        flag = "*" if comparison.significant else " "
+        print(
+            f"{flag} {name:<28} A={comparison.mean_a:.3f} B={comparison.mean_b:.3f} "
+            f"diff={comparison.diff:+.3f} [{comparison.ci_low:+.3f}, {comparison.ci_high:+.3f}] "
+            f"p={comparison.p_value:.3f}"
+        )
+    print("* = 95% CI of the paired difference excludes zero")
+    if args.out:
+        Path(args.out).write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="python -m eval", description="MedRAG evaluation")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    retrieval = sub.add_parser("retrieval", help="Retrieval metrics (no LLM calls)")
+    retrieval.add_argument("--split", default="all", choices=["all", "dev", "test"])
+    retrieval.add_argument("--label", default="latest")
+    retrieval.set_defaults(func=cmd_retrieval)
+
+    compare = sub.add_parser("compare", help="Paired bootstrap comparison of two runs")
+    compare.add_argument("a")
+    compare.add_argument("b")
+    compare.add_argument("--metrics", nargs="*")
+    compare.add_argument("--out")
+    compare.set_defaults(func=cmd_compare)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = build_parser().parse_args(argv)
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()
